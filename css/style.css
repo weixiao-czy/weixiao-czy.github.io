@@ -186,7 +186,7 @@ img { max-width: 100%; }
 .typing-caret { width: 2px; height: 15px; background: var(--accent); flex-shrink: 0; animation: caretPulse 1.8s ease-in-out infinite; }
 .hero-desc { max-width: 36ch; margin-top: 14px; font-size: 14.5px; line-height: 1.85; color: var(--muted); text-wrap: pretty; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.hero-socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hero-socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; max-width: 460px; }
 .hero-socials a { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; border: 1px solid var(--line); border-radius: 999px; background: rgba(59, 158, 255, .08); font: 600 12px/1 var(--mono); letter-spacing: .14em; color: var(--ink); transition: background .25s, border-color .25s, color .25s, transform .25s var(--ease); }
 .hero-socials svg { width: 19px; height: 19px; flex-shrink: 0; }
 .hero-socials i { font-style: normal; font-size: 14px; line-height: 1; color: var(--accent-bright); transition: color .25s, transform .25s var(--ease); }
