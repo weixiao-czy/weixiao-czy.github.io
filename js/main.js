@@ -350,16 +350,16 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var c = size / 2, radius = size * .395;
     var atmosphere = ctx.createRadialGradient(c, c, radius * .97, c, c, radius * 1.17);
-    atmosphere.addColorStop(0, 'rgba(59,158,255,.02)');
-    atmosphere.addColorStop(.27, 'rgba(59,158,255,.16)');
-    atmosphere.addColorStop(.6, 'rgba(30,100,200,.05)');
-    atmosphere.addColorStop(1, 'rgba(10,40,90,0)');
+    atmosphere.addColorStop(0, 'rgba(42,86,171,.04)');
+    atmosphere.addColorStop(.27, 'rgba(42,86,171,.18)');
+    atmosphere.addColorStop(.6, 'rgba(91,133,209,.07)');
+    atmosphere.addColorStop(1, 'rgba(42,86,171,0)');
     ctx.fillStyle = atmosphere;
     ctx.fillRect(0, 0, size, size);
     var sphere = ctx.createRadialGradient(c + radius * .45, c - radius * .35, 0, c, c, radius);
-    sphere.addColorStop(0, '#0e2038');
-    sphere.addColorStop(.6, '#081528');
-    sphere.addColorStop(1, '#040b16');
+    sphere.addColorStop(0, '#ffffff');
+    sphere.addColorStop(.55, '#eef2f8');
+    sphere.addColorStop(1, '#c6d5ea');
     ctx.fillStyle = sphere;
     ctx.beginPath(); ctx.arc(c, c, radius, 0, Math.PI * 2); ctx.fill();
 
@@ -374,7 +374,7 @@
       });
       ctx.stroke();
     }
-    ctx.strokeStyle = 'rgba(226,240,255,.07)'; ctx.lineWidth = .65;
+    ctx.strokeStyle = 'rgba(42,86,171,.1)'; ctx.lineWidth = .65;
     for (var lat = -60; lat <= 60; lat += 20) {
       var horizontal = [];
       for (var lon = -180; lon <= 180; lon += 3) horizontal.push([lon, lat]);
@@ -391,15 +391,15 @@
         if (!isLand(longitude, latitude)) continue;
         var p = project(longitude, latitude, c, radius);
         if (p.z <= .015) continue;
-        var alpha = .14 + p.z * .4;
-        ctx.fillStyle = 'rgba(147,197,255,' + alpha + ')';
+        var alpha = .15 + p.z * .4;
+        ctx.fillStyle = 'rgba(42,86,171,' + alpha + ')';
         ctx.beginPath(); ctx.arc(p.x, p.y, size * .00115, 0, Math.PI * 2); ctx.fill();
       }
     }
-    ctx.strokeStyle = 'rgba(59,158,255,.34)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(42,86,171,.4)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(c, c, radius, 0, Math.PI * 2); ctx.stroke();
     // A few great-circle routes, rather than hundreds of foreground particles.
-    ctx.strokeStyle = 'rgba(226,240,255,.1)'; ctx.lineWidth = .8;
+    ctx.strokeStyle = 'rgba(42,86,171,.17)'; ctx.lineWidth = .8;
     [[-10,50,125,35],[20,-30,115,40],[-20,0,140,55]].forEach(function (route) {
       var arc = [];
       for (var i = 0; i <= 60; i++) {
