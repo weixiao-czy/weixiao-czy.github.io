@@ -10,7 +10,7 @@
 :root{--ink:#493349;--paper:#fff7e7;--red:#b34336;--g:clamp(18px,3.2vw,58px);--kai:STKaiti,KaiTi,"Kaiti SC","Songti SC",SimSun,serif}
 body{margin:0;overflow:hidden;background:#ffd6b8;color:var(--ink);font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif;user-select:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
-button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .18s,background .2s}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .18s}
 button:hover:enabled{transform:translateY(-2px)}
 button:active:enabled{transform:scale(.95)}
 button:focus-visible{outline:3px solid #097b84;outline-offset:3px}
@@ -74,6 +74,28 @@ dialog .pill{margin:0 auto}
 #nudge button:enabled:hover{background:#178786}#nudge .lit{box-shadow:inset 0 0 0 2px #ffdb89}#nudge #dismiss{min-width:34px;padding:0;background:none}
 @media(max-width:800px){#nudge{bottom:130px}}
 @media(max-height:550px) and (orientation:landscape){#nudge{bottom:47px;left:12px;transform:none}#nudge button{min-width:34px;padding:0 9px;height:34px}}
+body.night .brand{color:#fff4d5;text-shadow:0 2px 8px #432455}
+body.night nav .pill{background:#fff0cf;color:#493349}
+#phase{color:#ffe8b4;font-size:13px;min-width:34px;text-align:center}
+#tip{max-width:calc(100vw - 530px);text-align:center;white-space:normal}
+@media(max-width:800px){#tip{max-width:92vw;width:max-content}}
+@media(max-height:550px) and (orientation:landscape){#tip{max-width:42vw}}
+@media(max-width:370px){#stats{font-size:10px;letter-spacing:0}}
+#menu{width:min(960px,96vw);padding:23px;max-height:94dvh}
+#record{margin:0 0 16px}
+#grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#grid button{padding:0 0 5px;overflow:hidden;background:#fff7e9;font-size:16px}
+#grid .current{background:var(--ink);outline:2px solid var(--ink)}
+#grid button:hover{box-shadow:0 4px 14px #3417363b}
+#grid svg{stroke:none;display:block;width:100%;height:clamp(54px,12vh,100px);padding:7px 12px;background:linear-gradient(152deg,var(--tone),#45304c);margin-bottom:5px}
+#grid span{position:absolute;left:6px;top:2px;font-size:14px;color:white;text-shadow:0 1px 3px #402139}
+#grid i{color:#ffedab;text-shadow:0 1px 3px #331c3a}
+@media(max-width:740px){
+ #menu{padding:20px 12px}#grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ #grid svg{padding:12px 5px 4px;height:clamp(52px,8.4vh,84px)}
+ #grid button{font-size:14px}#grid span{font-size:12px;top:0}#grid i{font-size:13px}
+}
+@media(max-width:370px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -97,111 +119,57 @@ dialog .pill{margin:0 auto}
 <button class="round" id="hint" title="提示 (H)" aria-label="提示"><svg viewBox="0 0 24 24"><path d="M9 17c0-3-4-3-4-8a7 7 0 1 1 14 0c0 5-4 5-4 8Zm1 4h4"/></svg></button>
 </div>
 </footer>
-<div id="nudge" hidden aria-label="微调机关"><button id="minus"></button><button id="plus"></button><button id="dismiss" aria-label="收起">×</button></div>
+<div id="nudge" hidden aria-label="微调机关"><button id="minus"></button><span id="phase"></span><button id="plus"></button><button id="dismiss" aria-label="收起">×</button></div>
 <div id="tip" role="status"><svg viewBox="0 0 24 24"><path d="M9 12V5a2 2 0 0 1 4 0v6l4 1q4 1 3 5l-1 5h-9l-6-7q-1-3 2-2l3 2zM5 7a6 6 0 0 1 12-1"/></svg><span id="text"></span></div>
 <dialog id="menu" aria-labelledby="menuTitle"><h2 id="menuTitle">选择关卡</h2><p id="record"></p><div id="grid"></div></dialog>
 <dialog id="guide" aria-label="玩法说明"><h2>引狐归灯</h2>
 <p><b>借景成路</b>　点金纹墙面，小狐能侧身攀行。看起来相接的石板就能通行，即使它们实际处于不同高度。点击路面，小狐会自己寻找路线。</p>
-<p><b>操纵青玉</b>　轻点任何桥面都能让小狐走上去，包括金纹中心。拖动青玉桥面，或用下方按钮微调。小狐站在桥上时会一起移动。</p>
+<p><b>操纵青玉</b>　轻点已接通的桥面就能让小狐走上去，包括金纹中心。拖动青玉桥面，或用下方按钮微调。小狐站在桥上时会一起移动。紫金桥能翻成竖墙，双环桥成对联动。</p>
 <p><b>点亮狐灯</b>　有灵火时，先收集所有蓝色火焰，再走到灯下。卡住时按灯泡查看下一步。</p>
-<p>点眼睛查看石路的高差，再点一次回到解谜视角。</p><p>选关 M　 撤销 Z　 重来 R　 提示 H</p><button class="pill" id="ok">知道了</button></dialog>
+<p>金光标出了可通行的错视接缝。虚线标出机关的下一个落点。点眼睛查看石路的高差，再点一次回到解谜视角。</p><p>选关 M　 撤销 Z　 重来 R　 提示 H</p><button class="pill" id="ok">知道了</button></dialog>
 <dialog id="win" aria-labelledby="result"><svg viewBox="0 0 64 64"><path d="M32 3v9M23 12h18M23 48h18M32 48v13M27 53v6m10-6v6"/><rect x="13" y="14" width="38" height="32" rx="13" fill="#f7a35a"/><ellipse cx="32" cy="30" rx="10" ry="16" fill="#ffedaa"/></svg>
 <h2 id="result">狐灯已明</h2><p id="summary"></p><div class="actions"><button id="choose">选关</button><button id="again">再玩一次</button><button id="next" class="pill">下一关</button></div></dialog>
 <script>
 'use strict';
 
-// Each tile uses a projected grid address (a,b) and a true elevation z.
-// Its world centre is (a+z,b+z,z). All centres on a camera ray share (a,b).
-const dir=[[1,0],[0,1],[-1,0],[0,-1]], key=(a,b)=>a+','+b;
-const mod=(x,n)=>(x%n+n)%n, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-function road(z,...points){
-  const cells=[points[0].concat(z)];
-  for(const [x,y] of points.slice(1)){
-    let [a,b]=cells[cells.length-1];
-    if(a!==x&&b!==y)throw Error('石路只能沿坐标轴延伸');
-    while(a!==x||b!==y){a+=Math.sign(x-a);b+=Math.sign(y-b);cells.push([a,b,z])}
-  }
-  return {t:'f',cells};
-}
-const turn=(a,b,z,arms='02',length=1)=>({t:'r',a,b,z,arms,length,n:4});
-const slide=(x,y,z,length,axis,dx,dy,n=2)=>({t:'s',dx,dy,n,
-  cells:road(z,[x,y],[x+(length-1)*(1-axis),y+(length-1)*axis]).cells});
-const lift=(x,y,z,length=1,axis=0,n=3)=>({...slide(x,y,z,length,axis,-1,-1,n),t:'l'});
-function level(name,start,end,parts,lights=[]){return {name,start,end,parts,lights}}
-const LV=[
- level('云上初逢',[-2,4],[4,-2],[
-  road(0,[-2,4],[0,4],[0,2]),turn(0,0,1,'30'),road(3,[2,0],[4,0],[4,-2])]),
- level('浮桥听雨',[0,3],[5,-2],[
-  road(1,[0,3],[0,0],[1,0]),slide(2,2,0,2,0,0,-1,3),road(3,[4,0],[5,0],[5,-2])]),
- level('升月台',[-2,2],[4,-2],[
-  road(0,[-2,2],[0,2]),lift(1,2,0,2),road(3,[1,0],[4,0],[4,-2])]),
- level('回风铃',[0,4],[4,-2],[
-  road(0,[0,4],[0,3]),turn(0,0,2,'02',2),road(1,[3,0],[4,0],[4,-2]),road(3,[0,-3])],[[0,-3]]),
- level('拾星渡',[-4,0],[4,0],[
-  road(0,[-4,0],[-3,0]),turn(0,0,1,'13',2),road(2,[3,0],[4,0]),
-  road(3,[0,-3]),road(0,[0,3])],[[0,-3],[0,3]]),
- level('竹间曲',[-3,3],[4,-2],[
-  road(1,[-3,3],[-3,2]),turn(-3,0,2,'12'),road(0,[-1,0],[0,0]),
-  slide(1,2,1,2,0,0,-1,3),road(3,[3,0],[4,0],[4,-2])]),
- level('渡云舟',[-3,1],[4,-3],[
-  road(2,[-3,1],[-1,1]),slide(0,1,0,2,0,0,-1,4),road(3,[2,-2],[4,-2],[4,-3]),
-  road(1,[1,2])],[[1,2]]),
- level('折桂阶',[-3,3],[3,-3],[
-  road(1,[-3,3],[-1,3]),lift(0,3,0,2),road(2,[0,1],[0,0]),
-  turn(2,0,0,'01'),road(3,[2,-2],[2,-3],[3,-3])],[[0,0]]),
- level('双生门',[-3,3],[3,-3],[
-  road(2,[-3,3],[-3,2]),turn(-3,0,1,'30'),road(3,[-1,0],[1,0]),
-  turn(3,0,0,'01'),road(2,[3,-2],[3,-3]),road(0,[-3,-2]),road(3,[3,2])],[[-3,-2],[3,2]]),
- level('流萤谷',[-4,0],[4,0],[
-  road(0,[-4,0],[-3,0]),slide(-2,-2,2,2,0,0,1,4),road(1,[0,0]),
-  slide(1,2,0,2,0,0,-1,4),road(2,[3,0],[4,0]),road(3,[0,-2]),road(2,[0,2])],[[0,-2],[0,2]]),
- level('青鸟信',[-3,3],[4,-2],[
-  road(1,[-3,3],[-3,2]),turn(-3,0,3,'23'),road(1,[-1,0]),slide(0,-2,0,2,0,0,1,4),
-  road(2,[2,0]),turn(4,0,1,'01'),road(3,[4,-2]),road(2,[-1,-2])],[[-1,-2]]),
- level('星斗移',[-3,2],[3,-2],[
-  road(1,[-3,2],[-2,2]),lift(-1,2,0),road(2,[-2,0]),turn(0,0,3,'01'),
-  road(1,[2,0]),lift(3,0,0),road(2,[2,-2],[3,-2]),road(0,[0,-2])],[[0,-2]]),
- level('潮生殿',[-4,1],[4,-1],[
-  road(0,[-4,1],[-3,1]),slide(-2,1,1,1,0,0,-1,4),turn(0,0,2,'13'),
-  slide(2,-1,0,1,0,0,1,4),road(1,[3,-1],[4,-1]),road(3,[-3,-2]),road(0,[3,2])],[[-3,-2],[3,2]]),
- level('镜中花',[-3,3],[3,-3],[
-  road(0,[-3,3],[-2,3]),lift(-1,3,0,3),turn(-1,-1,2,'23'),road(0,[1,-1]),
-  turn(3,-1,1,'01'),road(3,[3,-3]),road(0,[-1,-3]),road(3,[3,1])],[[-1,-3],[3,1]]),
- level('风过重楼',[-4,2],[4,-2],[
-  road(0,[-4,2],[-4,1]),slide(-4,0,3,1,0,1,0,3),turn(0,0,1,'01'),
-  slide(2,0,3,1,0,1,0,3),road(2,[4,-1],[4,-2]),road(0,[0,-2]),road(2,[0,2])],[[0,-2],[0,2]]),
- level('落霞引',[-4,2],[4,-2],[
-  road(0,[-4,2],[-3,2]),slide(-2,2,0,1,0,0,-1,4),turn(0,-1,2,'12'),slide(2,-1,0,1,0,0,1,3),
-  road(2,[2,2]),slide(3,1,1,1,0,0,-1,4),road(3,[4,-2]),road(1,[-2,-2]),road(1,[4,1])],[[-2,-2],[4,1]]),
- level('千灯会',[-4,0],[4,0],[
-  road(1,[-4,0]),turn(-2,0,2,'13'),slide(0,2,0,1,0,0,-1,5),turn(2,0,1,'13'),
-  road(3,[4,0]),road(0,[-2,-2]),road(2,[2,2]),road(1,[0,-3])],[[-2,-2],[2,2],[0,-3]]),
- level('鹊桥仙',[-4,2],[4,-2],[
-  road(1,[-4,2]),slide(-3,2,2,1,0,0,-1,5),turn(-1,0,3,'01'),turn(2,0,1,'03'),
-  lift(4,0,0),road(3,[3,-2],[4,-2]),road(1,[-4,-2]),road(0,[-1,2]),road(2,[2,2])],[[-4,-2],[-1,2],[2,2]]),
- level('雪落长阶',[-4,3],[4,-3],[
-  road(2,[-4,3],[-3,3]),lift(-2,3,0,2),turn(-2,-1,1,'02'),slide(0,2,2,1,0,0,-1,4),
-  turn(2,-1,1,'01'),road(3,[2,-3],[4,-3]),road(0,[-4,-1]),road(2,[2,1]),road(0,[0,3])],[[-4,-1],[2,1],[0,3]]),
- level('万灯归明',[-5,0],[5,0],[
-  road(1,[-5,0]),turn(-3,0,2,'13'),slide(-1,2,0,1,0,0,-1,5),turn(1,0,3,'01'),
-  slide(3,-2,1,1,0,0,1,5),road(2,[4,0],[5,0]),road(0,[-3,-2]),road(2,[-1,3]),
-  road(0,[1,-2]),road(3,[3,3])],[[-3,-2],[-1,3],[1,-2],[3,3]])
-];
-// In the floating temples, a surface is addressed by [beam, step].
-// A hinge carries its entire wing around a vertical axis. Only the sockets
-// listed in joints may meet, and only if their projected edges coincide.
+const mod=(x,n)=>(x%n+n)%n;
+// In the oblique lattice, (x,y,z) and (x+d,y+d,z+d) share a pixel.
+// Each tile keeps its [part,offset] address while its world position changes.
+const key=(a,b)=>a+','+b;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function beam(x,y,z,dx=0,dy=0,dz=0,n=1){
   return {t:'f',points:Array.from({length:n},(_,j)=>[x+j*dx,y+j*dy,z+j*dz]),wall:!!dz};
 }
 function wing(x,y,z,angle,length,arc){
   return {t:'hinge',n:2,angle,arc,points:beam(x,y,z,1,0,0,length).points};
 }
+
+function shift(p,dx,dy,dz,n=2){
+  return {...p,t:'shift',dx,dy,dz,n};
+}
+// Folding a span through 90 degrees turns the floor into a walkable wall.
+function fold(a,b,z,axis,length,rise=1,n=3){
+  return {...beam(a+z,b+z,z,1,0,0,length),t:'fold',axis,rise,n};
+}
 function worldPoint(p,j,k){
   const [x,y,z]=p.points[0];
   if(!p.n)return p.points[j];
-  if(p.t==='l')return [p.points[j][0],p.points[j][1],z+3*k];
-  const angle=(p.angle+p.arc*k)*Math.PI/2;
-  return [x+j*Math.cos(angle),y+j*Math.sin(angle),z];
+  if(p.t==='shift'){
+    const [u,v,w]=p.points[j];
+    return [u+p.dx*k,v+p.dy*k,w+p.dz*k];
+  }
+  if(p.t==='fold'){
+    const t=k*Math.PI/2,r=j*Math.cos(t),a=p.axis*Math.PI/2;
+    return [x+r*Math.cos(a),y+r*Math.sin(a),z+j*p.rise*Math.sin(t)];
+  }
+  const a=(p.angle+p.arc*k)*Math.PI/2;
+  return [x+j*Math.cos(a),y+j*Math.sin(a),z];
+}
+function rail(a,b,z,axis=0,n=1){
+  return beam(a+z,b+z,z,...[[1,0,0],[0,1,0],[-1,0,0],[0,-1,0],[0,0,1],[0,0,-1]][axis],n);
+}
+function dial(a,b,z,angle,length,n=3,arc=1){
+  return {...wing(a+z,b+z,z,angle,length,arc),n};
 }
 function temple(name,start,end,lights,parts,joints,view,guide){
   return {name,start,end,parts,lights,joints,view,guide,temple:true};
@@ -209,157 +177,357 @@ function temple(name,start,end,lights,parts,joints,view,guide){
 const wonders=[
   temple('天梯回环',[0,0],[4,0],[[3,0],[1,2]],[
     beam(0,6,0,0,-1,0,7),beam(0,0,1,0,0,1,5),
-    wing(0,0,6,0,6,1),beam(6,0,6,0,1,0,6),beam(0,6,6)
+    wing(0,0,6,0,6,1),beam(4,-2,4,0,1,0,6),beam(0,6,6)
   ],[[0,6,1,0],[1,4,2,0],[2,5,3,0],[3,5,0,6],[2,5,4,0]],
   [0,-1.38,16.25,13.6],'轻点蓝火，沿金纹走上高墙'),
   temple('两仪悬宫',[0,0],[6,3],[[7,0],[3,0]],[
     beam(5,5,0,-1,0,0,6),beam(0,5,1,0,0,1,4),
     wing(0,5,5,0,5,-1),beam(0,0,5),wing(5,0,5,1,5,1),
-    beam(5,0,4,0,0,-1,4),beam(5,0,0,0,1,0,4),beam(5,5,5)
+    beam(5,0,4,0,0,-1,4),beam(5,0,0,0,1,0,4),beam(8,8,8)
   ],[[0,5,1,0],[1,3,2,0],[2,4,3,0],[2,4,7,0],[3,0,4,4],[7,0,4,4],[4,0,5,0],[5,3,6,0]],
   [0,.15,14.2,13.5],'让两座悬桥错开，带着小狐换到另一面'),
   temple('镜天双阙',[0,0],[6,0],[[2,0],[4,0],[1,2]],[
-    beam(6,2,0,0,-1,0,3),beam(0,0,1,0,0,1,5),
-    wing(0,0,6,0,6,1),{...beam(6,0,3,0,1,0,6),t:'l',n:2},
-    {...beam(0,6,3,1,0,0,6),t:'l',n:2},beam(0,0,0),beam(2,6,0,-1,0,0,3),beam(6,0,1,0,0,1,2),beam(0,6,1,0,0,1,2)
+    beam(6,2,0,0,-1,0,3),beam(3,3,4,0,0,1,5),
+    wing(0,0,6,0,6,1),shift(beam(6,0,3,0,1,0,6),0,0,3),
+    shift(beam(0,6,3,1,0,0,6),0,0,3),beam(0,0,0),beam(2,6,0,-1,0,0,3),beam(6,0,1,0,0,1,2),beam(0,6,1,0,0,1,2)
   ],[[0,2,7,0],[7,1,3,0],[6,2,8,0],[8,1,4,0],[1,4,2,0],[2,5,3,0],[2,5,4,0],
      [3,5,5,0],[4,5,5,0],[1,0,5,0]],
   [0,-.95,14.8,14.9],'先站上右桥，再拖着它升到塔顶')
 ];
-LV.unshift(...wonders);
 
-function templeBoard(L,k){
+const skyways=[
+{
+  name:'鹤翼凌空',guide:'先登天柱，取下左翼的蓝火',
+  start:[0,0],end:[5,2],lights:[[3,0],[4,2]],
+  parts:[
+    beam(0,5,0,0,-1,0,6),beam(0,0,1,0,0,1,4),
+    wing(0,0,5,1,4,-1),beam(0,4,5),
+    shift(beam(1,-3,-1,0,1,0,3),0,0,3),beam(2,-3,-1,1,0,0,3)
+  ],
+  joints:[[0,5,1,0],[1,3,2,0],[2,3,3,0],[2,3,4,0],[4,0,5,0]]
+},
+{
+  name:'水轮倒悬',guide:'沿中央金墙下行，站上横渡浮桥',
+  start:[8,0],end:[6,0],lights:[[3,2],[5,0]],
+  parts:[
+    beam(0,0,0,0,1,0,5),shift(beam(2,4,0,0,-1,0,4),3,0,0),
+    beam(5,0,0),beam(5,0,1,0,0,1,4),
+    beam(5,0,5),wing(-2,-2,3,1,5,-1),beam(0,5,5),
+    beam(0,0,2,0,0,-1,2),beam(0,0,3),beam(1,4,0)
+  ],
+  joints:[[8,0,7,0],[7,1,0,0],[0,4,9,0],[9,0,1,0],[1,3,2,0],[2,0,3,0],[3,3,4,0],[4,0,5,4],[5,4,6,0]]
+},
+{
+  name:'北斗七星',guide:'先转动右下的桥，让它伸向脚边',
+  start:[0,0],end:[8,1],lights:[[3,0],[5,1],[7,0]],
+  parts:[
+    beam(5,5,0),wing(5,0,0,2,5,-1),
+    beam(5,0,1,0,0,1,3),beam(5,0,4),
+    beam(3,3,3),beam(3,3,4,0,0,1,3),beam(3,3,7),
+    shift(beam(3,4,7,0,1,0,4),0,0,3),beam(3,8,10,0,1,0,2)
+  ],
+  joints:[[0,0,1,4],[1,0,2,0],[2,2,3,0],[1,4,4,0],[4,0,5,0],[5,2,6,0],[6,0,7,0],[7,3,8,0]]
+},
+{
+  name:'蝶梦双环',guide:'先转动脚下的桥，沿左墙取火',
+  start:[0,0],end:[9,0],lights:[[3,0],[5,0],[7,2]],
+  parts:[
+    wing(0,0,0,0,5,1),beam(0,5,0),beam(0,5,1,0,0,1,4),
+    beam(0,5,5),shift(beam(2,5,5,1,0,0,3),0,0,3),beam(1,5,8),
+    beam(7,2,2),beam(7,2,3,0,0,1,4),
+    wing(7,2,7,1,5,1),beam(2,2,7)
+  ],
+  joints:[[0,4,1,0],[1,0,2,0],[2,3,3,0],[4,0,5,0],[4,2,0,0],
+    [0,4,6,0],[6,0,7,0],[7,3,8,0],[8,4,0,0],[8,4,9,0]]
+},
+{
+  name:'回环天井',guide:'登上转桥再转向，借右边的墙向上走',
+  start:[0,0],end:[7,0],lights:[[6,2],[3,2],[5,0]],
+  parts:[
+    beam(0,5,0),wing(0,0,0,1,5,-1),beam(2,-3,-3),beam(2,-3,-2,0,0,1,5),
+    wing(2,-3,3,2,5,-1),beam(2,2,3),
+    shift(beam(0,0,6,-1,0,0,3),0,2,0,3),beam(-3,4,6)
+  ],
+  joints:[[0,0,1,4],[1,4,2,0],[2,0,3,0],[3,4,4,0],[4,4,5,0],[4,4,6,0],[6,2,7,0]]
+},
+{
+  name:'三峰引月',guide:'把左桥转向脚边，先登左峰取火',
+  start:[0,0],end:[8,0],lights:[[3,0],[6,0],[9,0]],
+  parts:[
+    beam(5,5,0),
+    wing(0,5,0,3,5,1),beam(0,5,1,0,0,1,3),beam(0,5,4),
+    wing(6,-1,0,2,5,-1),beam(6,-1,1,0,0,1,3),beam(6,-1,4),
+    shift(beam(-2,-2,-2,-1,0,0,3),0,0,2,3),beam(-1,-2,2),beam(6,4,0),beam(1,-1,0,0,1,0,2)
+  ],
+  joints:[[0,0,1,4],[1,0,2,0],[2,2,3,0],[9,0,4,4],[4,0,5,0],[5,2,6,0],[1,4,7,0],[4,4,10,0],[10,1,7,0],[7,0,8,0]]
+}
+];
+const mirages=[
+  {name:'风轮合璧',guide:'先取双塔的灵火，再摆渡到中央',
+   start:[3,0],end:[0,0],lights:[[2,1],[4,2],[7,0]],
+   parts:[
+     beam(5,5,0),
+     wing(0,5,0,0,5,-1),
+     beam(0,5,1,0,0,1,4),
+     wing(-3,-3,1,0,5,1),
+     beam(8,3,4,0,0,1,4),
+     wing(8,3,3,1,5,1),
+     shift(beam(-2,-2,-1),0,0,-1),
+     beam(-1,0,1)
+   ],
+   joints:[[0,0,1,4],[1,0,2,0],[2,3,3,4],[3,4,4,3],[4,0,5,0],[1,4,6,0],[5,4,6,0],[5,4,0,0],[6,0,7,0]]},
+  {name:'步步凌霄',guide:'转开下层台阶，去阶梯背后取火',
+   start:[0,0],end:[11,0],lights:[[3,0],[7,0]],
+   parts:[
+     beam(0,7,0),
+     beam(0,7,1,0,0,1,2),
+     wing(0,7,3,0,3,-1),
+     beam(-2,2,1),
+     beam(0,4,0,1,0,0,3),
+     beam(2,4,1,0,0,1,2),
+     wing(2,4,3,0,3,-1),
+     beam(0,-1,1),
+     beam(1,0,-1,1,0,0,3),
+     beam(3,0,0,0,0,1,2),
+     shift(beam(3,0,2,1,0,0,3),0,0,2),
+     beam(3,-3,1)
+   ],
+   joints:[[0,0,1,0],[1,1,2,0],[2,2,3,0],[2,2,4,0],[4,2,5,0],[5,1,6,0],[6,2,7,0],[6,2,8,0],[8,2,9,0],[9,1,10,0],[10,2,11,0]]},
+  {name:'九曲回庭',guide:'先把西北转廊接向左边的石路',
+   start:[0,0],end:[10,0],lights:[[2,0],[3,2],[4,2],[7,1]],
+   parts:[
+     beam(0,9,0),
+     beam(0,5,0,0,1,0,4),
+     wing(0,0,0,0,5,1),
+     beam(2,-3,-3,1,0,0,5),
+     shift(beam(6,-2,-3,0,1,0,4),-4,0,-1),
+     beam(6,6,-3),
+     beam(1,9,0,1,0,0,8),
+     beam(6,6,-2,0,0,1,3),
+     beam(2,6,0,1,0,0,4),
+     shift(beam(2,3,0,0,1,0,3),2,0,0),
+     beam(7,5,3)
+   ],
+   joints:[[0,0,1,3],[1,0,2,4],[2,4,3,0],[3,4,4,0],[4,3,7,2],[0,0,6,0],[6,7,5,0],[5,0,7,0],[7,2,8,3],[8,0,9,2],[10,0,9,0],[8,2,9,2]]},
+  {name:'两极星河',guide:'把底端的折桥转向小狐',
+   start:[0,0],end:[8,0],lights:[[9,0],[10,0],[2,2],[5,1]],
+   parts:[
+     beam(6,1,1),
+     wing(5,5,0,2,5,1),
+     beam(5,5,1,0,0,1,4),
+     shift(beam(1,2,1,0,1,0,5),-3,0,0),
+     beam(5,5,5),
+     beam(5,5,6,0,0,1,4),
+     wing(5,5,10,0,5,1),
+     shift(beam(5,0,5,0,1,0,5),3,0,0),
+     beam(1,6,6),
+     beam(0,3,3),
+     beam(3,0,0)
+   ],
+   joints:[[0,0,1,4],[1,0,2,0],[2,3,4,0],[4,0,5,0],[5,3,6,0],[6,4,8,0],[1,4,3,4],[3,0,4,0],[7,4,4,0],[7,0,6,4],[3,0,9,0],[7,4,10,0]]},
+  {name:'云海潮汐',guide:'站上长桥，试着在每层泊岸',
+   start:[0,0],end:[11,0],lights:[[8,0],[5,0],[9,0],[3,1]],
+   parts:[
+     beam(-1,4,-1),
+     shift(beam(0,4,-1,1,0,0,4),0,0,2,4),
+     beam(6,6,3,1,0,0,4),
+     beam(9,6,4,0,0,1,3),
+     wing(9,6,7,2,3,1),
+     beam(5,-1,3),
+     beam(-4,3,2,1,0,0,3),
+     beam(-4,3,0,0,0,1,2),
+     beam(-4,3,-1),
+     beam(-4,-1,2,0,1,0,3),
+     beam(6,6,7),
+     beam(7,7,2)
+   ],
+   joints:[[1,0,9,2],[0,0,1,0],[1,3,2,0],[2,3,3,0],[3,2,4,0],[4,2,5,0],[4,2,10,0],[1,3,10,0],[1,0,6,2],[6,0,7,1],[7,0,8,0],[1,3,11,0]]},
+  {name:'双角擎天',guide:'先点亮两角的灵火，再登上中央天梯',
+   start:[0,0],end:[7,0],lights:[[14,0],[15,0],[12,0],[13,0]],
+   parts:[
+     wing(5,5,0,2,5,1),
+     beam(0,5,0),
+     beam(0,5,1,0,0,1,4),
+     wing(0,5,5,3,4,1),
+     beam(2,-3,-3),
+     beam(2,-3,-2,0,0,1,4),
+     wing(2,-3,2,2,4,-1),
+     beam(-3,-3,4),
+     beam(-3,-3,-2,0,0,1,6),
+     beam(-3,-3,-3),
+     shift(beam(1,4,2),0,-2,0),
+     shift(beam(4,1,2),-2,0,0),
+     beam(-3,2,5,1,0,0,3),
+     beam(-1,-6,2,0,1,0,3),
+     beam(-2,0,-2),
+     beam(0,-2,-2)
+   ],
+   joints:[[10,0,14,0],[11,0,15,0],[0,4,1,0],[0,4,4,0],[1,0,2,0],[2,3,3,0],[3,3,10,0],[4,0,5,0],[5,3,6,0],[6,3,11,0],[3,3,12,2],[6,3,13,2],[8,0,9,0],[8,5,7,0],[10,0,9,0],[11,0,9,0]]}
+];
+const late=[
+  // 16. A bridge becomes a wall. The far tip can visit three pedestals.
+  {name:'折扇问月',guide:'紫金桥可以立起，再翻到另一边',start:[5,0],end:[7,2],lights:[[2,0],[4,0],[6,0]],
+    parts:[
+      rail(4,0,3,5,2),fold(0,0,0,0,4),rail(-4,-4,1),
+      dial(-4,0,2,3,4,3,-1),rail(-4,4,0),rail(6,2,0),
+      rail(-8,0,4),rail(0,-1,3,3,3)
+    ],joints:[[5,0,0,1],[0,0,1,3],[1,3,2,0],[1,3,3,0],[3,3,4,0],[3,3,2,0],[3,3,6,0],[1,0,7,0]]},
+  // 17. Two turning arms share a single axle. Stand on an island between turns.
+  {name:'同心双鹤',guide:'带有双环的两座桥会同时转向',start:[0,0],end:[6,0],lights:[[3,0],[5,0],[8,0]],coupled:[[1,4]],
+    parts:[
+      rail(-4,5,1),dial(-4,1,3,3,4,3,-1),rail(-4,-3,0,4,3),rail(-8,1,1),
+      dial(3,1,0,0,4,3,1),rail(3,5,4),rail(7,1,3),
+      shift(rail(-5,-5,1,0,3),2,0,0,3),rail(2,-5,0,5,3),rail(3,-3,2,1,4)
+    ],joints:[[0,0,1,3],[1,3,2,0],[1,3,3,0],[4,3,5,0],[4,3,6,0],[2,2,7,0],[7,2,8,0],[8,2,9,0],[9,3,4,0]]},
+  // 18. The two missing corners of a hexagon are separated by depth.
+  {name:'倒悬星盘',guide:'先去中间的灵火，再找天梯的另一端',start:[0,0],end:[7,0],lights:[[1,0],[3,0],[5,0]],
+    parts:[
+      rail(0,4,1),fold(0,0,3,1,4),rail(0,-4,0,2,4),rail(-4,-4,2),
+      shift(rail(-4,0,0,5,3),0,-1,0,4),rail(-2,3,4),
+      dial(4,0,3,3,4,3,1),rail(8,0,0),rail(4,-4,0,2,4)
+    ],joints:[[0,0,1,3],[1,3,2,0],[1,3,3,0],[3,0,2,3],[4,0,3,0],[4,2,5,0],[6,3,7,0],[6,3,8,0],[2,0,8,3]]},
+  // 19. A flight of steps with a shifting vanishing point.
+  {name:'逐日云阶',guide:'两侧的云阶各有三处停靠点',start:[0,0],end:[8,0],lights:[[2,0],[4,0],[6,0],[9,0]],
+    parts:[
+      rail(-3,4,0),shift(rail(-2,4,3,0,3),0,0,2,3),rail(-5,2,0),
+      rail(-7,0,1,4,3),rail(-5,-4,0),fold(-1,-4,4,2,4),
+      rail(3,-4,2),shift(rail(0,-3,2,0,3),0,0,-2,3),rail(7,1,2),rail(5,-1,0),rail(-9,-3,3,0,5)
+    ],joints:[[0,0,1,0],[1,0,2,0],[1,0,3,0],[3,2,10,0],[10,4,4,0],[4,0,5,3],[5,3,6,0],[5,0,7,0],[7,2,9,0],[7,2,8,0]]},
+  // 20. Fold a triangle into an open book, then cross the spine.
+  {name:'山海对卷',guide:'两页折桥共用一条书脊',start:[0,0],end:[9,0],lights:[[2,0],[4,0],[6,0],[10,2]],
+    parts:[
+      rail(-4,4,0),fold(-4,0,3,1,4),rail(-8,-4,1),rail(-4,-4,5,0,4),
+      rail(0,-4,2),fold(0,0,2,3,4),rail(0,4,4),dial(4,0,0,1,4,3,1),
+      rail(4,4,1),rail(4,-4,3),rail(5,5,3,5,3)
+    ],joints:[[0,0,1,3],[1,3,2,0],[1,3,3,0],[3,3,4,0],[4,0,5,3],[5,3,6,0],[5,0,7,3],[7,3,8,0],[8,0,10,0],[7,3,9,0]]},
+  // 21. Transfer between coupled celestial wheels by riding a short lift.
+  {name:'日月共轨',guide:'在最高处换乘，双环会带动远端的桥',start:[0,0],end:[8,3],lights:[[2,0],[3,0],[7,3],[9,0]],coupled:[[1,5]],
+    parts:[
+      rail(-3,4,2),dial(-3,1,0,0,3,4,1),rail(-6,1,4),rail(-3,-2,1),
+      shift(rail(0,1,3,5,2),0,-2,0,3),dial(3,1,3,3,3,4,1),rail(6,1,0),
+      rail(3,-2,3,4,4),rail(3,4,0,0,4),rail(0,-4,1)
+    ],joints:[[0,0,1,2],[1,2,2,0],[1,2,3,0],[1,2,4,0],[4,0,5,2],[5,2,6,0],[5,2,7,0],[5,2,8,0],[4,0,9,0]]},
+  // 22. Three independent axes around a vertical hollow.
+  {name:'三重天门',guide:'翻转长桥，墙的另一头通向第二座门',start:[0,0],end:[10,0],lights:[[2,0],[11,2],[6,0],[8,0]],
+    parts:[
+      rail(-5,3,2),fold(-5,0,4,3,3),rail(-8,-3,0),rail(-5,-3,1,0,2),
+      rail(-3,-3,3),dial(0,-3,4,0,3,3,1),rail(3,-3,0),fold(0,0,2,1,3,-1,2),
+      rail(0,3,0),dial(3,3,1,0,3,3,1),rail(3,6,4),rail(6,3,4,4,3)
+    ],joints:[[0,0,1,2],[1,2,2,0],[1,2,3,0],[3,1,4,0],[4,0,5,2],[5,2,6,0],[5,2,7,0],[7,2,8,0],[7,2,9,0],[9,2,10,0],[9,2,11,0]]},
+  // 23. The last star is at the seam between a folding tower and its reflection.
+  {name:'万灯归明',guide:'双环同转，留意光桥交会时的空隙',start:[0,0],end:[12,0],lights:[[2,0],[4,0],[6,0],[10,0],[13,0]],coupled:[[3,9]],
+    parts:[
+      rail(-5,4,2),fold(-5,1,0,3,3),rail(-8,-2,4),dial(-5,-2,3,2,3,3,1),
+      rail(-5,-5,4),rail(-2,-2,0,4,2),rail(-4,-4,1),shift(rail(-1,-2,1,0,1),0,0,-2,3),
+      rail(4,2,3),dial(4,-1,1,0,3,3,1),rail(7,-1,3),fold(4,-4,1,2,3),
+      rail(7,-4,3),rail(2,-5,2),rail(4,-2,4,3,2)
+    ],joints:[[0,0,1,2],[1,2,2,0],[1,2,3,0],[3,2,4,0],[3,2,5,0],[5,1,6,0],[5,0,7,0],[7,0,8,0],[11,2,13,0],[9,2,8,0],[9,2,10,0],[9,0,14,0],[14,1,11,0],[11,2,12,0]]}
+];
+const LV=[...wonders,...skyways,...mirages,...late];
+for(const L of LV){if(L.coupled)for(const [a,b] of L.coupled){L.parts[a].buddy=b;L.parts[b].buddy=a;L.parts[b].follower=true}}
+
+// A joint is an allowed contact between sockets. It closes only when their
+// projections are adjacent. The inspection camera never changes topology.
+function templeBoard(L,k,physicalOnly=false){
   const map=new Map();
   L.parts.forEach((p,i)=>p.points.forEach((_,j)=>{
-    const [x,y,z]=worldPoint(p,j,k[i]),id=key(i,j);
-    map.set(id,{id,i,j,a:Math.round(x-z),b:Math.round(y-z),z,links:[]});
+    const [x,y,z]=worldPoint(p,j,k[i]).map(Math.round),id=key(i,j);
+    map.set(id,{id,i,j,a:x-z,b:y-z,x,y,z,links:[]});
   }));
   function join(i,j,u,v){
-    const left=map.get(key(i,j)),right=map.get(key(u,v));
-    const da=Math.abs(left.a-right.a),db=Math.abs(left.b-right.b);
-    if(da+db===1||da===1&&db===1&&(left.a-right.a)===(left.b-right.b)){
-      left.links.push(right);right.links.push(left);
-    }
+    const l=map.get(key(i,j)),r=map.get(key(u,v));
+    const a=l.a-r.a,b=l.b-r.b;
+    if(Math.abs(a)+Math.abs(b)!==1&&!(a===b&&Math.abs(a)===1))return;
+    if(physicalOnly&&Math.abs(l.x-r.x)+Math.abs(l.y-r.y)+Math.abs(l.z-r.z)!==1)return;
+    l.links.push(r);r.links.push(l);
   }
   for(const {i,j} of map.values())if(j)join(i,j-1,i,j);
   for(const joint of L.joints)join(...joint);
   return map;
 }
-function templeAdvice(L,start){
-  const seen=new Set(),q=[[start,null]];
-  for(let h=0;h<q.length;h++){
-    const [s,first]=q[h],id=[s.i,s.j,s.mask,...s.k].join();
-    if(seen.has(id))continue;
-    seen.add(id);
-    if(solved(L,s))return first;
-    const tile=templeBoard(L,s.k).get(key(s.i,s.j));
-    for(const {i,j,id} of tile.links)q.push([collect(L,{...s,i,j}),first||{id}]);
-    L.parts.forEach((p,i)=>{
-      if(p.n)q.push([change(L,s,i,1-s.k[i]),first||{i,step:1-2*s.k[i]}]);
-    });
+const tables=new WeakMap();
+function atlas(L){
+  if(tables.has(L))return tables.get(L);
+  let count=0,poses=1;
+  const axes=[],offsets=L.parts.map((p,i)=>{
+    if(p.n&&!p.follower){axes.push({i,n:p.n,m:poses});poses*=p.n}
+    const v=count;count+=p.points.length;return v;
+  });
+  const boards=[],tiles=L.parts.flatMap((p,i)=>p.points.map((_,j)=>({i,j,id:key(i,j)})));
+  const lights=tiles.map(({id})=>{
+    const index=L.lights.findIndex(v=>key(...v)===id);
+    return index<0?0:1<<index;
+  });
+  const code=k=>axes.reduce((v,a)=>v+a.m*k[a.i],0);
+  function pose(c){
+    if(boards[c])return boards[c];
+    const k=L.parts.map(()=>0),switches=[];
+    for(const {i,n,m} of axes){
+      k[i]=Math.floor(c/m)%n;
+      const buddy=L.parts[i].buddy;
+      if(buddy!=null)k[buddy]=k[i];
+      for(const step of [-1,1])if(k[i]+step>=0&&k[i]+step<n)switches.push({i,step,next:c+step*m});
+    }
+    const map=templeBoard(L,k);
+    const edges=Array.from(map.values(),v=>v.links.map(t=>offsets[t.i]+t.j));
+    return boards[c]={k,map,switches,edges};
   }
+  const data={poses,count,offsets,tiles,lights,code,pose};
+  tables.set(L,data);return data;
 }
-
-function cells(p,k){
-  if(p.t==='f')return p.cells;
-  if(p.t!=='r')return p.cells.map(([a,b,z])=>[a+p.dx*k,b+p.dy*k,z+(p.t==='l'?k:0)]);
-  const out=[[p.a,p.b,p.z]];
-  for(const arm of p.arms){
-    const t=(+arm+k)*Math.PI/2;
-    for(let i=1;i<=p.length;i++)out.push([p.a+i*Math.cos(t),p.b+i*Math.sin(t),p.z]);
-  }
-  return out;
-}
-function board(L,k){
-  if(L.temple)return templeBoard(L,k);
-  const map=new Map();
-  L.parts.forEach((p,i)=>cells(p,k[i]).forEach(([x,y,z],j)=>{
-    const a=Math.round(x),b=Math.round(y),id=key(a,b);
-    if(!map.has(id)||map.get(id).z<z)map.set(id,{i,j,a,b,z,id});
-  }));
-  return map;
-}
-const position=(L,s)=>L.temple?[s.i,s.j]:cells(L.parts[s.i],s.k[s.i])[s.j].map(Math.round);
 function initial(L){
-  const k=L.parts.map(()=>0),{i,j}=board(L,k).get(key(...L.start));
-  return {k,i,j,mask:0,moves:0};
+  return {k:L.parts.map(()=>0),i:L.start[0],j:L.start[1],mask:0,moves:0};
 }
 const complete=(L,s)=>s.mask===(1<<L.lights.length)-1;
-const solved=(L,s)=>complete(L,s)&&key(...position(L,s))===key(...L.end);
+const solved=(L,s)=>complete(L,s)&&s.i===L.end[0]&&s.j===L.end[1];
 function collect(L,s){
-  const index=L.lights.findIndex(v=>key(...v)===key(...position(L,s)));
-  if(index>=0)s.mask|=1<<index;
+  const idx=L.lights.findIndex(([i,j])=>s.i===i&&s.j===j);
+  if(idx!==-1)s.mask|=1<<idx;
   return s;
 }
-function change(L,s,i,v){
-  const k=s.k.slice();k[i]=v;
-  const next={...s,k,moves:s.moves+1};
-  const top=board(L,k).get(key(...position(L,next)));
-  return top.i===s.i&&top.j===s.j?collect(L,next):null;
+function change(L,s,i,value){
+  const p=L.parts[i];
+  if(!p.n||value<0||value>=p.n||!Number.isInteger(value))return null;
+  const k=s.k.slice();k[i]=value;
+  if(p.buddy!=null)k[p.buddy]=value;
+  return {...s,k,moves:s.moves+Math.abs(value-s.k[i])};
 }
-function routes(L,s,map=board(L,s.k)){
-  const start=key(...position(L,s)),paths=new Map([[start,[]]]);
+function routes(L,s){
+  const a=atlas(L),map=a.pose(a.code(s.k)).map,paths=new Map([[key(s.i,s.j),[]]]);
   for(const [id,path] of paths){
-    const {a,b,links}=map.get(id);
-    if(links){
-      for(const t of links)if(!paths.has(t.id))paths.set(t.id,[...path,t]);
-      continue;
-    }
-    for(const [dx,dy] of dir){
-      const t=map.get(key(a+dx,b+dy));
-      if(t&&!paths.has(t.id))paths.set(t.id,[...path,t]);
-    }
+    for(const t of map.get(id).links)if(!paths.has(t.id))paths.set(t.id,[...path,t]);
   }
   return paths;
 }
-// Search the same walk and switch transitions the player can perform.
-const cache=new WeakMap();
+// A queue per mechanism cost makes walking free. A hint may cross an entire
+// uninterrupted walkway, but cannot skip a flame or ride an unoperated lift.
 function advice(L,start){
-  if(L.temple)return templeAdvice(L,start);
-  // No two mechanisms share a projected tile in our levels. Precompute each
-  // orientation once, then use tile identity to transport riders between maps.
-  if(!cache.has(L)){
-    const movable=[],lights=new Map(L.lights.map((v,i)=>[key(...v),1<<i]));
-    let count=0,states=1;
-    const pieces=L.parts.map((p,i)=>{
-      const base=count;count+=cells(p,0).length;
-      if(p.n){movable.push({i,n:p.n,m:states});states*=p.n}
-      return {base,forms:Array.from({length:p.n||1},(_,v)=>cells(p,v).map(([x,y],j)=>{
-        const a=Math.round(x),b=Math.round(y),id=key(a,b);
-        return {id,a,b,t:base+j,light:lights.get(id)||0};
-      }))};
-    });
-    const graphs=Array.from({length:states},(_,code)=>{
-      const k=L.parts.map(()=>0);
-      for(const {i,n,m} of movable)k[i]=Math.floor(code/m)%n;
-      const tiles=pieces.flatMap((p,i)=>p.forms[k[i]]),map=new Map(tiles.map(t=>[t.id,t]));
-      const links=tiles.map(({a,b})=>dir.map(([x,y])=>map.get(key(a+x,b+y))).filter(Boolean));
-      const switches=[];
-      for(const {i,n,m} of movable){
-        for(const step of [1,-1]){
-          const dest=k[i]+step;
-          if(L.parts[i].t!=='r'&&(dest<0||dest>=n))continue;
-          switches.push({i,step,next:code+(mod(dest,n)-k[i])*m});
-        }
+  const {poses,offsets,pose,count,lights,tiles,code}=atlas(L),masks=1<<L.lights.length;
+  const goal=offsets[L.end[0]]+L.end[1],total=poses*count*masks;
+  const costs=new Uint16Array(total).fill(65535);
+  let cur=[],next=[],cost=0;
+  function push(c,t,mask,first,later){
+    const h=(c*count+t)*masks+mask,v=cost+(later?1:0);
+    if(costs[h]<=v)return;
+    costs[h]=v;(later?next:cur).push({c,t,mask,first,h});
+  }
+  push(code(start.k),offsets[start.i]+start.j,start.mask,null,false);
+  while(cur.length){
+    for(let head=0;head<cur.length;head++){
+      const {c,t,mask,first,h}=cur[head];
+      if(costs[h]<cost)continue;
+      if(t===goal&&mask===masks-1)return first;
+      const {edges,switches}=pose(c);
+      for(const dest of edges[t]){
+        const newMask=mask|lights[dest];
+        const action=first?.fixed?first:{id:tiles[dest].id,fixed:newMask!==mask};
+        push(c,dest,newMask,action,false);
       }
-      return {tiles,links,switches};
-    });
-    cache.set(L,{graphs,count,movable,pieces});
-  }
-  const {graphs,count,movable,pieces}=cache.get(L);
-  const target=key(...L.end),all=(1<<L.lights.length)-1;
-  const seen=new Uint8Array(graphs.length*count*(all+1)),q=[];
-  function push(c,t,mask,first){
-    const idx=(c*count+t)*(all+1)+mask;
-    if(!seen[idx]){seen[idx]=1;q.push({c,t,mask,first})}
-  }
-  const origin=movable.reduce((v,{i,m})=>v+m*start.k[i],0);
-  push(origin,pieces[start.i].base+start.j,start.mask,null);
-  for(let h=0;h<q.length;h++){
-    const {c,t,mask,first}=q[h],g=graphs[c];
-    if(g.tiles[t].id===target&&mask===all)return first;
-    for(const v of g.links[t])push(c,v.t,mask|v.light,first||{id:v.id});
-    for(const {i,next,step} of g.switches)push(next,t,mask|graphs[next].tiles[t].light,first||{i,step});
+      for(const sw of switches){
+        push(sw.next,t,mask,first?{...first,fixed:true}:{i:sw.i,step:sw.step,fixed:true},true);
+      }
+    }
+    cur=next;next=[];cost++;
   }
 }
 
@@ -403,14 +571,38 @@ function layer(el){
   el.width=cv.width;el.height=cv.height;
   g=el.getContext('2d');g.setTransform(d,0,0,d,0,0);g.lineJoin=g.lineCap='round';
 }
+palettes.push(
+ ['#183359','#4a75a2','#f19d96','#564281','#394477','#172344','#ffe6a7'],
+ ['#17454c','#36868b','#e7dda8','#438e99','#274f6c','#172d48','#e1ffff'],
+ ['#26173f','#5f3e88','#f493a7','#9d548d','#493661','#23143f','#fff0cb'],
+ ['#222c53','#526996','#bee8f5','#647cae','#414876','#171d40','#f2fffb']
+);
+const seasons=[0,1,2,6,3,5,4,0,7,1,6,2,8,3,5,7,0,6,3,4,8,5,7];
 function landscape(){
   layer(sky);
-  const r=seed(230+lv*117),m=Math.min(w,h),p=palettes[L.temple?lv:(lv-wonders.length)%5];
+  const r=seed(230+lv*117),m=Math.min(w,h),p=palettes[seasons[lv]],night=seasons[lv]>=5;
+  document.body.classList.toggle('night',night);
+  stone=night?['#fff2d4','#db9586','#846496']:['#fff5d8','#f8bd89','#ae7290'];
   g.fillStyle=gradient(0,h,...p.slice(0,6));g.fillRect(0,0,w,h);
-  const x=w*(w<h?.78:.755),y=h*(w<h?.235:.255),radius=m*(w<h?.125:.095);
+  if(night){
+    for(let i=0;i<330;i++){
+      const x=w*r(),y=h*r()*.63,k=r()**3;
+      oval(x,y,.42+k,.42+k,'#fffcde9c');
+      if(k>.95){line([[x-3,y],[x+3,y]],'#fffbb6',.65);line([[x,y-5],[x,y+5]],'#fffbb6',.65)}
+    }
+  }
+  const x=w*(lv%3===1?.22:w<h?.75:.78),y=h*(w<h?.21:.255),radius=m*(night?.121:w<h?.125:.095);
   glow(x,y,radius*3.8,'#fff1aeaa');oval(x,y,radius,radius,p[6]);
   for(let k of [1.1,1.34]){
     g.beginPath();g.arc(x,y,radius*k,0,tau);strokes('#fffacd67',1);
+  }
+  if(night){
+    if(seasons[lv]===7)oval(x+radius*.16,y-radius*.07,radius*.914,'#945e90');
+    for(let i=0;i<3;i++){
+      g.beginPath();g.ellipse(x,y,radius*(1.72+i*.5),radius*.49,-.52+i*.18,0,tau);
+      strokes('#ffefba80',.8);
+    }
+    glow(x,y,radius*2,'#fae3b946');
   }
   function band(x,y,a,b,c){
     g.beginPath();g.moveTo(x-a,y);
@@ -418,7 +610,7 @@ function landscape(){
     g.bezierCurveTo(x,y-b,x-b,y-b*2,x+b,y-b*2);
     g.bezierCurveTo(x+a*.38,y-b*2,x+a*.11,y-b*.2,x+a,y);g.fillStyle=c;g.fill();
   }
-  for(let i=0;i<23;i++)band(r()*w,h*(.09+r()*.45),m*(.07+r()*.33),m*r()*.014,'#fff9df3d');
+  for(let i=0;i<(night?7:23);i++)band(r()*w,h*(.09+r()*.45),m*(.07+r()*.33),m*r()*.014,'#fff9df3d');
   // Layered karst peaks. Midpoint displacement gives each ridge a unique profile.
   function ridge(x,y,a,b,rough,out){
     if(a-x<3){out.push([a,b]);return}
@@ -451,7 +643,7 @@ function landscape(){
     g.restore();
     for(let i=0;i<15;i++)band(r()*w,base-h*r()*.19,w*(.1+r()*.25),m*r()*.012,'#ffe1c430');
   }
-  for(let i=0;i<9;i++){
+  for(let i=0;i<(night?0:9);i++){
     const bx=w*.14+r()*m*.21,by=h*.18+r()*m*.106,sz=m*(.004+r()*.009);
     g.save();g.translate(bx,by);g.rotate((r()-.5)*.7);g.scale(sz,sz);
     poly([[-1,-.42],[-.26,-.29],[0,-.02],[.3,-.47],[1,-.68],[.32,-.28],[.06,.22],[-.38,-.15]],'#75465cbb');g.restore();
@@ -479,7 +671,7 @@ function air(t,front){
   for(let i=0;i<(front?26:64);i++){
     const x=mod(w*r()+sin(t*.42+i)*12-t*(3+r()*6),w),y=mod(h*r()+t*(5+r()*11),h);
     const size=m*(.001+r()*.003);
-    if(front)oval(x,y,size,size*.49,'#ff7a7985',i+t);
+    if(front)oval(x,y,size,size*.49,seasons[lv]>=5?'#fff0a985':'#ff7a7985',i+t);
     else oval(x,y,size*.48,size*.48,'#fffbe0ac');
   }
 }
@@ -487,21 +679,8 @@ function air(t,front){
 // Orthographic camera and local-to-world modelling transforms.
 const X=.8660254,Y=.48;
 function project(x,y,z){return [ox+X*(x-y)*s,oy+Y*(x+y-2*z)*s]}
-// Split the viewing rays by elevation for the optional inspection view.
 let tilt=0,inspecting=false;
-function origin(a,b,z=0){
-  const [x,y]=project(a+z,b+z,z);
-  return [x+.5*s*tilt*(z-1.5),y-.7*s*tilt*(z-1.5)];
-}
-function model(a,b,z=0,angle=0){
-  const c=cos(angle),q=sin(angle);
-  const [u,v]=origin(a,b,z);
-  return (x,y,h)=>{
-    const [dx,dy]=project(c*x-q*y,q*x+c*y,h);
-    return [u+dx-ox,v+dy-oy];
-  };
-}
-const stone=['#fff5d8','#f8bd89','#ae7290'],trim=['#fff3ce','#de8a66','#854965'],
+let stone=['#fff5d8','#f8bd89','#ae7290'],trim=['#fff3ce','#de8a66','#854965'],
   wood=['#ffbd6b','#e36239','#952e3e'],tile=['#585277','#433957','#2a2949'],
   gold=['#fff6b6','#ffbc58','#cc6840'],jade=['#61dad0','#299b9e','#27637a'];
 function box(M,x,y,z,dx,dy,dz,pal,cap=true){
@@ -513,38 +692,6 @@ function box(M,x,y,z,dx,dy,dz,pal,cap=true){
   }
   if(cap)poly(top,pal[0],.4);
   return top;
-}
-function pillar(M,depth,important=false){
-  const [x,y]=M(0,0,0);
-  const c=['#ffddb1',gradient(y,y+depth*s,'#faaf79','#ffc99b','#d8898d','#9d6b91'),gradient(y,y+depth*s,'#925373','#bb7990','#99648b','#665084')];
-  box(M,0,0,-.2,.89,.89,depth,c);
-  for(const side of [0,1]){
-    const F=(u,v)=>side?M(.447,u,v):M(u,.447,v);
-    const shadow=side?'#603b67':'#b56360',rim=side?'#ffb69d':'#ffebbc';
-    for(const u of [-.372,.372])line([F(u,-.44),F(u,-depth)],shadow+'70',s*.022);
-    if(depth<1.8)continue;
-    const arch=(a,b)=>Array.from({length:19},(_,i)=>F(a*cos(PI*i/18),b+a*1.86*sin(PI*i/18)));
-    const bottom=-Math.min(depth-.25,important?3.3:2.3);
-    const v=important?.226:.134;
-    poly([F(-v,bottom),F(v,bottom),...arch(v,-1.1)],gradient(y+s*.7,y+s*3,side?'#49305a':'#8b4c61',side?'#905376':'#db8670'));
-    line([F(v,bottom),...arch(v,-1.1),F(-v,bottom)],rim+'9c',s*.021);
-    line([F(.31,-.58),F(-.31,-.58)],shadow+'74',.014*s);
-    if(important){
-      for(let i=0;i<3;i++)line([F(-.12+i*.12,-1.08),F(-.12+i*.12,bottom)],'#ffca8570',.018*s);
-      for(let i=0;i<2;i++)line([F(-v,-1.4-i*.33),F(v,-1.4-i*.33)],'#ffc88266',.02*s);
-    }
-  }
-  box(M,0,0,-.26,.96,.96,.11,trim);box(M,0,0,-.21,1,1,.08,gold);
-  if(depth>3.4){box(M,0,0,-2.7,.96,.96,.11,trim,false);box(M,0,0,-2.63,1,1,.07,stone,false)}
-}
-function banner(M,side){
-  const F=(u,z)=>side?M(.472,u,z):M(u,.472,z);
-  poly([F(-.195,-.41),F(.195,-.41),F(.195,-1.8),F(0,-2.08),F(-.195,-1.8)],side?'#99304d':'#dc493f');
-  for(const u of [-.16,.16])line([F(u,-.45),F(u,-1.76),F(0,-1.99)],'#ffbd67',s*.014);
-  line([F(-.25,-.4),F(.25,-.4)],'#fdc362',s*.052);
-  poly([F(0,-.82),F(.1,-1.13),F(0,-1.43),F(-.1,-1.13)],'#ffe088');
-  poly([F(0,-.96),F(.054,-1.13),F(0,-1.3),F(-.054,-1.13)],'#ca483e');
-  line([F(0,-2.02),F(0,-2.34)],'#ffb464',s*.028);
 }
 function roof(M,z,r,height){
   // Swept eaves lofted between a square ridge and curved outer corner beams.
@@ -605,42 +752,7 @@ function tree(x,y,size,rand){
   }
   g.restore();
 }
-function scenery(){
-  const r=seed(lv+17);
-  const u=lv===wonders.length?-2.83:bounds.left-.4,v=lv===wonders.length?-1.12:bounds.top+1.12;
-  const a=(u/X+v/Y)/2,b=(v/Y-u/X)/2;
-  const M=model(a,b,1);
-  g.save();g.globalAlpha=lv===wonders.length?1:.45;
-  box(M,0,0,-.26,1.25,1.25,7,['#eee0cf','#ec9985','#9e6485']);
-  for(let i=0;i<6;i++)box(M,0,0,-.06-i*.09,1.72-i*.085,1.72-i*.085,.09,i===1?gold:trim);
-  for(let i=0;i<5;i++)box(M,0,0,-2.2-i*.11,1.5-i*.055,1.5-i*.055,.11,i===0?stone:trim,false);
-  box(M,0,0,.04,1.78,1.78,.13,stone);
-  shrine(M,lv===wonders.length?2:1,lv===wonders.length?1:.76);
-  tree(...M(-.5,.53,.04),.63*s,r);
-  if(lv===wonders.length){
-    const Q=model(1,-2.3,0);
-    pillar(Q,7,true);box(Q,0,0,.05,1.23,1.23,.26,stone);
-    tree(...Q(0,0,.03),s*.74,r);
-    const B=model(-2,4.98);
-    pillar(B,6);box(B,0,0,-.11,1,1,.24,stone);
-    tree(...B(-.12,.05,-.11),s*.8,r);
-  }
-  g.restore();
-}
-function gate(a,b){
-  const M=model(a,b,board(L,state.k).get(key(a,b)).z);
-  for(const u of [-.52,.52]){
-    box(M,u,0,.18,.21,.21,.18,trim);
-    box(M,u,0,1.47,.125,.125,1.32,wood);
-    for(const z of [.27,1.1,1.39])box(M,u,0,z,.152,.152,.068,gold);
-  }
-  box(M,0,0,1.36,1.57,.16,.13,wood);
-  box(M,0,0,1.55,1.38,.38,.1,gold);
-  roof(M,1.57,.81,.59);
-  box(M,0,0,2.15,.11,.11,.18,gold);
-  line([M(0,0,1.39),M(0,0,.92)],'#793048',s*.026);
-}
-function goalPoint(){if(L.temple){const t=spot(key(...L.end));return [t.x,t.y]}return origin(...L.end,board(L,state.k).get(key(...L.end)).z)}
+function goalPoint(){const t=spot(key(...L.end));return [t.x,t.y]}
 function goalLight(t){
   const [x,y]=goalPoint(),on=complete(L,state);
   g.save();g.translate(x,y-s*(.78+.036*sin(t*2)));g.scale(s,s);
@@ -655,11 +767,151 @@ function goalLight(t){
   g.restore();
 }
 
+const badge=p=>p.t==='fold'?0:Math.floor(p.points.length/2);
+function decorate(entries,rand){
+  // Find spare skyline around the actual silhouette for the non-walkable islands.
+  // Reserve the entire sweep so ornaments never pop in and out on a turn.
+  const sweep=bounds.map(({point:[a,b,z]})=>{const [x,y]=templeModel(a,b,z)(0,0,0);return {x,y}});
+  const unit=s,night=seasons[lv]>=5;
+  const clear=(x,y,rx,ry)=>sweep.every(t=>Math.abs(t.x-x)>rx*unit||Math.abs(t.y-y)>ry*unit);
+  const fixed=entries.filter(t=>!t.p.n&&!t.isWall);
+  // Colonnades give the stationary spans depth. Leave their centres open
+  // so a moving beam can still be seen through the arch.
+  for(const t of fixed){
+    if(t.p.points.length<3||t.j===0||t.j===t.p.points.length-1)continue;
+    const M=t.M;
+    if(t.j%3===1&&clearExceptBeam(t,fixed)){
+      const height=1.8+rand()*1.3;
+      box(M,0,0,-.61,.54,.54,height,['#ffdeb7','#de9674','#835474']);
+      box(M,0,0,-1,.72,.72,.14,trim);
+      box(M,0,0,-height-.54,.7,.7,.13,gold);
+      box(M,0,0,-height-.69,.47,.47,.22,trim);
+      box(M,0,0,-height-.92,.27,.27,.18,gold);
+      for(let i=0;i<2;i++){
+        const F=(u,v)=>i?M(.28,u,v):M(u,.28,v);
+        poly([F(-.09,-height-.42),F(-.09,-1.42),F(0,-1.2),F(.09,-1.42),F(.09,-height-.42)],i?'#463559':'#954356');
+      }
+    }
+  }
+  function clearExceptBeam(t,list){
+    return !list.some(u=>u.i!==t.i&&Math.abs(u.x-t.x)<1.2*s&&u.y>t.y&&u.y<t.y+3.2*s);
+  }
+  const bases=fixed.filter(t=>t.j===0&&t.id!==key(...L.start)&&t.id!==key(...L.end));
+  let count=0;
+  for(const t of bases){
+    if(count>=5||fixed.some(u=>u!==t&&Math.abs(u.x-t.x)<1.5*s&&u.y>t.y&&u.y<t.y+4.3*s))continue;
+    const M=t.M;
+    if((lv+count)%3===0){
+      const a=M(-.34,.34,-.52),b=M(.28,.34,-.52);
+      const gradientWater=gradient(a[1],a[1]+s*4.5,'#88ffedce','#88ecff78','#77bff900');
+      poly([a,b,[b[0]+.26*s,b[1]+4.5*s],[a[0]-.18*s,a[1]+4.5*s]],gradientWater);
+      for(const f of [.1,.22,.5,.86]){
+        const x=lerp(a[0],b[0],f);
+        line([[x,a[1]],[x,s*3.3+a[1]]],gradient(a[1],a[1]+s*3,'#ffffeea2','#effff000'),s*.034);
+      }
+    }else monumentBase(M,false);
+    count++;
+  }
+  for(const sign of [-1,1]){
+    const edge=sign<0?Math.min(...sweep.map(t=>t.x)):Math.max(...sweep.map(t=>t.x));
+    const x=clamp(edge+sign*1.42*unit,1.34*unit,w-1.34*unit);
+    for(const yy of (sign>0?[.36,.46,.59,.68]:[.62,.44,.52,.34])){
+      const y=h*yy;
+      if(!clear(x,y,2.1,2.76))continue;
+      const M=(a,b,z)=>[x+X*(a-b)*unit*.77,y+Y*(a+b-2*z)*unit*.77];
+      box(M,0,0,-.24,1.44,1.44,.5,stone);
+      monumentBase(M,false);
+      if((sign>0)===(lv%2===0)){
+        shrine((a,b,z)=>M(a,b,z-.22),lv%3===0?1:2,.84);
+        if(night)glow(x,y-s,.82*s,'#ffb95473');
+      }else tree(...M(0,0,-.24),unit*.75,rand);
+      break;
+    }
+  }
+}
+function landingCues(t){
+  const graph=atlas(L),m=graph.pose(graph.code(state.k)).map;
+  for(const a of m.values())for(const b of a.links){
+    if(a.i>=b.i||Math.abs(a.x-b.x)+Math.abs(a.y-b.y)+Math.abs(a.z-b.z)===1)continue;
+    const u=spot(a.id),v=spot(b.id),x=(u.x+v.x)/2,y=(u.y+v.y)/2;
+    const r=s*(.092+.018*sin(t*3));
+    glow(x,y,r*3,'#fff086e8');
+    poly([[x-r,y],[x,y-r*1.37],[x+r,y],[x,y+r*1.37]],'#fffdd3');
+  }
+}
+
+// The pivot stays in the same place through every stop. Its armature is
+// drawn behind the travel surface, never in the picking layer.
+function axle(t){
+  const {M,p,i}=t,warm=p.buddy!=null;
+  const shell=warm?['#ffc47e','#c5684b','#773b56']:p.t==='fold'?['#d5bcfc','#8864ac','#463f7c']:['#a6e9df','#347f8e','#33466d'];
+  const depth=2.3+((lv+i)%3)*.38;
+  const point=(x,y,z)=>M(x,y,z);
+  box(point,0,0,-.65,.86,.86,depth,shell);
+  for(const side of [0,1]){
+    const F=(u,v)=>side?point(.435,u,v):point(u,.435,v);
+    for(const u of [-.31,0,.31])
+      line([F(u,-1.25),F(u,-depth-.42)],'#f6bf6ba6',.025*s);
+    poly([F(0,-1.4),F(.18,-1.87),F(0,-2.31),F(-.18,-1.87)],'#fff2b1');
+    poly([F(0,-1.57),F(.107,-1.87),F(0,-2.16),F(-.107,-1.87)],shell[2]);
+  }
+  for(const [z,r,tone] of [[-.91,1.28,shell],[-1.08,1.16,gold],[-1.21,1,shell],[-depth-.38,1.04,gold],[-depth-.52,1.16,shell],[-depth-.66,.85,trim],[-depth-.8,.54,gold],[-depth-.94,.31,shell]]){
+    box(M,0,0,z,r,r,.135,tone,false);
+  }
+  const [x,y]=M(0,0,-depth-1.25);
+  oval(x,y,s*.064,s*.13,'#ffce66');
+  line([[x,y-.3*s],[x,y],[x,y+.44*s]],'#fdb575',s*.022);
+}
+// Rigid-body quarter turn for the moment a deck folds into a vertical run.
+function turning(t){return t.p.t==='fold'&&t.j>0&&Math.abs(shown[t.i]-Math.round(shown[t.i]))>.0001}
+function rotatingPanel(t){
+  const {M,i,p,j}=t,theta=shown[i]*PI/2,az=p.axis*PI/2;
+  const u=cos(az),v=sin(az),c=cos(theta),q=sin(theta)*p.rise;
+  const axes=[[u*c,v*c,q],[-v,u,0],[-q*u,-q*v,c]];
+  const dir=axes.map(([x,y,z])=>x*(cos(cameraYaw)+sin(cameraYaw))+y*(cos(cameraYaw)-sin(cameraYaw))+z);
+  for(let f=0;f<3;f++){
+    const norm=axes[f],a=axes[(f+1)%3],b=axes[(f+2)%3];
+    const P=(x,y)=>M(...norm.map((n,k)=>n*Math.sign(dir[f])*.5+x*a[k]+y*b[k]-(k===2?.5:0)));
+    const pts=[P(.5,.5),P(.5,-.5),P(-.5,-.5),P(-.5,.5)];
+    poly(pts,['#826294','#755399','#b891de'][f],.55);
+    line([...pts,pts[0]],'#ffe5ac',.016*s);
+    if(f===2){
+      t.top=pts;
+      poly([P(.16,0),P(0,.16),P(-.16,0),P(0,-.16)],'#fff3b8');
+    }
+  }
+}
+// Show the next docking positions while choosing or dragging a mechanism.
+function ghosts(){
+  const i=drag?.active?drag.i:selected;
+  if(i<0||!L.parts[i]?.n||tween||walk||opening||tilt||inspecting)return;
+  const p=L.parts[i],j=p.points.length-1;
+  const options=drag?.active?[Math.round(shown[i])]:[state.k[i]-1,state.k[i]+1];
+  for(const k of options){
+    if(k<0||k>=p.n||k===state.k[i])continue;
+    const M=templeModel(...worldPoint(p,j,k)),[x,y]=M(0,0,0);
+    const path=[M(-.43,-.43,0),M(.43,-.43,0),M(.43,.43,0),M(-.43,.43,0)];
+    g.save();
+    poly(path,'#fff1b851');
+    g.setLineDash([s*.08,s*.05]);
+    line([...path,path[0]],'#56395b',Math.max(2.5,s*.057));
+    line([...path,path[0]],'#fff7b5',Math.max(1.25,s*.031));
+    g.restore();
+    if(!drag?.active){
+      const a=spot(key(i,j));
+      const theta=Math.atan2(y-a.y,x-a.x),r=.21*s;
+      g.save();g.translate(x,y);g.rotate(theta);
+      line([[-r*.35,-r*.59],[r*.38,0],[-r*.35,r*.59]],'#7a4e47',s*.064);
+      g.restore();
+    }
+  }
+}
+
 // Camera yaw separates the seam. At zero yaw, (x,y,z) and (x+n,y+n,z+n)
 // have exactly the same projection, even across the open centre of a tower.
 function templeModel(x,y,z,angle=0){
-  const yaw=(tilt+opening*opening*(3-2*opening))*.49,cs=cos(yaw),sn=sin(yaw),a=cos(yaw+angle),b=sin(yaw+angle);
-  const u=3+(x-3)*cs-(y-3)*sn,v=3+(x-3)*sn+(y-3)*cs;
+  const yaw=cameraYaw,cs=cos(yaw),sn=sin(yaw),a=cos(yaw+angle),b=sin(yaw+angle);
+  const u=x*cs-y*sn,v=x*sn+y*cs;
   return (dx,dy,dz)=>project(u+a*dx-b*dy,v+b*dx+a*dy,z+dz);
 }
 function monumentBase(M,wide){
@@ -681,21 +933,23 @@ function cliff(M,side,tone){
   poly([F(0,-.32),F(.12,-.49),F(0,-.66),F(-.12,-.49)],'#fff0ad');
 }
 function templeStage(){
-  layer(stage);hot=[];hits=[];
+  frameTemple();layer(stage);hot=[];hits=[];
   const rand=seed(934+lv),keyStart=key(...L.start),keyEnd=key(...L.end);
   const jadeStone=['#8be2cc','#218990','#245475'];
   const entries=[];
   L.parts.forEach((p,i)=>p.points.forEach((_,j)=>{
     const [a,b,z]=worldPoint(p,j,shown[i]),M=templeModel(a,b,z,p.t==='hinge'?(p.angle+p.arc*shown[i])*PI/2:0);
-    const id=key(i,j),side=(lv===2&&i===0)||(lv===1&&i===1)||(lv===2&&i===7)?0:1;
-    const isWall=p.wall,angle=isWall?(side?PI/3:-PI/3):0;
-    const [x,y]=isWall?M(side?.5:0,side?0:.5,-.5):M(0,0,0);
-    entries.push({M,id,i,j,a,b,z,p,x,y,angle,side,depth:M(0,0,z)[1]});
+    const id=key(i,j),side=p.face??((lv===1&&i===1)||(lv===2&&i===7)||lv>=3&&a-b<0?0:1);
+    const foldAmount=p.t==='fold'&&j>0?Math.abs(sin(shown[i]*PI/2)):0;
+    const isWall=p.wall||foldAmount>.705,angle=(p.wall?1:foldAmount)*(side?PI/3:-PI/3);
+    const amount=p.wall?1:foldAmount;
+    const [x,y]=M(side?.5*amount:0,side?0:.5*amount,-.5*amount);
+    entries.push({M,id,i,j,a,b,z,p,x,y,angle,side,isWall,depth:y});
   }));
   // The front seam is drawn as a continuous truss even when the far section
   // is physically six storeys above its neighbour.
   const ends=entries.filter(v=>v.id===keyStart||v.id===keyEnd);
-  for(const t of ends)monumentBase(t.M,true);
+  for(const t of ends)if(!t.p.n)monumentBase(t.M,true);
   if(!lv){
     const M=templeModel(0,0,0);
     monumentBase(M,false);
@@ -708,7 +962,7 @@ function templeStage(){
     monumentBase(back,false);box(back,0,0,-.36,1.38,1.38,.47,stone);
     shrine((x,y,z)=>back(x,y,z-.33),2,.78);
     tree(...back(-.63,0,-.3),s*.5,rand);
-  }else{
+  }else if(lv<3){
     const u=lv===1?templeModel(0,0,5):templeModel(0,0,0);
     monumentBase(u,false);
     const T=lv===1?templeModel(-.85,5.85,0):templeModel(-.6,6.72,0);
@@ -720,11 +974,16 @@ function templeStage(){
     box(P,0,0,-.08,1.42,1.42,.58,stone);
     shrine(P,1,.74);
   }
+  else decorate(entries,rand);
+  for(const t of entries)if(!t.j&&(t.p.t==='fold'||t.p.t==='hinge')&&lv>2){
+    const beneath=entries.some(b=>b.i!==t.i&&!b.p.n&&Math.abs(b.x-t.x)<s*.78&&b.y>t.y&&b.y-t.y<1.4*s);
+    if(!beneath)axle(t);
+  }
   // Build lintels, corbels and hanging ornaments behind the walkable surfaces.
   for(const t of entries){
     const {M,i,j,p,id}=t;
-    if(p.wall)continue;
-    if(!j||j===p.points.length-1||j%3!==0)continue;
+    if(t.isWall||turning(t))continue;
+    if(p.t==='fold'||!j||j===p.points.length-1||j%3!==0)continue;
     box(M,0,0,-.9,.68,.68,.3,trim);
     box(M,0,0,-1.2,.46,.46,.12,gold);
     line([M(0,0,-1.3),M(0,0,-1.72)],'#934048',s*.021);
@@ -735,14 +994,15 @@ function templeStage(){
   // Horizontal decks first. The vertical run masks the centre of the foot.
   for(const t of entries){
     const {M,i,j,p,id}=t;
-    if(p.wall)continue;
-    const color=p.n?jadeStone:stone;
+    if(turning(t)){rotatingPanel(t);hits.push(t);continue}
+    if(t.isWall)continue;
+    const color=p.t==='fold'?['#c5a1f4','#8062b0','#503e7d']:p.buddy!=null?['#f8ab79','#c85947','#923d51']:p.n?jadeStone:stone;
     box(M,0,0,-.83,.995,.995,.16,p.n?tile:trim);
     box(M,0,0,-.77,1,1,.065,gold);
     box(M,0,0,-.13,.992,.992,.65,color);
     t.top=box(M,0,0,0,1,1,.135,color);
     line([...t.top,t.top[0]],p.n?'#bbffe7':'#eeb984',Math.max(.6,s*.013));
-    const alongX=p.n?p.t==='hinge'||i===4:p.points[0][0]!==p.points.at(-1)[0];
+    const alongX=p.t==='fold'?p.axis%2===0:p.points[0][0]!==p.points.at(-1)[0];
     const F=(u,v,z)=>alongX?M(u,v,z):M(v,u,z);
     for(const u of [-.42,.42])line([F(-.5,u,0),F(.5,u,0)],p.n?'#ffe8a3':'#f9ce86',s*.025);
     if(p.n){
@@ -755,7 +1015,7 @@ function templeStage(){
         poly(q,'#165678');
         line(q,'#ffa856',s*.014);
       }
-      if(j===Math.floor(p.points.length/2))hot.push(t);
+      if(j===badge(p))hot.push(t);
     }else if(id!==keyEnd){
       poly([M(-.08,0,0),M(0,-.08,0),M(.08,0,0),M(0,.08,0)],'#eac075');
     }
@@ -763,10 +1023,14 @@ function templeStage(){
   }
   for(const t of entries){
     const {M,p,j,side}=t;
-    if(!p.wall)continue;
-    box(M,0,0,0,1,1,1,stone,false);
+    if(!t.isWall||turning(t))continue;
+    const wallTone=p.t==='fold'?['#dbbdfa','#ad85d3','#7256a5']:p.n?jadeStone:stone;
+    const covered=entries.some(other=>other!==t&&Math.abs(other.x-M(0,0,0)[0])<.56*s&&
+      Math.abs(other.M(0,0,0)[1]-M(0,0,0)[1]+2*Y*s)<s*.1);
+    box(M,0,0,0,1,1,1,wallTone,!covered);
+    if(p.n&&j===badge(p))hot.push(t);
     const F=(u,z)=>side?M(.503,u,z):M(u,.503,z);
-    cliff(M,side,'#d88c47');
+    cliff(M,side,p.n?'#fbedac':'#d88c47');
     const other=(u,z)=>side?M(u,.503,z):M(.503,u,z);
     for(const a of [-.34,.34])line([other(a,-1),other(a,0)],'#8f45577a',s*.024);
     if(j===0||j===p.points.length-1){
@@ -781,7 +1045,7 @@ function templeStage(){
     hits.push(t);
   }
   // Raised medallions give the moving pieces a common tactile cue.
-  for(const {x,y,p,i} of hot)mechanism(x,y,{...p,t:p.t==='hinge'?'r':p.t},selected===i||hover===i);
+  for(const {x,y,p,i} of hot)mechanism(x,y,p,selected===i||hover===i);
   const exit=entries.find(t=>t.id===keyEnd);
   const M=exit.M;
   for(const u of [-.52,.52]){
@@ -798,6 +1062,11 @@ function templeStage(){
 }
 function spot(id){return hits.find(t=>t.id===id)}
 function templePick(x,y){
+  if(focus?.id){
+    const a=spot(focus.id);
+    if(a&&Math.hypot(x-a.x,y-a.y)<Math.min(24,s*.46))return a;
+  }
+  for(const t of hits)if(Math.hypot(x-t.x,y-t.y)<s*.25)return t;
   for(const [n,v] of L.lights.entries()){
     if(state.mask>>n&1)continue;
     const a=spot(key(...v));
@@ -806,11 +1075,11 @@ function templePick(x,y){
   let best=null,distance=1.03;
   for(const t of hits){
     const u=(x-t.x)/(X*s),v=(y-t.y)/(Y*s);
-    const dist=t.p.wall?Math.max(Math.abs(u)*2,Math.abs(v+(t.side?u:-u))):Math.abs(u)+Math.abs(v);
+    const dist=t.isWall?Math.max(Math.abs(u)*2,Math.abs(v+(t.side?u:-u))):Math.abs(u)+Math.abs(v);
     if(dist<distance){distance=dist;best=t}
   }
   if(best)return best;
-  for(const t of hits)if(t.p.wall){
+  for(const t of hits)if(t.isWall){
     const u=(x-t.x)/(X*s)+(t.side?1:-1),v=(y-t.y)/(Y*s);
     if(Math.abs(u)<.51&&Math.abs(v+(t.side?-u:u))<1.01)return t;
   }
@@ -821,15 +1090,31 @@ function templePick(x,y){
   return null;
 }
 function templeActors(t){
-  goalLight(t);
+  if(!tilt&&!opening&&!drag&&!walk&&!tween&&!focus&&(blocked||pointerTile)){
+    const paths=routes(L,state);
+    if(blocked){
+      g.save();g.globalAlpha=Math.min(1,blocked*2);
+      for(const id of paths.keys()){
+        const a=spot(id);
+        poly(a.top,'#fff8b96e');
+      }
+      g.restore();
+    }else if(paths.has(pointerTile)){
+      for(const n of paths.get(pointerTile)){
+        const a=spot(n.id);oval(a.x,a.y,s*.079,s*.046,'#b1492cbb');
+      }
+    }
+  }
+  ghosts();goalLight(t);
   L.lights.forEach(([i,j],n)=>{
     if(!(state.mask>>n&1)){
       const v=spot(key(i,j));light(v.x,v.y,t+n);
     }
   });
-  if(!tilt){
+  if(!tilt&&!opening){
+    if(!walk&&!tween&&!drag)landingCues(t);
     for(const a of hits){
-      if(a.i===selected&&a.p.n)line([...a.top,a.top[0]],'#fffba1',s*.035);
+      if((a.i===selected||a.p.buddy===selected)&&a.p.n)line([...a.top,a.top[0]],'#fffba1',s*.035);
     }
     if(walk)for(const n of walk.path){
       const a=spot(n.id);oval(a.x,a.y,s*.068,s*.054,'#de7841');
@@ -845,7 +1130,7 @@ function templeActors(t){
     for(const h of hits)if(h.top&&(!h.p.n||h.j===0||h.j===h.p.points.length-1)){
       line([...h.top,h.top[0]],'#fff5b9',s*.031);
     }
-    const m=templeBoard(L,state.k);
+    const graph=atlas(L),m=graph.pose(graph.code(state.k)).map;
     for(const a of m.values())for(const b of a.links){
       if(a.i>=b.i)continue;
       const A=spot(a.id),B=spot(b.id),x=(A.x+B.x)/2,y=(A.y+B.y)/2;
@@ -868,30 +1153,33 @@ let bounds,hot=[],hits=[],dirty=true;
 function fit(){
   w=innerWidth;h=innerHeight;d=Math.min(2,devicePixelRatio||1);
   cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineJoin=ctx.lineCap='round';
-  if(L.temple){
-    const [cx,cy,span,rise]=L.view,compact=h<=550&&w>h;
-    const available=h-(compact?81:w<800?210:166);
-    s=Math.max(8,Math.min(w*.965/span,available/rise));
-    ox=w*.5-cx*s;oy=h*.5-cy*s-(compact?0:w<800?21:8);
-    landscape();dirty=true;return;
-  }
-  let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
-  for(const p of L.parts)for(let k=0;k<(p.n||1);k++){
-    for(const [a,b] of cells(p,k)){
-      const x=(a-b)*X,y=(a+b)*Y;
-      left=Math.min(left,x-X);right=Math.max(right,x+X);
-      top=Math.min(top,y-1.25);bottom=Math.max(bottom,y+.5);
-    }
-  }
-  top=Math.min(top,(L.end[0]+L.end[1])*Y-2.3);
-  bounds={left,right,top,bottom};
-  right+=.51;left-=.42;
-  if(lv===wonders.length){left=-7.65;right=6.85;top=-5.05;bottom=3.08}
-  const narrow=w<h,compact=h<=550&&w>h;
-  const up=compact?40:narrow?80:Math.max(74,h*.092),down=compact?48:narrow?134:Math.max(104,h*.134);
-  s=Math.min(w*(narrow?.96:.89)/(right-left),(h-up-down)/(bottom-top+1.24));
-  ox=(w-(right+left)*s)/2;oy=(h+up-down-(bottom+top+1.24)*s)/2;
+  // Sample every rest position, including the far ends of folding spans.
+  bounds=[];
+  L.parts.forEach((p,i)=>{
+    for(let k=0;k<(p.n||1);k++)p.points.forEach((_,j)=>{
+      bounds.push({point:worldPoint(p,j,k),exit:i===L.end[0]&&j===L.end[1]});
+    });
+  });
   landscape();dirty=true;
+}
+let cameraYaw=0;
+function frameTemple(){
+  const swivel=tilt+opening*opening*(3-2*opening);
+  cameraYaw=swivel*(lv%2?-.46:.46);
+  const c=cos(cameraYaw),q=sin(cameraYaw);
+  let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+  for(const {point:[a,b,z],exit} of bounds){
+    const x=X*((a-b)*c-(a+b)*q),y=Y*((a+b)*c+(a-b)*q-2*z);
+    left=Math.min(x,left);right=Math.max(x,right);
+    top=Math.min(top,y-(exit?2.3:1.3));bottom=Math.max(bottom,y);
+  }
+  left-=1.35;right+=1.35;bottom+=1.65;
+  if(lv===0){left-=1.15;right+=1.4}
+  const landscape=h<551&&w>h,up=landscape?41:w<=800?68:85;
+  const down=landscape?52:w<=800?165:134;
+  const avail=Math.max(120,h-up-down);
+  s=Math.min((w-16)/(right-left),avail/(bottom-top),110);
+  ox=(w-(right+left)*s)/2;oy=up+(avail-(top+bottom)*s)/2;
 }
 function mechanism(x,y,p,active){
   const rad=.382*s;
@@ -901,69 +1189,23 @@ function mechanism(x,y,p,active){
   oval(0,-.04,.89,.64,active?'#16ada3':'#087888');
   g.scale(1,.83);g.translate(0,-.045);
   const col='#fffae2';
-  if(p.t==='r'){
+  if(p.buddy!=null){
+    for(const u of [-.22,.22]){
+      g.beginPath();g.arc(u,0,.34,0,tau);strokes(col,.105);
+    }
+  }else if(p.t==='fold'){
+    line([[-.52,.28],[0,-.36],[.52,.28]],col,.16);
+    line([[-.44,.46],[.44,.46]],col,.08);
+  }else if(p.t==='hinge'){
     g.beginPath();g.arc(0,0,.45,-.05,PI*1.68);strokes(col,.117);
     poly([[.48,-.18],[.04,-.34],[.38,-.66]],col);
   }else{
-    if(p.t==='s')g.rotate(Math.atan2((p.dx+p.dy)*Y,(p.dx-p.dy)*X));
+    if(p.t==='shift')g.rotate(Math.atan2((p.dx+p.dy-2*p.dz)*Y,(p.dx-p.dy)*X));
     else g.rotate(PI/2);
     line([[-.55,0],[.55,0]],col,.122);
     for(const i of [-1,1])line([[i*.3,-.26],[i*.55,0],[i*.3,.26]],col,.12);
   }
   g.restore();
-}
-function build(){
-  if(L.temple)return templeStage();
-  layer(stage);hot=[];hits=[];scenery();
-  const list=[];
-  L.parts.forEach((p,i)=>{
-    const k=shown[i];
-    cells(p,k).forEach(([a,b,z],j)=>{
-      const id=key(Math.round(a),Math.round(b)),M=model(a,b,z,p.t==='r'?k*PI/2:0);
-      list.push({id,a,b,z,p,i,j,M,x:origin(a,b,z)[0],y:origin(a,b,z)[1]});
-    });
-  });
-  list.sort((a,b)=>a.y-b.y);
-  for(const {p,a,b,z,M,id,j,x,y} of list){
-    if(p.t==='f')pillar(M,Math.max(3.9,(h-y)/s+1),id===key(...L.start)||id===key(...L.end));
-    if(p.t==='f'&&id===key(...L.start))banner(M,0);
-    if(p.t==='f'&&id===key(...L.end))banner(M,1);
-    if(p.t!=='f'&&!j){
-      const shaft=model(a,b,z);
-      if(p.t==='r'||p.t==='l'){
-        box(shaft,0,0,-.3,.54,.54,Math.max((h-y)/s+1,6),['#3e988f','#3b9495','#35506e']);
-        for(let k=0;k<4;k++){
-          box(shaft,0,0,-.52-k*.84,.61,.61,.1,gold,false);
-          box(shaft,0,0,-.62-k*.84,.65,.65,.12,jade,false);
-        }
-      }
-    }
-  }
-  for(const {p,i,j,M,x,y,z,id,a,b} of list){
-    const fixed=p.t==='f',end=id===key(...L.end);
-    if(!fixed)box(M,0,0,-.24,.96,.96,.095,gold);
-    const top=box(M,0,0,0,1,1,.25,fixed?stone:jade);
-    hits.push({top,i,j,x,y,id});
-    line([...top,top[0]],fixed?'#f1be96':'#b4ffdf',Math.max(.7,s*.015));
-    if(fixed){
-      line([M(-.49,.498,-.17),M(.498,.498,-.17),M(.498,-.49,-.17)],'#fff2bc88',s*.025);
-      if(end||id===key(...L.start)){
-        const q=[[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]].map(([u,v])=>M(u*.393,v*.393,0));
-        line(q,'#ecae68',s*.023);
-      }else poly([M(-.07,0,0),M(0,-.07,0),M(.07,0,0),M(0,.07,0)],'#ebbd83');
-    }else{
-      for(let u of [-1,1])for(let v of [-1,1])oval(...M(.36*u,.36*v,0),s*.027,s*.017,'#fff5ae');
-      if(!j)hot.push({x,y,p,i});
-    }
-  }
-  for(const {x,y,i,p} of hot)mechanism(x,y,p,hover===i);
-  if(lv!==LV.length-1)gate(...L.end);
-  else{
-    const [x,y]=goalPoint();
-    line([[x,y-.7*s],[x,y-.05*s]],'#8e3743',s*.05);
-    oval(x,y-.08*s,s*.18,s*.07,'#d26839');
-  }
-  g=ctx;dirty=false;
 }
 function fox(x,y,flip,t,walking){
   const hop=walking?Math.abs(sin(walk.u*PI))*.12:0;
@@ -1002,44 +1244,23 @@ function light(x,y,t){
 }
 let facing=1;
 function render(t){
-  if(dirty)build();
+  if(dirty)templeStage();
   ctx.drawImage(sky,0,0,w,h);air(t,false);ctx.drawImage(stage,0,0,w,h);
-  if(L.temple)templeActors(t);
-  else{
-  if(!tilt&&!drag&&!tween){
-    if(selected>=0){
-      for(const h of hits)if(h.i===selected)line([...h.top,h.top[0]],'#fff9b9',Math.max(1.8,s*.036));
-    }
-    if(walk)for(const v of walk.path)oval(...origin(v.a,v.b),s*.066,s*.044,'#b46b42');
-  }
-  goalLight(t);
-  L.lights.forEach((v,i)=>{if(!(state.mask>>i&1))light(...origin(...v,board(L,state.k).get(key(...v)).z),t+i)});
-  if(focus){
-    const a=focus.id?hits.find(h=>h.id===focus.id):hot.find(h=>h.i===focus.i);
-    if(a){
-      const r=.68+.07*sin(t*5);
-      g.beginPath();g.ellipse(a.x,a.y,r*s,r*s*.63,0,0,tau);
-      strokes('#9b483b',s*.075);strokes('#fff892',s*.046);
-    }
-  }
-  const [a,b,z]=cells(L.parts[state.i],shown[state.i])[state.j];
-  let [x,y]=origin(a,b,z);
-  if(walk){
-    const n=walk.path[0],[tx,ty]=origin(n.a,n.b);
-    facing=tx>x?1:-1;x=lerp(x,tx,walk.u);y=lerp(y,ty,walk.u);
-  }
-  fox(x,y,facing,t,walk);
-  }
-  g.fillStyle=gradient(h*.63,h,'#56406100','#56396875','#3d284dee');g.fillRect(0,h*.63,w,h*.37);
+  templeActors(t);
+  g.fillStyle=gradient(h*.74,h,'#56406100','#47345985','#3d284def');g.fillRect(0,h*.74,w,h*.26);
   air(t,true);
 }
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let audio,muted=false,records={};
 try{
-  const legacy=JSON.parse(localStorage.getItem('fox-cloud-v1'));
-  const data=JSON.parse(localStorage.getItem('fox-cloud-v2'))??Object.fromEntries(Object.entries(legacy||{}).map(([i,v])=>[Number(i)+wonders.length,v]));
+  const data=JSON.parse(localStorage.getItem('fox-cloud-v3'));
   if(data&&typeof data==='object'&&!Array.isArray(data))records=data;
+  else{
+    // Only the original three monuments have corresponding routes in this edition.
+    const prior=JSON.parse(localStorage.getItem('fox-cloud-v2'));
+    for(let i=0;i<3;i++)if(Number.isInteger(prior?.[i]))records[i]=prior[i];
+  }
   muted=localStorage.getItem('fox-muted')==='1';
 }catch{}
 function soundUI(){
@@ -1062,18 +1283,21 @@ function chime(freq,len=.45,vol=.06,delay=0){
     }
   }catch{}
 }
-let selected=-1,opening=0,pulse=0;
+let selected=-1,opening=0,pulse=0,pointerTile=null,blocked=0;
 const visitedTemples=new Set();
 function selectPart(i=-1){
   selected=i;
   const p=L.parts[i];
   $('nudge').hidden=!p?.n;
   if(!p?.n)return;
-  const labels=p.t==='hinge'?(p.arc===1?['↶ 左转','右转 ↷']:['右转 ↷','↶ 左转']):p.t==='r'?['↶ 左转','右转 ↷']:p.t==='l'?['↓ 下降','↑ 上升']:
-    (p.dx-p.dy>0?['← 左移','右移 →']:['右移 →','← 左移']);
+  const dx=p.dx-p.dy,dy=p.dx+p.dy-2*p.dz;
+  const labels=p.t==='fold'?['↶ 回折','翻折 ↷']:p.t==='hinge'?(p.arc>0?['↶ 左转','右转 ↷']:['右转 ↷','↶ 左转']):
+    Math.abs(dx*X)<Math.abs(dy*Y)?(dy<0?['↓ 下降','↑ 上升']:['↑ 上升','↓ 下降']):
+    (dx>0?['← 左移','右移 →']:['右移 →','← 左移']);
+  $('phase').textContent=(state.k[i]+1)+' / '+p.n;
   for(const [index,name] of ['minus','plus'].entries()){
     const b=$(name);b.textContent=labels[index];
-    b.disabled=p.t!=='r'&&state.k[i]===(index?p.n-1:0);
+    b.disabled=state.k[i]===(index?p.n-1:0);
     b.classList.toggle('lit',focus?.i===i&&index===(focus.step<0?0:1));
   }
 }
@@ -1083,7 +1307,7 @@ function nudge(step){
     walk.queued={step};tip('小狐站稳后，机关就会移动');return;
   }
   const p=L.parts[selected],k=state.k[selected]+step;
-  if(p.t==='r'||k>=0&&k<p.n)operate(selected,k);
+  if(k>=0&&k<p.n)operate(selected,k);
 }
 $('minus').onclick=()=>nudge(-1);
 $('plus').onclick=()=>nudge(1);
@@ -1096,22 +1320,17 @@ function eyeMode(value){
 function instruction(){
   if(inspecting)return '石路已按高度错开，点眼睛返回解谜';
   if(complete(L,state)&&routes(L,state).has(key(...L.end)))return '道路已接通，点击灯笼引小狐前往';
-  if(L.temple){
-    if(complete(L,state))return '拖动青玉长桥，让它接向灯笼';
-    if(lv===2&&state.i===3&&state.k[3]===0)return '向上拖动脚下的桥，或按上升';
-    if(lv===2&&state.k[3]===1)return '沿墙收集蓝火，乘另一座桥下降';
-    if(lv===0&&state.mask===2)return '点击右侧蓝火，穿过高低错接的石路';
-    return L.guide;
-  }
-  if(lv===wonders.length)return '向右拖动青玉桥，再点击灯笼';
-  if(lv===1+wonders.length)return '拖动青玉浮桥，让两端与石路相接';
-  if(lv===2+wonders.length)return '上下拖动升降台，试着连接高低两条路';
-  if(!complete(L,state))return '收集蓝色灵火，再前往灯笼';
-  return '小狐可以站在机关上，随它一起移动';
+  if(complete(L,state))return '灵火已齐，调整机关接向灯笼';
+  if(lv===2&&state.i===3&&state.k[3]===0)return '向上拖动脚下的桥，或按上升';
+  if(lv===2&&state.k[3]===1)return '沿墙收集蓝火，乘另一座桥下降';
+  if(lv===0&&state.mask===2)return '点击右侧蓝火，穿过高低错接的石路';
+  if(selected>=0&&state.i===selected)return '小狐已站稳，拖动脚下的桥或微调';
+  if(state.moves||state.mask)return '接缝处的金光表示可以通行';
+  return L.guide;
 }
 function tip(msg){
   clearTimeout(tipTimer);$('text').textContent=msg||instruction();
-  if(msg)tipTimer=setTimeout(()=>{focus=null;$('text').textContent=instruction()},4800);
+  if(msg&&!focus)tipTimer=setTimeout(()=>{$('text').textContent=instruction()},4400);
 }
 function stats(){
   const count=L.lights.length;
@@ -1122,12 +1341,13 @@ const digits=n=>String(n).padStart(2,'0');
 function load(i){
   clearTimeout(winTimer);
   document.querySelectorAll('dialog[open]').forEach(el=>el.close());
+  pointerTile=null;blocked=0;
   lv=i;L=LV[i];state=initial(L);historyList=[];won=false;facing=1;
   walk=tween=drag=focus=null;hover=-1;shown=state.k.slice();
   $('number').textContent=digits(i+1);$('name').textContent=L.name;
   tilt=0;eyeMode(false);stats();tip();fit();
   pulse=0;
-  opening=L.temple&&!reduce.matches&&!visitedTemples.has(lv)?1:0;
+  opening=!reduce.matches&&!visitedTemples.has(lv)?1:0;
   visitedTemples.add(lv);render(time);
 }
 function saveStep(){historyList.push({...state,k:state.k.slice(),facing});focus=null}
@@ -1140,7 +1360,7 @@ function finish(){
   won=true;selectPart();
   const old=records[lv];
   records[lv]=Number.isInteger(old)?Math.min(old,state.moves):state.moves;
-  try{localStorage.setItem('fox-cloud-v2',JSON.stringify(records))}catch{}
+  try{localStorage.setItem('fox-cloud-v3',JSON.stringify(records))}catch{}
   [523,659,784,1047].forEach((f,i)=>chime(f,1,.077,i*.135));
   $('result').textContent=LV.every((_,i)=>Number.isInteger(records[i]))?'万灯归明':'狐灯已明';
   $('summary').textContent=L.name+' · 操作 '+state.moves+' 次 · 最佳 '+records[lv]+' 次';
@@ -1153,12 +1373,13 @@ function settle(){
 }
 function travel(id){
   const route=routes(L,state).get(id);
-  if(!route){tip(selected>=0?'桥还没接通，拖动它或用按钮微调':'这里还没有接通，试试移动青玉机关');chime(164);return}
+  if(!route){blocked=.95;tip(selected>=0?'尚未接通，虚线框是可以移动到的位置':'这里还没有接通，试试移动青玉机关');chime(164);return}
   if(!route.length){tip();return}
   saveStep();walk={path:route,u:0,step:0};stats();
 }
 function advance(dt){
   pulse=Math.max(0,pulse-dt*1.4);
+  blocked=Math.max(0,blocked-dt);
   if(opening){
     opening=Math.max(0,opening-dt*.66);dirty=true;
     if(!opening)pulse=1;
@@ -1170,12 +1391,12 @@ function advance(dt){
   }
   if(tween){
     const a=tween;
-    a.u=Math.min(1,a.u+dt*(reduce.matches?50:L.temple?1.55:3.6));
-    shown[a.i]=lerp(a.from,a.to,a.u*a.u*(3-2*a.u));dirty=true;
-    if(a.u>=1){tween=null;settle();if(L.temple&&a.moved){pulse=1;chime(659,.62,.045)}}
+    a.u=Math.min(1,a.u+dt*(reduce.matches?50:2.05));
+    previewStep(a.i,lerp(a.from,a.to,a.u*a.u*(3-2*a.u)));
+    if(a.u>=1){tween=null;settle();if(a.moved){pulse=1;chime(659,.62,.045)}}
   }
   if(!walk)return;
-  walk.u+=dt*(reduce.matches?18:L.temple?3.8:5.4);
+  walk.u+=dt*(reduce.matches?18:4.7);
   while(walk&&walk.u>=1){
     const t=walk.path.shift(),mask=state.mask;
     state.i=t.i;state.j=t.j;collect(L,state);
@@ -1190,13 +1411,13 @@ function advance(dt){
         else{selectPart(queued.i);travel(queued.id)}
         return;
       }
-      if(!won&&key(...position(L,state))===key(...L.end))tip('还有灵火散落在路上');
+      if(!won&&key(state.i,state.j)===key(...L.end))tip('还有灵火散落在路上');
     }
   }
 }
 function operate(i,to){
-  const p=L.parts[i],v=mod(to,p.n);
-  const moved=v!==state.k[i];
+  const p=L.parts[i],v=clamp(to,0,p.n-1);
+  const moved=v!==state.k[i];pointerTile=null;blocked=0;
   if(moved){
     const next=change(L,state,i,v);
     if(next){saveStep();state=next;stats();chime(220);chime(330,.5,.04,.075)}
@@ -1205,28 +1426,22 @@ function operate(i,to){
 }
 function hint(){
   if(won||walk||tween||drag)return;
-  if(inspecting||opening)eyeMode(false);
+  if(inspecting||opening){eyeMode(false);tilt=0;dirty=true}
   focus=advice(L,state);
   if(!focus){tip('撤销上一步，再换一条路试试');return}
   if(focus.id){
-    tip('点击光圈标记的石板，向前走一步');
+    tip('轻点光圈，小狐会自动走到那里');
     selectPart();
   }else{
-    selectPart(focus.i);tip('按高亮按钮微调，或拖动光圈里的机关');
+    selectPart(focus.i);tip('按高亮按钮，或拖动光圈中的机关');
   }
 }
-function pick(x,y){
-  if(L.temple)return templePick(x,y);
-  const at=(a,b)=>Math.abs(x-a)/(X*s)+Math.abs(y-b)/(Y*s);
-  const tile=hits.find(t=>at(t.x,t.y)<=1.001);
-  if(tile)return tile;
-  const end=origin(...L.end);
-  if(Math.hypot(x-end[0],y-end[1]+.79*s)<Math.min(s*.57,Math.max(.42*s,12)))return {id:key(...L.end)};
-
-  const edge=hot.find(t=>at(t.x,t.y+s*.19)<1);
-  if(edge)return hits.find(t=>t.i===edge.i&&t.j===0);
-  for(const [a,b] of L.lights)if(at(...origin(a,b).map((v,i)=>v-i*s*.43))<.75)return {id:key(a,b)};
-  return hits.find(t=>at(t.x,t.y-.01*s)<1.18);
+function pick(x,y){return templePick(x,y)}
+function previewStep(i,k){
+  shown[i]=k;
+  const buddy=L.parts[i].buddy;
+  if(buddy!=null)shown[buddy]=k;
+  dirty=true;
 }
 cv.onpointerdown=e=>{
   if(won||tween||drag||e.button!==0)return;
@@ -1239,63 +1454,88 @@ cv.onpointerdown=e=>{
   }
   if(opening){opening=0;dirty=true}
   cv.setPointerCapture(e.pointerId);
-  const i=target.i,p=L.parts[i],pivot=hot.find(a=>a.i===i);
-  drag={x,y,target,i,p,pivot,id:e.pointerId,active:false};
+  const i=target.i,p=L.parts[i];
+  drag={x,y,target,i,p,id:e.pointerId,active:false};
 };
 cv.onpointermove=e=>{
   const x=e.clientX,y=e.clientY;
   if(!drag){
     if(inspecting||tilt)return;
     const a=pick(x,y),i=a?.i??-1;
+    pointerTile=e.pointerType==='mouse'?a?.id:null;
     if(hover!==i){hover=i;dirty=true}
     cv.style.cursor=a?(L.parts[i]?.n?'grab':'pointer'):'default';return;
   }
   if(e.pointerId!==drag.id||!drag.p?.n)return;
-  const {p,i,pivot}=drag,dx=x-drag.x,dy=y-drag.y;
+  const {p,i}=drag,dx=x-drag.x,dy=y-drag.y;
   if(!drag.active&&Math.hypot(dx,dy)<(e.pointerType==='touch'?12:7))return;
-  if(!drag.active)selectPart();
+  if(!drag.active){selectPart();blocked=0}
   drag.active=true;dirty=true;focus=null;cv.style.cursor='grabbing';
-  if(p.t==='hinge'){
-    const from=worldPoint(p,Math.max(2,drag.target.j),0),to=worldPoint(p,Math.max(2,drag.target.j),1);
-    const [ax,ay]=project(...from),[bx,by]=project(...to);
-    const vx=bx-ax,vy=by-ay;
-    const dist=clamp(Math.hypot(vx,vy)*.48,56,132);
-    shown[i]=clamp(state.k[i]+(dx*vx+dy*vy)/(Math.hypot(vx,vy)*dist),0,1);
-  }else if(p.t==='l'){
-    shown[i]=clamp(state.k[i]-dy/Math.max(38,s*(L.temple?1.55:.96)),0,p.n-1);
-  }else if(p.t==='r'){
-    const angle=(a,b)=>Math.atan2((b-pivot.y)/Y,(a-pivot.x)/X);
-    const diff=angle(x,y)-angle(drag.x,drag.y);
-    const delta=drag.target.j===0?(Math.abs(dx)>Math.abs(dy)?dx:dy)/Math.max(38,s*.81):Math.atan2(sin(diff),cos(diff))*2/PI;
-    shown[i]=state.k[i]+clamp(delta,-2,2);
-  }else{
-    const a=(p.dx-p.dy)*X*s,b=(p.dx+p.dy)*Y*s;
-    shown[i]=clamp(state.k[i]+(dx*a+dy*b)/(a*a+b*b),0,p.n-1);
+  const k=state.k[i];
+  // Compare the gesture to the actual projected travel of the selected tile.
+  // A swipe over a pivot uses the outer end so it still has a direction.
+  const j=(p.t==='shift'?drag.target.j:Math.max(1,drag.target.j));
+  const [ax,ay]=project(...worldPoint(p,j,k));
+  let score=0,dest=k;
+  for(const step of [-1,1]){
+    if(k+step<0||k+step>=p.n)continue;
+    const [bx,by]=project(...worldPoint(p,j,k+step));
+    const vx=bx-ax,vy=by-ay,len=Math.hypot(vx,vy);
+    const dot=(vx*dx+vy*dy)/(len||1);
+    if(dot>score){
+      score=dot;
+      const scale=clamp(len*(p.t==='shift'?.84:.55),34,128);
+      dest=k+step*clamp(dot/scale,0,p.t==='shift'?p.n:1);
+    }
   }
+  previewStep(i,clamp(dest,0,p.n-1));
 };
 function cancelDrag(){
   if(drag){drag=null;shown=state.k.slice();dirty=true;cv.style.cursor='default'}
 }
+cv.onpointerleave=()=>{pointerTile=null;hover=-1;dirty=true};
 cv.onpointercancel=cv.onlostpointercapture=cancelDrag;
 cv.onpointerup=e=>{
   if(!drag||e.pointerId!==drag.id)return;
   const dragStart=drag,{active,target,p,i}=drag;drag=null;cv.style.cursor='default';
   if(active){operate(i,Math.round(shown[i]));return}
   if(Math.hypot(e.clientX-dragStart.x,e.clientY-dragStart.y)>15)return;
-  focus=null;
+  focus=null;pointerTile=null;blocked=0;
   selectPart(p?.n?i:-1);
   if(target.id)travel(target.id);
 };
+function miniature(L,n){
+  const coords=[];
+  for(const [i,p] of L.parts.entries()){
+    for(const [j] of p.points.entries()){
+      const [x,y,z]=worldPoint(p,j,0);
+      coords.push({x:(x-y)*X,y:(x+y-2*z)*Y,wall:p.wall,t:p.t,exit:key(i,j)===key(...L.end)});
+    }
+  }
+  const xs=coords.map(a=>a.x),ys=coords.map(a=>a.y),l=Math.min(...xs)-1.25,t=Math.min(...ys)-1.7;
+  const w=Math.max(...xs)-l+1.25,h=Math.max(...ys)-t+1.7;
+  let shapes='';
+  for(const a of coords.sort((a,b)=>a.y-b.y)){
+    const color=a.t==='f'?'#ffefc4':a.t==='fold'?'#c498ef':'#63f4d1';
+    shapes+='<g transform="translate('+a.x+' '+a.y+')"><path fill="#643856" d="M-.88 0V.94L0 1.44.88.94V0Z"/>'+
+      '<path fill="'+(a.t==='f'?'#e4986c':'#368895')+'" d="M-.88 0V.94L0 1.44V.48Z"/>'+
+      '<path fill="'+color+'" d="M-.88 0 0-.49 .88 0 0 .49Z"/>'+
+      (a.exit?'<circle r=".69" cy="-.65" fill="#ed5632" stroke="#ffeb99" stroke-width=".2"/>':'')+'</g>';
+  }
+  return '<svg viewBox="'+[l,t,w,h].join(' ')+'" aria-hidden="true">'+shapes+'</svg>';
+}
 function openMenu(){
   cancelDrag();$('win').close();
   $('record').textContent='已点亮 '+LV.filter((_,i)=>Number.isInteger(records[i])).length+' / '+LV.length+'  ·  全部关卡均可进入';
   $('grid').replaceChildren(...LV.map((l,i)=>{
     const btn=document.createElement('button');
-    btn.innerHTML='<span>'+digits(i+1)+'</span>'+l.name+(Number.isInteger(records[i])?'<i>✓</i>':'');
+    btn.style.setProperty('--tone',palettes[seasons[i]][4]);
+    btn.innerHTML=miniature(l,i)+'<span>'+digits(i+1)+'</span>'+l.name+(Number.isInteger(records[i])?'<i>✓</i>':'');
     if(i===lv){btn.className='current';btn.setAttribute('aria-current','true')}
     btn.onclick=()=>{chime(523);load(i)};return btn;
   }));
   $('menu').showModal();
+  $('grid').querySelector('.current').scrollIntoView({block:'nearest'});
 }
 for(const dlg of [$('menu'),$('guide')]){
   const close=document.createElement('button');close.className='round';close.setAttribute('aria-label','关闭');
