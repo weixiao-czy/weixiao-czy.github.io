@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>data_base_agent · Literature Search Agent</title>
+<meta name="description" content="data_base_agent: an intelligent literature-search assistant for Shanghai Jiao Tong University students. Clarify research ideas through dialogue, generate a structured search plan and fetch papers automatically.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='%23a78bfa' stroke-width='2'/%3E%3Cpath d='m15.5 15.5 5 5' stroke='%23a78bfa' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/product.css?v=3">
+<script>(function(){var K='wxc-lang';function get(){try{return localStorage.getItem(K);}catch(e){return null;}}function guard(){if(get()==='zh')location.replace('index.html'+location.hash);}guard();window.addEventListener('pageshow',function(e){if(e.persisted)guard();});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-set-lang]');if(a){try{localStorage.setItem(K,a.getAttribute('data-set-lang'));}catch(_){}}});})();</script>
+</head>
+<body class="theme-violet">
+<div class="p-bg" aria-hidden="true"></div>
+
+<header class="p-topbar">
+  <a class="p-logo" href="#top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M8 10.5h5M10.5 8v5"/></svg>
+    <span><b>data_base_agent</b></span>
+  </a>
+  <nav class="p-topnav" aria-label="Page navigation">
+    <a class="p-hide-sm" href="#features">Features</a>
+    <a class="p-hide-sm" href="#workflow">Workflow</a>
+    <a class="p-hide-sm" href="#quickstart">Quickstart</a>
+    <a class="p-btn p-btn-ghost p-btn-sm" href="../index-en.html">Portfolio</a>
+    <a class="p-btn p-btn-primary p-btn-sm" href="https://github.com/weixiao-czy/data_base_agent" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language / 语言">
+      <a href="index.html" class="lang-btn" data-set-lang="zh" lang="zh-CN">中文</a>
+      <a href="index-en.html" class="lang-btn is-active" data-set-lang="en" lang="en" aria-current="true">EN</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="p-hero p-wrap">
+    <p class="p-eyebrow up up-1">AI AGENT · ACADEMIC LITERATURE SEARCH</p>
+    <h1 class="up up-2">data_base_agent</h1>
+    <p class="p-tagline up up-3">Translate a vague research idea into a precise literature search.</p>
+    <p class="p-desc up up-4">
+      An intelligent literature-search assistant for Shanghai Jiao Tong University students.
+      Multi-turn dialogue clarifies your research question, produces a structured "requirement
+      translation card", runs the search automatically, and can build a three-level literature map —
+      returning paper metadata, abstracts, DOIs and BibTeX.
+    </p>
+    <div class="p-cta up up-4">
+      <a class="p-btn p-btn-primary" href="https://github.com/weixiao-czy/data_base_agent" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        View GitHub Repo
+      </a>
+      <a class="p-btn p-btn-ghost" href="#quickstart">Quickstart</a>
+    </div>
+    <ul class="p-meta up up-5">
+      <li>PYTHON 3.8+</li>
+      <li>MCP PROTOCOL</li>
+      <li>CLI + GUI</li>
+      <li>STATE-MACHINE DIALOGUE</li>
+    </ul>
+
+    <figure class="p-frame up up-5">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>data_base_agent · product preview</span></div>
+      <img src="../assets/promo-dba.jpg" alt="data_base_agent promo image: clarifying dialogue, requirement translation card and citation network">
+    </figure>
+  </section>
+
+  <section class="p-section p-wrap" id="intro">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">00 / INTRO</p>
+      <h2>Product Intro</h2>
+    </header>
+    <figure class="p-frame">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>data_base_agent · product intro</span></div>
+      <video src="promo-litmap-84s.mp4?v=1" controls preload="metadata" playsinline></video>
+    </figure>
+  </section>
+
+  <section class="p-section p-wrap" id="tutorial">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">00 / TUTORIAL</p>
+      <h2>Video Tutorial</h2>
+    </header>
+    <figure class="p-frame">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>data_base_agent · tutorial</span></div>
+      <video src="tutorial-voiced-1080p.mp4?v=1" controls preload="metadata" playsinline></video>
+    </figure>
+  </section>
+
+  <section class="p-section p-wrap" id="problems">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">01 / PROBLEM</p>
+      <h2>Do you get stuck at step one when searching the literature?</h2>
+    </header>
+    <ul class="p-pains">
+      <li><b>No idea which keywords to use</b>You want to search, but the right query terms just won't come.</li>
+      <li><b>Too many, too noisy results</b>Hundreds of hits come back, and the truly relevant ones hide in the noise.</li>
+      <li><b>A fuzzy research question</b>You're not sure how to state your research problem precisely.</li>
+    </ul>
+  </section>
+
+  <section class="p-section p-wrap" id="features">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">02 / FEATURES</p>
+      <h2>Core Capabilities</h2>
+      <p>From a one-line idea to a search plan, a paper list and a literature map — all through conversation.</p>
+    </header>
+    <div class="p-features">
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.3-4-1L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
+        <h3>Smart Clarifying Dialogue</h3>
+        <p>Up to 10 rounds of interaction to pin down your needs. The agent proposes assumptions for you to confirm or correct, and you can skip or exit at any time.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <h3>Requirement Translation Card</h3>
+        <p>Outputs a structured search plan: question interpretation, keyword combinations, query suggestions and uncertainty notes — reusable YAML.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></div>
+        <h3>Multi-source Search</h3>
+        <p>SciMaster MCP is tried first; if unconfigured or unavailable, it falls back to the free Crossref and arXiv APIs.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3>Structured Results</h3>
+        <p>Returns metadata, abstracts, URLs, DOIs and BibTeX — ready for writing and reference management.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l3 2.5L7 14M13 14h4"/></svg></div>
+        <h3>CLI + GUI</h3>
+        <p>Two entry points — a terminal CLI and a desktop GUI — so you can pick whichever fits your habits.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></div>
+        <h3>One-command Packaging</h3>
+        <p>A built-in PyInstaller script turns the app into a distributable EXE with one command.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+        <h3>Literature Map</h3>
+        <p>Organizes literature by project phase into a three-level mind map — seed papers, six dimensions, two strategies — exportable as HTML, Markdown or JSON.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section p-wrap" id="workflow">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">03 / WORKFLOW</p>
+      <h2>Workflow</h2>
+    </header>
+    <ol class="p-steps">
+      <li><b>Describe the idea</b>Write down your vague research interest in one sentence.</li>
+      <li><b>Clarify together</b>The agent restates its understanding and asks about the details until you're aligned.</li>
+      <li><b>Confirm the card</b>It generates a requirement translation card for you to approve or edit.</li>
+      <li><b>Search &amp; deliver</b>It searches automatically and presents the papers with citation details.</li>
+    </ol>
+  </section>
+
+  <section class="p-section p-wrap" id="quickstart">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">04 / QUICKSTART</p>
+      <h2>Quickstart</h2>
+    </header>
+    <div class="p-code">
+      <div class="p-code-head"><span>TERMINAL</span><span>bash</span></div>
+      <pre><span class="c"># 1. Install dependencies</span>
+<span class="p">$</span> pip install -r requirements.txt
+
+<span class="c"># 2. Configure (optional: add your SciMaster API key)</span>
+<span class="p">$</span> cp .env.example .env
+
+<span class="c"># 3. Launch: CLI or GUI</span>
+<span class="p">$</span> python src/main.py
+<span class="p">$</span> python gui_launcher.py
+
+<span class="c"># 4. Optional: package as an EXE</span>
+<span class="p">$</span> pip install pyinstaller &amp;&amp; python build_exe.py</pre>
+    </div>
+  </section>
+
+  <section class="p-section p-wrap" id="specs">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">05 / SPECS</p>
+      <h2>Tech Specs</h2>
+    </header>
+    <dl class="p-specs">
+      <div><dt>LANGUAGE</dt><dd>Python 3.8+</dd></div>
+      <div><dt>ARCHITECTURE</dt><dd>State-machine dialogue control</dd></div>
+      <div><dt>PROTOCOL</dt><dd>MCP (SciMaster)</dd></div>
+      <div><dt>SOURCES</dt><dd>SciMaster · Crossref · arXiv</dd></div>
+      <div><dt>SERIALIZATION</dt><dd>PyYAML requirement card</dd></div>
+      <div><dt>INTERFACE</dt><dd>CLI / desktop GUI</dd></div>
+    </dl>
+  </section>
+
+  <section class="p-wrap">
+    <div class="p-cta-band">
+      <h2>Turn your idea into a search plan today</h2>
+      <p>The source is open on GitHub — stars, issues and PRs are welcome.</p>
+      <a class="p-btn p-btn-primary" href="https://github.com/weixiao-czy/data_base_agent" target="_blank" rel="noopener">github.com/weixiao-czy/data_base_agent</a>
+    </div>
+  </section>
+</main>
+
+<footer class="p-footer p-wrap">
+  <p>data_base_agent · © 2026 Harry Chen · <a href="https://github.com/weixiao-czy/data_base_agent" target="_blank" rel="noopener">GitHub</a> · <a href="../index-en.html">Back to Portfolio</a></p>
+  <p class="p-fmono">// FROM VAGUE IDEA TO PRECISE SEARCH</p>
+</footer>
+</body>
+</html>

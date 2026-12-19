@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var IS_EN = /^en/i.test(document.documentElement.lang || '');
   var hero = document.getElementById('home');
   var heroVisible = true;
 
@@ -66,7 +67,9 @@
   /* A quiet typewriter line; the static sentence remains for reduced motion. */
   var typingEl = document.getElementById('typingText');
   if (typingEl && !motion.matches) {
-    var phrases = ['把想法，变成能运行的项目。', '在信号、电路、代码与 AI 之间探索。', '保持好奇，持续构建。', '用 AI 把想法更快变成现实。'];
+    var phrases = IS_EN
+      ? ['Turning ideas into things that run.', 'Exploring signals, circuits, code and AI.', 'Stay curious. Keep building.', 'Turning ideas into reality, faster with AI.']
+      : ['把想法，变成能运行的项目。', '在信号、电路、代码与 AI 之间探索。', '保持好奇，持续构建。', '用 AI 把想法更快变成现实。'];
     var phraseIndex = 0, charIndex = 0, deleting = false;
     var typeStep = function () {
       if (document.hidden || !heroVisible) { setTimeout(typeStep, 800); return; }
@@ -106,7 +109,9 @@
     var angleOut = document.getElementById('avatarAngle');
     var smileButton = document.getElementById('smileToggle');
     var stageEl = disc.closest('.hero-stage');
-    var directions = ['正面', '右前', '右侧', '右后', '背面', '左后', '左侧', '左前'];
+    var directions = IS_EN
+      ? ['Front', 'Front-right', 'Right', 'Back-right', 'Back', 'Back-left', 'Left', 'Front-left']
+      : ['正面', '右前', '右侧', '右后', '背面', '左后', '左侧', '左前'];
     var step = 45, angle = 0, smileMix = 0, smileTarget = 0;
     var dragging = false, dragX = 0, dragY = 0, dragT = 0, velocity = 0, moved = 0, frameId = 0, lastFrame = 0;
     var settling = false, settleFrom = 0, settleTo = 0, settleStart = 0, settleDuration = 260;
@@ -285,7 +290,7 @@
       try { await navigator.clipboard.writeText(text); ok = true; }
       catch (_) { ok = fallbackCopy(text); }
       if (ok) {
-        toast.textContent = '已复制：' + text;
+        toast.textContent = (IS_EN ? 'Copied: ' : '已复制：') + text;
       } else {
         var card = button.closest('.contact-card');
         var valueEl = card && card.querySelector('.contact-v');
@@ -295,7 +300,9 @@
           window.getSelection().removeAllRanges();
           window.getSelection().addRange(range);
         }
-        toast.textContent = valueEl ? '复制失败，已选中内容，请手动复制' : '复制失败，请手动选择内容';
+        toast.textContent = valueEl
+          ? (IS_EN ? 'Copy failed — content selected, please copy manually' : '复制失败，已选中内容，请手动复制')
+          : (IS_EN ? 'Copy failed — please copy manually' : '复制失败，请手动选择内容');
       }
       toast.classList.add('is-show');
       clearTimeout(toastTimer);

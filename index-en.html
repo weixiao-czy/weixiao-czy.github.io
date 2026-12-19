@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3f1ec">
+<title>Harry Chen · Portfolio</title>
+<meta name="description" content="Harry Chen's personal portfolio — undergraduate at Shanghai Jiao Tong University, Class of 2026, Information Engineering, focused on signals, hardware, software and AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23f3f1ec'/%3E%3Crect x='28' y='28' width='44' height='44' rx='9' fill='none' stroke='%232a56ab' stroke-width='6'/%3E%3Cpath d='M39 28V16M50 28V16M61 28V16M39 84V72M50 84V72M61 84V72M28 39H16M28 50H16M28 61H16M84 39H72M84 50H72M84 61H72' stroke='%232a56ab' stroke-width='5'/%3E%3Crect x='44' y='44' width='12' height='12' rx='2' fill='%23c4472b'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=2">
+<script>(function(){var K='wxc-lang';function get(){try{return localStorage.getItem(K);}catch(e){return null;}}function guard(){if(get()==='zh')location.replace('index.html'+location.hash);}guard();window.addEventListener('pageshow',function(e){if(e.persisted)guard();});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-set-lang]');if(a){try{localStorage.setItem(K,a.getAttribute('data-set-lang'));}catch(_){}}});})();</script>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="starfield" id="starfield" aria-hidden="true"></div>
+<div class="space-aurora" aria-hidden="true"></div>
+<div class="planet-system" id="planetSystem" aria-hidden="true">
+  <canvas id="globe"></canvas>
+  <div class="orbital-system">
+    <div class="orbit-plane orbit-plane-a"><div class="orbit-runner space-motion"><i></i></div></div>
+    <div class="orbit-plane orbit-plane-b"><div class="orbit-runner space-motion"><i></i></div></div>
+    <div class="orbit-plane orbit-plane-c"><div class="orbit-runner space-motion"><i></i></div></div>
+  </div>
+</div>
+<a class="skip-link" href="#home">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#home" aria-label="HARRY.CHEN home">
+    <svg viewBox="0 0 100 100" class="brand-chip" aria-hidden="true">
+      <rect x="30" y="30" width="40" height="40" rx="8"/>
+      <path d="M40 30V17M50 30V17M60 30V17M40 83V70M50 83V70M60 83V70M30 40H17M30 50H17M30 60H17M83 40H70M83 50H70M83 60H70"/>
+      <rect class="brand-core" x="44" y="44" width="12" height="12" rx="2"/>
+    </svg>
+    <span class="brand-text">HARRY.CHEN<i class="brand-dot"></i></span>
+  </a>
+
+  <nav class="side-nav" id="sideNav" aria-label="Site navigation">
+    <a href="#home" class="nav-item is-active" data-target="home" aria-label="Home">HOME</a>
+    <a href="#work" class="nav-item" data-target="work" aria-label="Work">WORK</a>
+    <a href="#focus" class="nav-item" data-target="focus" aria-label="Focus">FOCUS</a>
+    <a href="#about" class="nav-item" data-target="about" aria-label="About">ABOUT</a>
+    <a href="#contact" class="nav-item" data-target="contact" aria-label="Contact">CONTACT</a>
+  </nav>
+
+  <div class="header-end">
+    <span class="nav-status"><i aria-hidden="true"></i>OPEN TO TALK</span>
+    <div class="lang-switch" role="group" aria-label="Language / 语言">
+      <a href="index.html" data-set-lang="zh" lang="zh-CN">中文</a>
+      <a href="index-en.html" class="is-active" data-set-lang="en" lang="en" aria-current="true">EN</a>
+    </div>
+    <a class="nav-cta" href="#contact">SAY HELLO</a>
+  </div>
+</header>
+
+<main>
+  <!-- ============ Hero ============ -->
+  <section class="section hero" id="home">
+    <span class="hero-word" aria-hidden="true">PORTFOLIO</span>
+    <span class="hero-coord" aria-hidden="true">31.23°N / 121.47°E — SHANGHAI</span>
+    <span class="hero-side" aria-hidden="true">FOLIO — VOL.01 / 2026</span>
+    <span class="hero-cross hero-cross-a" aria-hidden="true"></span>
+    <span class="hero-cross hero-cross-b" aria-hidden="true"></span>
+    <span class="hero-cross hero-cross-c" aria-hidden="true"></span>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>00</span> PERSONAL PORTFOLIO — 2026</p>
+        <p class="hero-hello">Hello, I'm</p>
+        <h1 class="hero-title">HARRY<span class="hero-dot">.</span></h1>
+        <p class="hero-name">Harry Chen <span>Information Engineering @ SJTU</span></p>
+        <p class="typing-line">
+          <span class="typing-caret" aria-hidden="true"></span>
+          <span id="typingText">Turning ideas into things that run.</span>
+        </p>
+        <p class="hero-desc">Undergraduate in Information Engineering at Shanghai Jiao Tong University, Class of 2026. Between signals, circuits, code and AI, I look for the shapes that make ideas real.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#work">Explore Work <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-line" href="#contact">Let's Talk</a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://github.com/weixiao-czy" target="_blank" rel="noopener" aria-label="GitHub (opens in new tab)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span>GITHUB</span>
+            <i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://xhslink.cn/o/9YxzJMVlwX7" target="_blank" rel="noopener" aria-label="Xiaohongshu / RED (opens in new tab)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg>
+            <span>RED</span>
+            <i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://space.bilibili.com/1848960108" target="_blank" rel="noopener" aria-label="Bilibili (opens in new tab)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13" rx="3.5"/><path d="M7.5 3.5 10 6M16.5 3.5 14 6M8.5 11.5v2.2M15.5 11.5v2.2"/></svg>
+            <span>BILIBILI</span>
+            <i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://x.com/wuwu8563" target="_blank" rel="noopener" aria-label="X (Twitter) (opens in new tab)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+            <span>X (TWITTER)</span>
+            <i aria-hidden="true">↗</i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Center: avatar as the chip core -->
+      <div class="hero-stage">
+        <div class="chip-aura" aria-hidden="true"></div>
+        <div class="chip-stage">
+          <div class="portrait-disc" id="avatarDisc" role="slider" tabindex="0"
+               aria-label="Harry's avatar. Drag or use the left and right arrow keys to spin, click to smile"
+               aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="Front">
+            <div class="portrait-media">
+              <div class="avatar-set" data-set="neutral">
+                <img src="assets/avatar/neutral-000.webp" alt="Harry's avatar" width="512" height="512" decoding="async">
+                <img src="assets/avatar/neutral-045.webp" alt="" width="512" height="512" decoding="async">
+                <img src="assets/avatar/neutral-090.webp" alt="" width="512" height="512" decoding="async">
+                <img src="assets/avatar/neutral-135.webp" alt="" width="512" height="512" decoding="async">
+                <img src="assets/avatar/neutral-180.webp" alt="" width="512" height="512" decoding="async">
+                <img src="assets/avatar/neutral-225.webp" alt="" width="512" height="512" decoding="async">
+                <img src="assets/avatar/neutral-270.webp" alt="" width="512" height="512" decoding="async">
+                <img src="assets/avatar/neutral-315.webp" alt="" width="512" height="512" decoding="async">
+              </div>
+              <div class="avatar-set avatar-set-smile" data-set="smile" aria-hidden="true">
+                <img src="assets/avatar/smile-000.webp" alt="" width="512" height="512" decoding="async">
+                <img src="assets/avatar/smile-045.webp" alt="" width="512" height="512" decoding="async">
+                <img src="assets/avatar/smile-090.webp" alt="" width="512" height="512" decoding="async">
+                <img src="assets/avatar/smile-135.webp" alt="" width="512" height="512" decoding="async">
+                <img src="assets/avatar/smile-180.webp" alt="" width="512" height="512" decoding="async">
+                <img src="assets/avatar/smile-225.webp" alt="" width="512" height="512" decoding="async">
+                <img src="assets/avatar/smile-270.webp" alt="" width="512" height="512" decoding="async">
+                <img src="assets/avatar/smile-315.webp" alt="" width="512" height="512" decoding="async">
+              </div>
+            </div>
+            <span class="avatar-ring" aria-hidden="true"></span>
+            <span class="portrait-scan" aria-hidden="true"></span>
+          </div>
+          <svg class="chip-svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="chipStroke" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8fb0e0"/>
+                <stop offset="55%" stop-color="#3a66b8"/>
+                <stop offset="100%" stop-color="#224790"/>
+              </linearGradient>
+              <pattern id="chipGrid" width="10" height="10" patternUnits="userSpaceOnUse">
+                <path d="M10 0H0V10" fill="none" stroke="rgba(42,86,171,.1)" stroke-width=".5"/>
+              </pattern>
+            </defs>
+
+            <circle class="chip-ring" cx="120" cy="120" r="116"/>
+            <circle class="chip-ring chip-ring-2" cx="120" cy="120" r="125"/>
+
+            <g class="chip-traces">
+              <path d="M43 21V10H26"/>
+              <path d="M87 21V15H72"/>
+              <path d="M153 21V14H166"/>
+              <path d="M197 21V11"/>
+              <path d="M219 43H231V28"/>
+              <path d="M219 87H230V98"/>
+              <path d="M219 153H232"/>
+              <path d="M219 197H230V212"/>
+              <path d="M197 219V230"/>
+              <path d="M153 219V228H166"/>
+              <path d="M43 219V229H30"/>
+              <path d="M21 197H11"/>
+              <path d="M21 153H12V164"/>
+              <path d="M21 87H10V76"/>
+              <path d="M21 43H12"/>
+            </g>
+            <g class="chip-pads">
+              <circle cx="26" cy="10" r="2.2"/>
+              <circle cx="72" cy="15" r="2.2"/>
+              <circle cx="166" cy="14" r="2.2"/>
+              <circle cx="197" cy="11" r="2.2"/>
+              <circle cx="230" cy="98" r="2.2"/>
+              <circle cx="232" cy="153" r="2.2"/>
+              <circle cx="230" cy="212" r="2.2"/>
+              <circle cx="197" cy="230" r="2.2"/>
+              <circle cx="166" cy="228" r="2.2"/>
+              <circle cx="30" cy="229" r="2.2"/>
+              <circle cx="11" cy="197" r="2.2"/>
+              <circle cx="12" cy="164" r="2.2"/>
+              <circle cx="10" cy="76" r="2.2"/>
+              <circle cx="12" cy="43" r="2.2"/>
+            </g>
+            <g class="chip-antenna">
+              <path d="M231 28V14"/>
+              <path d="M224 13A10 10 0 0 1 238 13"/>
+              <path d="M220 8A15 15 0 0 1 242 8"/>
+            </g>
+
+            <g class="chip-pins">
+              <rect x="40.5" y="21" width="5" height="11"/>
+              <rect x="62.5" y="21" width="5" height="11"/>
+              <rect x="84.5" y="21" width="5" height="11"/>
+              <rect x="106.5" y="21" width="5" height="11"/>
+              <rect x="128.5" y="21" width="5" height="11"/>
+              <rect x="150.5" y="21" width="5" height="11"/>
+              <rect x="172.5" y="21" width="5" height="11"/>
+              <rect x="194.5" y="21" width="5" height="11"/>
+              <rect x="40.5" y="208" width="5" height="11"/>
+              <rect x="62.5" y="208" width="5" height="11"/>
+              <rect x="84.5" y="208" width="5" height="11"/>
+              <rect x="106.5" y="208" width="5" height="11"/>
+              <rect x="128.5" y="208" width="5" height="11"/>
+              <rect x="150.5" y="208" width="5" height="11"/>
+              <rect x="172.5" y="208" width="5" height="11"/>
+              <rect x="194.5" y="208" width="5" height="11"/>
+              <rect x="21" y="40.5" width="11" height="5"/>
+              <rect x="21" y="62.5" width="11" height="5"/>
+              <rect x="21" y="84.5" width="11" height="5"/>
+              <rect x="21" y="106.5" width="11" height="5"/>
+              <rect x="21" y="128.5" width="11" height="5"/>
+              <rect x="21" y="150.5" width="11" height="5"/>
+              <rect x="21" y="172.5" width="11" height="5"/>
+              <rect x="21" y="194.5" width="11" height="5"/>
+              <rect x="208" y="40.5" width="11" height="5"/>
+              <rect x="208" y="62.5" width="11" height="5"/>
+              <rect x="208" y="84.5" width="11" height="5"/>
+              <rect x="208" y="106.5" width="11" height="5"/>
+              <rect x="208" y="128.5" width="11" height="5"/>
+              <rect x="208" y="150.5" width="11" height="5"/>
+              <rect x="208" y="172.5" width="11" height="5"/>
+              <rect x="208" y="194.5" width="11" height="5"/>
+            </g>
+
+            <rect class="chip-body" x="32" y="32" width="176" height="176" rx="22"/>
+            <rect class="chip-grid" x="32" y="32" width="176" height="176" rx="22" fill="url(#chipGrid)"/>
+            <rect class="chip-inner" x="44" y="44" width="152" height="152" rx="16"/>
+            <circle class="chip-die" cx="120" cy="120" r="72"/>
+            <circle class="chip-pin1" cx="40" cy="40" r="2.2"/>
+            <rect class="chip-sweep space-motion" x="32" y="32" width="176" height="176" rx="22"/>
+            <text class="chip-mark" x="120" y="47" text-anchor="middle">HJ·CORE</text>
+            <text class="chip-mark" x="192" y="47" text-anchor="end">SJTU·2026</text>
+            <text class="chip-mark" x="48" y="199">IE-01</text>
+            <text class="chip-mark" x="192" y="199" text-anchor="end">REV.B</text>
+          </svg>
+          <span class="chip-deco chip-deco-rf" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 20v-8"/><circle cx="12" cy="20" r="1.3"/><path d="M8.6 8.6a5 5 0 0 1 6.8 0"/><path d="M5.6 5.6a9 9 0 0 1 12.8 0"/></svg>
+            <em>RF</em>
+          </span>
+          <span class="chip-deco chip-deco-code" aria-hidden="true">&lt;/&gt;</span>
+          <div class="chip-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg>
+            <span>Info Engineering · 2026</span>
+          </div>
+        </div>
+        <div class="avatar-controls">
+          <span class="avatar-angle" aria-hidden="true"><span id="avatarAngle">000</span><i>°</i></span>
+          <span class="avatar-hint" id="avatarHint">Drag to spin</span>
+          <button class="avatar-smile" id="smileToggle" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.4 14c.9 1.6 2.2 2.5 3.6 2.5s2.7-.9 3.6-2.5"/></svg>
+            <span>Smile</span>
+          </button>
+        </div>
+        <p class="chip-caption">SIGNAL · SILICON · SOFTWARE · AI</p>
+      </div>
+
+      <aside class="hero-meta">
+        <p class="meta-label">FOCUS / DISCIPLINES</p>
+        <ul class="focus-index">
+          <li><span class="focus-no">01</span><span class="focus-name">Signal <em>Communication</em></span><span class="focus-en">RF / SIGNAL</span></li>
+          <li><span class="focus-no">02</span><span class="focus-name">Hardware <em>Embedded</em></span><span class="focus-en">CHIP / EMBEDDED</span></li>
+          <li><span class="focus-no">03</span><span class="focus-name">Code <em>Software</em></span><span class="focus-en">SOFTWARE / WEB</span></li>
+          <li><span class="focus-no">04</span><span class="focus-name">AI <em>Applied AI</em></span><span class="focus-en">LLM / AGENT</span></li>
+        </ul>
+        <div class="stats">
+          <div class="stat"><span class="stats-v">SJTU</span><span class="stats-k">Shanghai Jiao Tong University</span></div>
+          <div class="stat"><span class="stats-v stats-accent">2026</span><span class="stats-k">Info Engineering · BSc</span></div>
+        </div>
+        <a class="meta-mail" href="mailto:harry20080428@sjtu.edu.cn">harry20080428@sjtu.edu.cn</a>
+      </aside>
+    </div>
+
+    <div class="hero-foot">
+      <a class="scroll-hint" href="#work"><i class="scroll-dot" aria-hidden="true"></i>SCROLL TO EXPLORE</a>
+      <p class="hero-foot-note">DESIGNED WITH CURIOSITY <span aria-hidden="true">—</span> BUILT WITH AI</p>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>SIGNAL</span><i>✳</i><span>SILICON</span><i>✳</i><span>SOFTWARE</span><i>✳</i><span>APPLIED AI</span><i>✳</i><span>SHANGHAI · CN</span><i>✳</i><span>SJTU '26</span><i>✳</i><span>KEEP BUILDING</span><i>✳</i>
+      </div>
+      <div class="ticker-group">
+        <span>SIGNAL</span><i>✳</i><span>SILICON</span><i>✳</i><span>SOFTWARE</span><i>✳</i><span>APPLIED AI</span><i>✳</i><span>SHANGHAI · CN</span><i>✳</i><span>SJTU '26</span><i>✳</i><span>KEEP BUILDING</span><i>✳</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Work ============ -->
+  <section class="section works" id="work">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span>01</span> SELECTED WORK</p>
+        <div class="head-row">
+          <h2 class="display">WORK THAT <span class="accent">SPEAKS.</span></h2>
+          <a class="head-link" href="https://github.com/weixiao-czy" target="_blank" rel="noopener">MORE ON GITHUB <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="section-sub">Starting from real problems, answering with code. One AI product is in progress today; more work will keep joining the list.</p>
+      </header>
+
+      <div class="work-grid">
+        <article class="work-feature reveal">
+          <a class="work-media" href="data_base_agent/index-en.html" aria-label="data_base_agent product introduction">
+            <img src="assets/promo-dba.jpg" alt="data_base_agent promo image" width="1200" height="675" loading="lazy" decoding="async">
+            <span class="tag tag-left">01 / AI AGENT</span>
+            <span class="tag tag-right">2026</span>
+            <span class="work-open" aria-hidden="true">VIEW PROJECT ↗</span>
+          </a>
+          <div class="work-body">
+            <div class="work-intro">
+              <h3><a href="data_base_agent/index-en.html">data_base_agent</a></h3>
+              <p>A literature-search agent built for SJTU students: clarify vague research ideas through conversation, generate a structured search plan, and fetch papers and citation details automatically.</p>
+              <div class="work-links">
+                <a class="btn btn-line btn-sm" href="data_base_agent/index-en.html">Product Page <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-line btn-sm" href="https://github.com/weixiao-czy/data_base_agent" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <dl class="work-meta">
+              <div><dt>ROLE</dt><dd>Design · Development</dd></div>
+              <div><dt>STACK</dt><dd>Python · LLM · Web</dd></div>
+              <div><dt>STATUS</dt><dd><i class="status-dot" aria-hidden="true"></i>In Progress</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Focus ============ -->
+  <section class="section focus" id="focus">
+    <div class="wrap">
+      <div class="focus-grid">
+        <div class="focus-left">
+          <p class="eyebrow reveal"><span>02</span> CAPABILITY INDEX / FOCUS</p>
+          <h2 class="display reveal">SIGNAL.<br>SILICON.<br>SOFTWARE.<br><span class="accent">AI &amp; LLM.</span></h2>
+          <div class="focus-mark reveal" aria-hidden="true">
+            <span class="focus-num">04</span>
+            <span class="focus-note">CORE DISCIPLINES</span>
+          </div>
+          <p class="focus-sub reveal">From signals to intelligence, one question runs through it all — how do ideas become real?</p>
+        </div>
+
+        <ol class="focus-list">
+          <li class="reveal">
+            <span class="row-no">01</span>
+            <div class="row-body">
+              <h3>Signal &amp; Communication <em>WAVES / PROTOCOLS / INFO THEORY</em></h3>
+              <p>Understanding how information arrives intact — through waveforms, protocols and information theory.</p>
+            </div>
+            <span class="row-word">Signal</span>
+          </li>
+          <li class="reveal">
+            <span class="row-no">02</span>
+            <div class="row-body">
+              <h3>Hardware &amp; Embedded <em>CIRCUITS / CHIPS / FIRMWARE</em></h3>
+              <p>From circuits to chips to firmware — letting code truly touch the physical world.</p>
+            </div>
+            <span class="row-word">Silicon</span>
+          </li>
+          <li class="reveal">
+            <span class="row-no">03</span>
+            <div class="row-body">
+              <h3>Software &amp; Product <em>PYTHON / C++ / WEB</em></h3>
+              <p>Using Python, C++ and the web to turn ideas into products that run and that people actually use.</p>
+            </div>
+            <span class="row-word">Code</span>
+          </li>
+          <li class="reveal">
+            <span class="row-no">04</span>
+            <div class="row-body">
+              <h3>Applied AI &amp; LLM <em>LLM / AGENTS / RETRIEVAL</em></h3>
+              <p>Plugging large models into real tools: retrieval, conversation, automation. Rebuilding the literature-search workflow with AI.</p>
+            </div>
+            <span class="row-word">AI</span>
+          </li>
+          <li class="reveal">
+            <span class="row-no">05</span>
+            <div class="row-body">
+              <h3>Interaction &amp; Visual <em>MOTION / 3D / GENERATIVE</em></h3>
+              <p>Exploring motion and 3D interaction so pages can tell stories — the globe and the 360° avatar on this page are experiments in that spirit.</p>
+            </div>
+            <span class="row-word">Craft</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ About ============ -->
+  <section class="section about" id="about">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span>03</span> ABOUT</p>
+      <div class="about-grid">
+        <div class="about-copy">
+          <h2 class="display reveal">MORE THAN CODE.<br>IT'S HOW <span class="serif accent">ideas</span><br>CONNECT.</h2>
+          <p class="section-sub reveal">Undergraduate in Information Engineering at Shanghai Jiao Tong University, Class of 2026. I love connecting scattered ideas into systems that run — from a signal, to a chip, to a web page and a large language model.</p>
+          <p class="section-sub reveal">I keep exploring what AI makes possible — from LLMs and agents to retrieval and automation. I take apart open-source projects to see how they work, then turn my own ideas into prototypes. AI is both my tool and my subject; data_base_agent is a real attempt at that.</p>
+          <a class="head-link reveal" href="#contact">OPEN A CONVERSATION <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="about-media">
+          <div class="about-panel reveal">
+            <span class="panel-label">FROM SIGNALS TO INTELLIGENCE</span>
+            <p class="about-script">Stay curious.</p>
+            <p class="about-cn">Stay curious. Keep building.<br>Make every attempt a piece of work.</p>
+            <span class="about-sign" aria-hidden="true">Harry</span>
+          </div>
+          <figure class="about-polaroid reveal">
+            <img src="assets/avatar.jpg" alt="Photo of Harry" width="435" height="435" loading="lazy" decoding="async">
+            <figcaption>Harry · 2026</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="mq-solid">KEEP BUILDING</span><i>✦</i><span class="mq-cn">STAY CURIOUS</span><i>✦</i><span class="mq-solid">SIGNAL — SILICON — SOFTWARE — AI</span><i>✦</i>
+      </div>
+      <div class="marquee-group">
+        <span class="mq-solid">KEEP BUILDING</span><i>✦</i><span class="mq-cn">STAY CURIOUS</span><i>✦</i><span class="mq-solid">SIGNAL — SILICON — SOFTWARE — AI</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Contact ============ -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span>04</span> CONTACT</p>
+      <h2 class="display reveal">LET'S <span class="accent">TALK.</span></h2>
+      <p class="section-sub reveal">Always up for a conversation about code, hardware, AI — or any interesting idea. I'll reply as soon as I see your message.</p>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <p class="contact-k">EMAIL</p>
+          <p class="contact-v" id="emailText">harry20080428@sjtu.edu.cn</p>
+          <div class="contact-actions">
+            <button class="btn btn-solid btn-sm" type="button" data-copy="harry20080428@sjtu.edu.cn">Copy Email</button>
+            <a class="btn btn-line btn-sm" href="mailto:harry20080428@sjtu.edu.cn">Send Email <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="contact-side reveal">
+          <p class="contact-k">ELSEWHERE</p>
+          <a class="contact-link" href="https://github.com/weixiao-czy" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            </span>
+            <span class="contact-label">GitHub<em>OPEN SOURCE &amp; CODE</em></span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-link" href="https://xhslink.cn/o/9YxzJMVlwX7" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg>
+            </span>
+            <span class="contact-label">Xiaohongshu (RED)<em>NOTES &amp; LIFE</em></span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-link" href="https://space.bilibili.com/1848960108" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="3.5"/><path d="M7.5 3.5 10 6M16.5 3.5 14 6M8.5 11.5v2.2M15.5 11.5v2.2"/></svg>
+            </span>
+            <span class="contact-label">Bilibili<em>VIDEO &amp; TECH</em></span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-link" href="https://x.com/wuwu8563" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+            </span>
+            <span class="contact-label">X (Twitter)<em>TECH &amp; POSTS</em></span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+          <p class="contact-meta">SHANGHAI · CN<br>UTC+8 · 31.23°N</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© 2026 Harry Chen · Shanghai Jiao Tong University</p>
+  <p class="footer-note">DESIGNED &amp; BUILT WITH CURIOSITY</p>
+  <a href="#home" class="footer-top">BACK TO TOP ↑</a>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/main.js?v=2" defer></script>
+</body>
+</html>
