@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#04070f">
+<title>RotaInk · 排班转日历 · 开源项目</title>
+<meta name="description" content="RotaInk：MIT 许可的开源排班转日历工具。粘贴一行或一列班次，逐日核对与改班，导出带提醒的 .ics 日历；支持离线使用、Ctrl K 对话台、OpenAI 与 MCP 智能体接入。">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/product.css?v=4">
+<script>(function(){var K='wxc-lang';function get(){try{return localStorage.getItem(K);}catch(e){return null;}}function guard(){if(get()==='en')location.replace('index-en.html'+location.hash);}guard();window.addEventListener('pageshow',function(e){if(e.persisted)guard();});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-set-lang]');if(a){try{localStorage.setItem(K,a.getAttribute('data-set-lang'));}catch(_){}}});})();</script>
+</head>
+<body class="theme-rotaink">
+<div class="p-bg" aria-hidden="true"></div>
+
+<header class="p-topbar">
+  <a class="p-logo" href="#top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18M8 16a4 4 0 0 1 8 0M8 16h8"/></svg>
+    <span><b>RotaInk</b></span>
+  </a>
+  <nav class="p-topnav" aria-label="页面导航">
+    <a class="p-hide-sm" href="#demo">演示</a>
+    <a class="p-hide-sm" href="#features">功能</a>
+    <a class="p-hide-sm" href="#agent">智能体</a>
+    <a class="p-hide-sm" href="#quickstart">快速开始</a>
+    <a class="p-btn p-btn-ghost p-btn-sm" href="../index.html">个人主页</a>
+    <a class="p-btn p-btn-primary p-btn-sm" href="https://github.com/weixiao-czy/RotaInk" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+    <div class="lang-switch" role="group" aria-label="语言 / Language">
+      <a href="index.html" class="lang-btn is-active" data-set-lang="zh" lang="zh-CN" aria-current="true">中文</a>
+      <a href="index-en.html" class="lang-btn" data-set-lang="en" lang="en">EN</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="p-hero p-wrap">
+    <p class="p-eyebrow up up-1">OPEN SOURCE · MIT LICENSE · SHIFT CALENDAR</p>
+    <h1 class="up up-2">RotaInk</h1>
+    <p class="p-tagline up up-3">把「早早夜夜休休」，变成一个月的日历。</p>
+    <p class="p-desc up up-4">
+      RotaInk 是一款开源、MIT 许可的排班转日历工具。粘贴一行或一列班次，逐日核对、点日期换班，
+      一键导出带提醒的 .ics 日历。可以完全离线使用，也内置 Ctrl K 对话台、可选的 OpenAI 自然语言模式，
+      并通过 MCP 协议接入外部智能体。
+    </p>
+    <div class="p-cta up up-4">
+      <a class="p-btn p-btn-primary" href="https://github.com/weixiao-czy/RotaInk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        查看 GitHub 仓库
+      </a>
+      <a class="p-btn p-btn-ghost" href="#demo">观看 44 秒演示</a>
+      <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/RotaInk/releases/download/v1.0.0/RotaInk-1.0.0-Setup-x64.exe" target="_blank" rel="noopener">下载 Windows 版</a>
+    </div>
+    <ul class="p-meta up up-5">
+      <li class="p-meta-hot">MIT 开源</li>
+      <li>v1.0.0</li>
+      <li>NODE.JS 22+</li>
+      <li>零依赖</li>
+      <li>离线可用</li>
+      <li>MCP · OPENAI</li>
+    </ul>
+
+    <figure class="p-frame up up-5">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>RotaInk · v1.0.0 cover</span></div>
+      <img src="cover.jpg" alt="RotaInk 封面：六枚班次方块 D D N N O O 与 2027 年 2 月的排班日历">
+    </figure>
+  </section>
+
+  <section class="p-section p-wrap" id="demo">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">00 / DEMO</p>
+      <h2>44 秒，看完从排班到日历</h2>
+      <p>演示片展示录入班次、铺满整月、点日期改班、导出带提醒的 .ics，以及模拟的 OpenAI 回复与经 Python SDK 实测的 MCP 调用。</p>
+    </header>
+    <figure class="p-frame">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>RotaInk · 44s demo · 0:44</span></div>
+      <video src="demo.mp4" poster="cover.jpg" controls preload="metadata" playsinline></video>
+    </figure>
+
+    <h3 class="p-h3">跟着演示排一个月</h3>
+    <ol class="p-steps">
+      <li><b>粘贴班次</b><p>开始日期设为 2027 年 2 月 1 日，输入「早早夜夜休休」或 DDNNOO。</p></li>
+      <li><b>选截止日期</b><p>把「循环次数」改为「截止日期」，默认排到 2 月 28 日：20 个班次、200 小时、休息 8 天。</p></li>
+      <li><b>点日期换班</b><p>点击 2 月 9 日，把夜班改成休息。总计变为 19 个班次、188 小时、休息 9 天。</p></li>
+      <li><b>导出日历</b><p>选择「提前 1 小时」并导出 .ics：文件包含 19 个事件，每班都有一条提醒。</p></li>
+    </ol>
+    <p class="p-note">以上按上海时区与默认班次计算；影片使用虚构排班与真实操作界面。</p>
+
+    <figure class="p-frame">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>RotaInk · editor preview</span></div>
+      <img src="preview.png" alt="RotaInk 编辑器界面：左侧班次输入与班次时间，右侧整月排班日历与导出按钮" loading="lazy">
+    </figure>
+  </section>
+
+  <section class="p-section p-wrap" id="problems">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">01 / WHY</p>
+      <h2>整张排班表发下来，你只想要自己的那几班</h2>
+      <p>护理、临床、值班、门店、工厂——轮班的人每周都会收到一整张排班表，却要自己从中找出上班日、记清时间，再手动塞进手机日历。</p>
+    </header>
+    <ul class="p-pains">
+      <li><b>表格太大，只要自己那列</b>整张 Excel 表每周发一次，你关心的只是自己哪天上班、几点到几点。</li>
+      <li><b>代码和时间分家</b>班次代码在一张表，起止时间在另一张表，每次都要对照、心算、核对。</li>
+      <li><b>导入日历太折腾</b>查表公式、CSV 导出、手工建重复事件——下个月换一张表，又要重来一遍。</li>
+    </ul>
+  </section>
+
+  <section class="p-section p-wrap" id="features">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">02 / FEATURES</p>
+      <h2>核心功能</h2>
+      <p>把「贴进来、看清楚、改一两班、导进日历」做小做好，全程在本机完成。</p>
+    </header>
+    <div class="p-features">
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></div>
+        <h3>粘贴即识别</h3>
+        <p>复制自己的一行或一列：DDEENNOO、早早晚晚夜夜休休、D,,N,OFF、08:00-16:00、00:00-24:00 都能识别，逗号、制表符、空格或逐行均可。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3M8 17h6"/></svg></div>
+        <h3>跨夜与空单元格</h3>
+        <p>跨夜班自动归属开始日，空单元格保留对应日期；连写 ON 视为休息加夜班，ON OFF ON 里的 ON 则是自定义代码。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>循环或截止日期</h3>
+        <p>按循环次数或截止日期（含当天）铺满整月，实时统计班次、工时与休息天数。改单个日期会自动展开为每日班次，最多 366 天。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M9 15h6M12 12v6"/></svg></div>
+        <h3>点日期改班与一步撤销</h3>
+        <p>点日历上的任意一天即可换班，点班次类型统一改时间；最多 16 种自定义班次，换班、改时间、清空、切换循环都能一步撤销。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></div>
+        <h3>导出 .ics 与提醒</h3>
+        <p>可选提前提醒（如提前 1 小时），导出 RFC 5545 日历导入 Apple、Google 或 Outlook 日历；按 UTC 输出，处理夏令时跳变与重复时刻。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h5M2 10h2M20 10h2"/></svg></div>
+        <h3>Ctrl K 对话台</h3>
+        <p>用 /summary 核对工时、/swap 2027-02-09 O 改班、/export 导出日历。本地工具无需账号、密钥或联网，改班提案确认后才生效。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></div>
+        <h3>可选 OpenAI 自然语言</h3>
+        <p>在服务端设置 OPENAI_API_KEY 后，直接说「把 2 月 9 日改成休息」。默认调用 gpt-5-mini，可换其他支持函数调用的模型；请求设 store: false，不保存对话。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M8 6h8M8 12h8M8 18h8"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></svg></div>
+        <h3>MCP 智能体接口</h3>
+        <p>通过标准输入输出提供 MCP 服务，暴露 roster_preview、roster_change、roster_export 三个无状态工具；不写磁盘、编辑器或在线日历。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg></div>
+        <h3>离线与隐私</h3>
+        <p>单个 RotaInk.html 双击就能排班、保存草稿、打印与导出；排班只在本机处理。草稿手动保存为 .rotaink.json，不自动上传或存储。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section p-wrap" id="workflow">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">03 / WORKFLOW</p>
+      <h2>工作流程</h2>
+    </header>
+    <ol class="p-steps">
+      <li><b>粘贴班次</b><p>从表格复制自己的一行或一列，去掉表头、姓名和日期。</p></li>
+      <li><b>设定范围</b><p>选择开始日期，按循环次数或截止日期铺满整月。</p></li>
+      <li><b>核对与改班</b><p>在日历上逐日检查，点日期换班或调整班次时间与提醒。</p></li>
+      <li><b>导出并导入</b><p>导出 .ics 快照，导入手机或电脑日历；重复导入前请新建单独日历。</p></li>
+    </ol>
+  </section>
+
+  <section class="p-section p-wrap" id="agent">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">04 / AGENT</p>
+      <h2>对话台与外部智能体</h2>
+      <p>在运行本机服务的页面按 Ctrl K 或 ⌘ K 打开对话台；本地命令开箱即用。外部智能体则通过 MCP 复用同一套排班逻辑。</p>
+    </header>
+    <h3 class="p-h3">对话台命令</h3>
+    <dl class="p-specs p-cmds">
+      <div><dt>/summary</dt><dd>核对总工时与休息天数</dd></div>
+      <div><dt>/swap 2027-02-09 O</dt><dd>将当天改为休息，核对后再应用</dd></div>
+      <div><dt>/export</dt><dd>准备当前排班的日历文件，确认后下载</dd></div>
+    </dl>
+
+    <h3 class="p-h3">MCP 工具（stdio）</h3>
+    <dl class="p-specs p-cmds">
+      <div><dt>roster_preview</dt><dd>校验后的草稿、逐日排班和统计</dd></div>
+      <div><dt>roster_change</dt><dd>按指定日期换班后的新草稿、排班和统计</dd></div>
+      <div><dt>roster_export</dt><dd>排班结果和 <code>ics</code> 字段中的日历文本</dd></div>
+    </dl>
+
+    <h3 class="p-h3">在 MCP 客户端中接入</h3>
+    <div class="p-code">
+      <div class="p-code-head"><span>MCP CONFIG</span><span>json</span></div>
+      <pre>{
+  "mcpServers": {
+    "rotaink": {
+      "command": "node",
+      "args": ["/absolute/path/to/RotaInk/mcp.js"]
+    }
+  }
+}</pre>
+    </div>
+    <p class="p-note">Windows 安装版可直接使用 <code>%LOCALAPPDATA%\Programs\RotaInk\mcp-config.json</code> 中的 <code>rotaink</code> 条目，或用已安装的 RotaInk.exe 加参数 <code>--mcp</code>。</p>
+  </section>
+
+  <section class="p-section p-wrap" id="quickstart">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">05 / QUICKSTART</p>
+      <h2>快速开始</h2>
+      <p>三种打开方式，按习惯任选其一：</p>
+    </header>
+    <ul class="p-pains">
+      <li><b>Windows x64 安装版</b>运行 v1.0.0 安装包，从开始菜单打开 RotaInk。安装包自带 Node.js，仅为当前用户安装，未做代码签名。</li>
+      <li><b>离线单文件</b>下载 RotaInk.html 或打开源码中的 index.html，无需安装即可排班、保存草稿、打印和导出。</li>
+      <li><b>从源码运行</b>Node.js 22 或更新版本执行 node server.js 使用完整功能，无需安装任何第三方依赖。</li>
+    </ul>
+    <h3 class="p-h3">命令行</h3>
+    <div class="p-code">
+      <div class="p-code-head"><span>TERMINAL</span><span>bash</span></div>
+      <pre><span class="c"># 1. 克隆仓库（仅源码与测试）</span>
+<span class="p">$</span> git clone https://github.com/weixiao-czy/RotaInk.git
+<span class="p">$</span> cd RotaInk
+
+<span class="c"># 2. 启动完整版（需要 Node.js 22+，无需安装依赖）</span>
+<span class="p">$</span> node server.js
+
+<span class="c"># 3. 打包离线单文件 / 运行测试</span>
+<span class="p">$</span> node pack.js
+<span class="p">$</span> node --test rota.test.js tools.test.js server.test.js
+
+<span class="c"># 4. 可选：以 stdio 方式启动 MCP 服务</span>
+<span class="p">$</span> node mcp.js</pre>
+    </div>
+  </section>
+
+  <section class="p-section p-wrap" id="specs">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">06 / SPECS</p>
+      <h2>技术规格</h2>
+    </header>
+    <dl class="p-specs">
+      <div><dt>LICENSE</dt><dd>MIT 开源许可证</dd></div>
+      <div><dt>VERSION</dt><dd>v1.0.0（2026）</dd></div>
+      <div><dt>LANGUAGE</dt><dd>JavaScript · 无构建、零第三方依赖</dd></div>
+      <div><dt>RUNTIME</dt><dd>Node.js 22+ · 现代浏览器</dd></div>
+      <div><dt>INTERFACES</dt><dd>离线 HTML · 本机服务 · MCP stdio</dd></div>
+      <div><dt>AI</dt><dd>本地命令 · OpenAI（可选）</dd></div>
+      <div><dt>EXPORT</dt><dd>iCalendar（RFC 5545）</dd></div>
+      <div><dt>TESTS</dt><dd>28 组 Node 测试 + Edge 回归</dd></div>
+    </dl>
+  </section>
+
+  <section class="p-wrap" id="open-source">
+    <div class="p-cta-band">
+      <h2>开源在 GitHub，MIT 许可</h2>
+      <p>仓库包含全部源码、测试与完整提交历史；v1.0.0 Release 提供 Windows 安装包、44 秒演示片、离线单文件与 SHA-256 校验清单。欢迎 Star、Issue 与 PR。</p>
+      <ul class="p-meta">
+        <li class="p-meta-hot">MIT LICENSE</li>
+        <li>OPEN SOURCE</li>
+        <li>github.com/weixiao-czy/RotaInk</li>
+      </ul>
+      <div class="p-cta">
+        <a class="p-btn p-btn-primary" href="https://github.com/weixiao-czy/RotaInk" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          github.com/weixiao-czy/RotaInk
+        </a>
+        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/RotaInk/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 Release</a>
+        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/RotaInk/releases/download/v1.0.0/RotaInk.html" target="_blank" rel="noopener">离线单文件 RotaInk.html</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="p-footer p-wrap">
+  <p>RotaInk · © 2026 Harry Chen · MIT License · <a href="https://github.com/weixiao-czy/RotaInk" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/weixiao-czy/RotaInk/releases/tag/v1.0.0" target="_blank" rel="noopener">Releases</a> · <a href="../index.html">返回个人主页</a></p>
+  <p class="p-fmono">// FROM A ROW OF SHIFTS TO A CALENDAR</p>
+</footer>
+</body>
+</html>

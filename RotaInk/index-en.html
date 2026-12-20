@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#04070f">
+<title>RotaInk · Shift calendar · Open source</title>
+<meta name="description" content="RotaInk: an MIT-licensed open-source tool that turns a roster into a calendar. Paste a row or column of shifts, review and swap days, export an .ics with reminders — offline, with a Ctrl K console, OpenAI and MCP agents.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/product.css?v=4">
+<script>(function(){var K='wxc-lang';function get(){try{return localStorage.getItem(K);}catch(e){return null;}}function guard(){if(get()==='zh')location.replace('index.html'+location.hash);}guard();window.addEventListener('pageshow',function(e){if(e.persisted)guard();});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-set-lang]');if(a){try{localStorage.setItem(K,a.getAttribute('data-set-lang'));}catch(_){}}});})();</script>
+</head>
+<body class="theme-rotaink">
+<div class="p-bg" aria-hidden="true"></div>
+
+<header class="p-topbar">
+  <a class="p-logo" href="#top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18M8 16a4 4 0 0 1 8 0M8 16h8"/></svg>
+    <span><b>RotaInk</b></span>
+  </a>
+  <nav class="p-topnav" aria-label="Page navigation">
+    <a class="p-hide-sm" href="#demo">Demo</a>
+    <a class="p-hide-sm" href="#features">Features</a>
+    <a class="p-hide-sm" href="#agent">Agents</a>
+    <a class="p-hide-sm" href="#quickstart">Quickstart</a>
+    <a class="p-btn p-btn-ghost p-btn-sm" href="../index-en.html">Portfolio</a>
+    <a class="p-btn p-btn-primary p-btn-sm" href="https://github.com/weixiao-czy/RotaInk" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language / 语言">
+      <a href="index.html" class="lang-btn" data-set-lang="zh" lang="zh-CN">中文</a>
+      <a href="index-en.html" class="lang-btn is-active" data-set-lang="en" lang="en" aria-current="true">EN</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="p-hero p-wrap">
+    <p class="p-eyebrow up up-1">OPEN SOURCE · MIT LICENSE · SHIFT CALENDAR</p>
+    <h1 class="up up-2">RotaInk</h1>
+    <p class="p-tagline up up-3">Turn a row of shifts into a calendar.</p>
+    <p class="p-desc up up-4">
+      RotaInk is an open-source, MIT-licensed tool that turns a roster into a calendar. Paste one row or column
+      of shifts, review day by day, swap shifts with a click and export a ready-to-import .ics with reminders.
+      It works fully offline, and also ships a Ctrl K console, optional OpenAI natural language and an
+      MCP interface for external agents.
+    </p>
+    <div class="p-cta up up-4">
+      <a class="p-btn p-btn-primary" href="https://github.com/weixiao-czy/RotaInk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        View GitHub Repo
+      </a>
+      <a class="p-btn p-btn-ghost" href="#demo">Watch 44s Demo</a>
+      <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/RotaInk/releases/download/v1.0.0/RotaInk-1.0.0-Setup-x64.exe" target="_blank" rel="noopener">Download for Windows</a>
+    </div>
+    <ul class="p-meta up up-5">
+      <li class="p-meta-hot">MIT OPEN SOURCE</li>
+      <li>v1.0.0</li>
+      <li>NODE.JS 22+</li>
+      <li>ZERO DEPS</li>
+      <li>OFFLINE</li>
+      <li>MCP · OPENAI</li>
+    </ul>
+
+    <figure class="p-frame up up-5">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>RotaInk · v1.0.0 cover</span></div>
+      <img src="cover.jpg" alt="RotaInk cover: six shift tiles D D N N O O beside a February 2027 shift calendar">
+    </figure>
+  </section>
+
+  <section class="p-section p-wrap" id="demo">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">00 / DEMO</p>
+      <h2>44 seconds, from roster to calendar</h2>
+      <p>The film shows entering a shift pattern, filling the month, swapping a single day and exporting an .ics with reminders — plus a simulated OpenAI reply and an MCP call verified with the Python SDK.</p>
+    </header>
+    <figure class="p-frame">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>RotaInk · 44s demo · 0:44</span></div>
+      <video src="demo.mp4" poster="cover.jpg" controls preload="metadata" playsinline></video>
+    </figure>
+
+    <h3 class="p-h3">Follow the demo for one month</h3>
+    <ol class="p-steps">
+      <li><b>Paste the pattern</b><p>Set First day to February 1, 2027 and enter 早早夜夜休休 or DDNNOO.</p></li>
+      <li><b>Pick an end date</b><p>Switch Cycles to End date and it fills through February 28: 20 shifts, 200 hours and 8 days off.</p></li>
+      <li><b>Click a day to swap</b><p>Click February 9 and change Night to Off. Totals become 19 shifts, 188 hours and 9 days off.</p></li>
+      <li><b>Export the calendar</b><p>Choose 1 hour before and export .ics: 19 events, each with its own reminder.</p></li>
+    </ol>
+    <p class="p-note">Figures use the Asia/Shanghai time zone and default shift times. The film uses a synthetic roster and the real interface.</p>
+
+    <figure class="p-frame">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>RotaInk · editor preview</span></div>
+      <img src="preview.png" alt="RotaInk editor: shift input and shift times on the left, a full-month shift calendar and export button on the right" loading="lazy">
+    </figure>
+  </section>
+
+  <section class="p-section p-wrap" id="problems">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">01 / WHY</p>
+      <h2>You get the whole roster — you only need your own shifts</h2>
+      <p>Nurses, doctors, on-call teams, retail and factory crews get a full roster every week, yet still have to find their own days, decode the hours and hand-build recurring events in their phone calendar.</p>
+    </header>
+    <ul class="p-pains">
+      <li><b>A spreadsheet bigger than you</b>The whole Excel sheet arrives weekly; all you care about is which days you work and from when to when.</li>
+      <li><b>Codes and times live apart</b>Shift codes sit on one sheet, start and end times on another. Every month means cross-checking and mental math.</li>
+      <li><b>Calendar import is tedious</b>Lookup formulas, CSV exports, manual recurring events — and next month you start over.</li>
+    </ul>
+  </section>
+
+  <section class="p-section p-wrap" id="features">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">02 / FEATURES</p>
+      <h2>Core features</h2>
+      <p>Paste, check, tweak a day or two and import — kept small and done entirely on your device.</p>
+    </header>
+    <div class="p-features">
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></div>
+        <h3>Paste and parse</h3>
+        <p>Copy your own row or column: DDEENNOO, 早早晚晚夜夜休休, D,,N,OFF, 08:00-16:00 and 00:00-24:00 all work, separated by tabs, commas, spaces or one cell per line.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M20 14a8 8 0 1 1-9-9 6.5 6.5 0 0 0 9 9Z"/><path d="M17 3v4M15 5h4"/></svg></div>
+        <h3>Overnight &amp; empty cells</h3>
+        <p>Overnight shifts belong to their start date and empty cells keep their dates. A compact ON means two days; ON inside ON OFF ON is a custom code.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Cycles or end date</h3>
+        <p>Fill the month by cycle count or an inclusive end date, with live totals for shifts, hours and days off. Editing a single day expands the pattern; up to 366 days.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M9 15h6M12 12v6"/></svg></div>
+        <h3>Swap a day, one-step undo</h3>
+        <p>Click any calendar day to swap it, or click a shift type to set its hours everywhere. Up to 16 custom codes; swaps, time edits, clears and repeat-mode changes can all be undone.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></div>
+        <h3>Export .ics with reminders</h3>
+        <p>Pick a lead time such as 1 hour before and export RFC 5545 events for Apple, Google or Outlook Calendar. Exports use UTC and handle DST gaps and repeated times.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h5M2 10h2M20 10h2"/></svg></div>
+        <h3>Ctrl K console</h3>
+        <p>Run /summary to check hours, /swap 2027-02-09 O to change a day, or /export to prepare the file. Local tools need no account, key or network — and proposals apply only after you review them.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></div>
+        <h3>Optional OpenAI natural language</h3>
+        <p>Set OPENAI_API_KEY on the server and just say “Give me February 9 off.” gpt-5-mini is the default; any function-calling model can be configured. Requests use store: false and no chat history is kept.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M8 6h8M8 12h8M8 18h8"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></svg></div>
+        <h3>MCP agent interface</h3>
+        <p>Speaks MCP over stdio with three stateless tools — roster_preview, roster_change and roster_export. Tools never write to disk, the editor or a live calendar.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg></div>
+        <h3>Offline &amp; private</h3>
+        <p>One RotaInk.html file lets you schedule, keep drafts, print and export by double-clicking. Rosters stay on your device; drafts are saved by hand as .rotaink.json, never uploaded or stored automatically.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section p-wrap" id="workflow">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">03 / WORKFLOW</p>
+      <h2>Workflow</h2>
+    </header>
+    <ol class="p-steps">
+      <li><b>Paste shifts</b><p>Copy your own row or column from the schedule — no headers, names or dates.</p></li>
+      <li><b>Set the range</b><p>Choose the first day and fill the month by cycles or an end date.</p></li>
+      <li><b>Review &amp; edit</b><p>Walk through the calendar, click days to swap, and fine-tune shift times and reminders.</p></li>
+      <li><b>Export &amp; import</b><p>Export a snapshot .ics into your phone or desktop calendar. Use a fresh calendar to avoid duplicate events.</p></li>
+    </ol>
+  </section>
+
+  <section class="p-section p-wrap" id="agent">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">04 / AGENT</p>
+      <h2>Console &amp; external agents</h2>
+      <p>Press Ctrl K or ⌘ K in the served app to open the console — local commands work out of the box. External agents reuse the same roster logic over MCP.</p>
+    </header>
+    <h3 class="p-h3">Console commands</h3>
+    <dl class="p-specs p-cmds">
+      <div><dt>/summary</dt><dd>Check total hours and days off</dd></div>
+      <div><dt>/swap 2027-02-09 O</dt><dd>Preview a day off and apply it after review</dd></div>
+      <div><dt>/export</dt><dd>Prepare the current calendar for download</dd></div>
+    </dl>
+
+    <h3 class="p-h3">MCP tools (stdio)</h3>
+    <dl class="p-specs p-cmds">
+      <div><dt>roster_preview</dt><dd>Validated draft, daily schedule and totals</dd></div>
+      <div><dt>roster_change</dt><dd>A new draft with changes applied on specific dates, plus schedule and totals</dd></div>
+      <div><dt>roster_export</dt><dd>The schedule plus iCalendar text in the <code>ics</code> field</dd></div>
+    </dl>
+
+    <h3 class="p-h3">Connect from an MCP client</h3>
+    <div class="p-code">
+      <div class="p-code-head"><span>MCP CONFIG</span><span>json</span></div>
+      <pre>{
+  "mcpServers": {
+    "rotaink": {
+      "command": "node",
+      "args": ["/absolute/path/to/RotaInk/mcp.js"]
+    }
+  }
+}</pre>
+    </div>
+    <p class="p-note">The Windows installer ships an <code>rotaink</code> entry in <code>%LOCALAPPDATA%\Programs\RotaInk\mcp-config.json</code>; you can also run the installed RotaInk.exe with the argument <code>--mcp</code>.</p>
+  </section>
+
+  <section class="p-section p-wrap" id="quickstart">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">05 / QUICKSTART</p>
+      <h2>Quickstart</h2>
+      <p>Pick whichever way you like to run it:</p>
+    </header>
+    <ul class="p-pains">
+      <li><b>Windows x64 installer</b>Run the v1.0.0 installer and open RotaInk from Start. It bundles Node.js and installs for the current user; the installer is not code-signed.</li>
+      <li><b>Offline single file</b>Download RotaInk.html or open index.html from the source to schedule, keep drafts, print and export without installing anything.</li>
+      <li><b>From source</b>With Node.js 22 or newer, run node server.js for the full app. No third-party dependencies are needed.</li>
+    </ul>
+    <h3 class="p-h3">Command line</h3>
+    <div class="p-code">
+      <div class="p-code-head"><span>TERMINAL</span><span>bash</span></div>
+      <pre><span class="c"># 1. Clone the repository (source and tests only)</span>
+<span class="p">$</span> git clone https://github.com/weixiao-czy/RotaInk.git
+<span class="p">$</span> cd RotaInk
+
+<span class="c"># 2. Run the full app (Node.js 22+, no dependencies)</span>
+<span class="p">$</span> node server.js
+
+<span class="c"># 3. Build the offline single file / run tests</span>
+<span class="p">$</span> node pack.js
+<span class="p">$</span> node --test rota.test.js tools.test.js server.test.js
+
+<span class="c"># 4. Optional: start the MCP server over stdio</span>
+<span class="p">$</span> node mcp.js</pre>
+    </div>
+  </section>
+
+  <section class="p-section p-wrap" id="specs">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">06 / SPECS</p>
+      <h2>Tech Specs</h2>
+    </header>
+    <dl class="p-specs">
+      <div><dt>LICENSE</dt><dd>MIT License (open source)</dd></div>
+      <div><dt>VERSION</dt><dd>v1.0.0 (2026)</dd></div>
+      <div><dt>LANGUAGE</dt><dd>JavaScript · no build, zero dependencies</dd></div>
+      <div><dt>RUNTIME</dt><dd>Node.js 22+ · modern browsers</dd></div>
+      <div><dt>INTERFACES</dt><dd>Offline HTML · local server · MCP stdio</dd></div>
+      <div><dt>AI</dt><dd>Local commands · OpenAI (optional)</dd></div>
+      <div><dt>EXPORT</dt><dd>iCalendar (RFC 5545)</dd></div>
+      <div><dt>TESTS</dt><dd>28 Node test groups + Edge regression</dd></div>
+    </dl>
+  </section>
+
+  <section class="p-wrap" id="open-source">
+    <div class="p-cta-band">
+      <h2>Open source on GitHub, MIT licensed</h2>
+      <p>The repository holds all source code, tests and full history; the v1.0.0 release ships the Windows installer, the 44-second film, the offline single file and SHA-256 checksums. Stars, issues and PRs are welcome.</p>
+      <ul class="p-meta">
+        <li class="p-meta-hot">MIT LICENSE</li>
+        <li>OPEN SOURCE</li>
+        <li>github.com/weixiao-czy/RotaInk</li>
+      </ul>
+      <div class="p-cta">
+        <a class="p-btn p-btn-primary" href="https://github.com/weixiao-czy/RotaInk" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          github.com/weixiao-czy/RotaInk
+        </a>
+        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/RotaInk/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 Release</a>
+        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/RotaInk/releases/download/v1.0.0/RotaInk.html" target="_blank" rel="noopener">Offline RotaInk.html</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="p-footer p-wrap">
+  <p>RotaInk · © 2026 Harry Chen · MIT License · <a href="https://github.com/weixiao-czy/RotaInk" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/weixiao-czy/RotaInk/releases/tag/v1.0.0" target="_blank" rel="noopener">Releases</a> · <a href="../index-en.html">Back to Portfolio</a></p>
+  <p class="p-fmono">// FROM A ROW OF SHIFTS TO A CALENDAR</p>
+</footer>
+</body>
+</html>

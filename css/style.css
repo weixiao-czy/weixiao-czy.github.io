@@ -300,7 +300,7 @@ img { max-width: 100%; }
 /* Works */
 .works { --spot: var(--vermilion); }
 .works .section-head { margin-bottom: clamp(38px, 5vw, 64px); }
-.work-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.work-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .work-feature { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); min-width: 0; border: 1px solid var(--line); background: var(--paper); box-shadow: 0 10px 30px rgba(23, 49, 94, .05); transition: border-color .3s, box-shadow .3s; }
 .work-feature:hover { border-color: rgba(42, 86, 171, .42); box-shadow: var(--shadow-soft); }
 .work-media { position: relative; display: block; min-height: 460px; overflow: hidden; border-right: 1px solid var(--line); background: var(--bg-soft); }
