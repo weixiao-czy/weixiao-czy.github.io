@@ -10,7 +10,7 @@
 
 | 项目 | 简介 | 链接 |
 |------|------|------|
-| **data_base_agent** | 面向交大同学的 AI 文献检索 Agent，通过对话澄清模糊的研究想法，生成结构化检索方案 | [产品介绍](./data_base_agent/) · [GitHub](https://github.com/weixiao-czy/data_base_agent) |
+| **LiteratureAgent** | 面向大学生的 AI 文献检索 Agent：对话澄清研究想法、需求翻译卡、多源检索、双向引文网络与文献地图；Windows 桌面版 + MCP 服务，MIT 开源 | [产品介绍](./LiteratureAgent/) · [GitHub](https://github.com/weixiao-czy/LiteratureAgent) |
 
 ## 技术栈
 
