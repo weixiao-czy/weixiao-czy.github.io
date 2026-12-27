@@ -11,6 +11,7 @@
 body.theme-violet { --accent: #a78bfa; --accent-2: #6366f1; --accent-rgb: 167, 139, 250; }
 body.theme-green { --accent: #4ade80; --accent-2: #22d3ee; --accent-rgb: 74, 222, 128; }
 body.theme-rotaink { --accent: #f6c66b; --accent-2: #f0975a; --accent-rgb: 246, 198, 107; }
+body.theme-zuoyouju { --accent: #f4726a; --accent-2: #f5b04c; --accent-rgb: 244, 114, 106; }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }

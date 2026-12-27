@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#04070f">
+<title>zuoyouju-vision · 座有据视觉识别</title>
+<meta name="description" content="zuoyouju-vision：座有据的公开视觉仓库。固定机位下识别图书馆座位状态（空座 / 仅有物品 / 有人），包含座位 ROI 自动标定、YOLO11 三模型集成与微调、物品专项复核、NCNN CPU 混合精度推理、三组权重与系统架构文档，AGPL-3.0 开源。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M5 11h14v4H5zM7 15v3M17 15v3' fill='none' stroke='%23f4726a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/product.css?v=5">
+<script>(function(){var K='wxc-lang';function get(){try{return localStorage.getItem(K);}catch(e){return null;}}function guard(){if(get()==='en')location.replace('index-en.html'+location.hash);}guard();window.addEventListener('pageshow',function(e){if(e.persisted)guard();});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-set-lang]');if(a){try{localStorage.setItem(K,a.getAttribute('data-set-lang'));}catch(_){}}});})();</script>
+</head>
+<body class="theme-zuoyouju">
+<div class="p-bg" aria-hidden="true"></div>
+
+<header class="p-topbar">
+  <a class="p-logo" href="#top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M5 11h14v4H5zM7 15v3M17 15v3"/></svg>
+    <span><b>zuoyouju-vision</b></span>
+  </a>
+  <nav class="p-topnav" aria-label="页面导航">
+    <a class="p-hide-sm" href="#method">方法</a>
+    <a class="p-hide-sm" href="#architecture">架构</a>
+    <a class="p-hide-sm" href="#results">实验</a>
+    <a class="p-hide-sm" href="#quickstart">快速开始</a>
+    <a class="p-btn p-btn-ghost p-btn-sm" href="../index.html">个人主页</a>
+    <a class="p-btn p-btn-primary p-btn-sm" href="https://github.com/weixiao-czy/zuoyouju-vision" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+    <div class="lang-switch" role="group" aria-label="语言 / Language">
+      <a href="index.html" class="lang-btn is-active" data-set-lang="zh" lang="zh-CN" aria-current="true">中文</a>
+      <a href="index-en.html" class="lang-btn" data-set-lang="en" lang="en">EN</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="p-hero p-wrap">
+    <p class="p-eyebrow up up-1">COMPUTER VISION · SEAT STATE · AGPL-3.0</p>
+    <h1 class="up up-2">zuoyouju-vision</h1>
+    <p class="p-tagline up up-3">固定机位下，把每个座位分成空座、仅有物品与有人。</p>
+    <p class="p-desc up up-4">
+      座有据（图书馆智能选座系统）的公开视觉仓库。从单帧或几帧画面标定座位 ROI，用三组 YOLO11 分类器等权融合判断座位状态，
+      再以物品专项复核与 NCNN 混合精度推理适应 CPU 环境；随仓库公开三组权重、训练代码、单元测试与系统架构文档。
+    </p>
+    <div class="p-cta up up-4">
+      <a class="p-btn p-btn-primary" href="https://github.com/weixiao-czy/zuoyouju-vision" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        查看 GitHub 仓库
+      </a>
+      <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/zuoyouju-vision/blob/main/docs/architecture.md" target="_blank" rel="noopener">系统架构说明</a>
+      <a class="p-btn p-btn-ghost" href="#method">了解方法</a>
+    </div>
+    <ul class="p-meta up up-5">
+      <li class="p-meta-hot">AGPL-3.0</li>
+      <li>Python 3.12</li>
+      <li>YOLO11 × 3</li>
+      <li>NCNN · CPU FP16</li>
+      <li>固定机位</li>
+      <li>ROI 自动标定</li>
+    </ul>
+
+    <figure class="p-frame up up-5">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>座有据 · zuoyouju-vision cover</span></div>
+      <img src="cover.webp" alt="座有据图书馆智能选座系统封面：笔记本、平板与手机分别展示读者端智能选座、座位状态看板与移动端入口" width="1583" height="993">
+    </figure>
+  </section>
+
+  <section class="p-section p-wrap" id="context">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">00 / CONTEXT</p>
+      <h2>预约了，不等于人还在</h2>
+      <p>图书馆选座里，「预约成功」和「人真的在座位上」是两回事。视觉模块只回答一件事：这个座位此刻在画面里是什么状态。分类结果再与预约记录、持续时间分别核对，用于辅助推荐和异常复核。</p>
+    </header>
+    <ul class="p-pains">
+      <li><b>预约记录看不到现场</b>读者临时离开、物品占座、未签到——系统状态与现场状态需要另一路观测来对照。</li>
+      <li><b>远排座位容易混淆</b>单座裁图上，椅背、书包和人体局部在远处看起来很像，单帧分类容易在「仅有物品」与「有人」之间摇摆。</li>
+      <li><b>CPU 上三模型逐座推理</b>一帧几十个座位、每个座位三个分类器，需要在不依赖 GPU 的 ARM 主机上也能跑完。</li>
+    </ul>
+  </section>
+
+  <section class="p-section p-wrap" id="method">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">01 / METHOD</p>
+      <h2>识别方法</h2>
+      <p>以单个座位及其对应桌面为观测区域，把固定机位画面转成逐座的三类概率，并在边界清楚的前提下做复核与加速。</p>
+    </header>
+    <div class="p-features">
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg></div>
+        <h3>座位 ROI 自动标定</h3>
+        <p>用 COCO 椅子检测模型生成候选框，多帧观测经位置匹配与投票合并，再按椅高、排内间距与桌面方向推算座位区域；人工校核后固定座号与坐标。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M5 8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6H5zM5 14h14v3H5zM7 17v2M17 17v2"/></svg></div>
+        <h3>三类状态定义</h3>
+        <p>类别固定为空座 <code>empty</code>、仅有物品 <code>belongings</code>、有人 <code>occupied</code>。图像分类本身不提供人员身份、物品归属或违规结论。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></div>
+        <h3>YOLO11 三模型集成</h3>
+        <p>YOLO11s-cls 320、YOLO11s-cls 448、YOLO11m-cls 448 分别推理，三类概率按相同顺序取算术平均；训练与推理共用等比例缩放和居中补边。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M8.5 10.5h4M10.5 8.5v4"/></svg></div>
+        <h3>物品专项复核</h3>
+        <p>冻结三个分类器，提取末端网络特征与 24×24 局部网格特征、36×36 方向直方图，训练五个辅助分类头，再结合同座历史参考样本修正部分判断。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>NCNN 混合精度</h3>
+        <p>支持半精度的 CPU 优先用 FP16；平均概率前两类的分差小于 0.15 时，三个模型改用 FP32 复算。导出时保留完整单精度路径。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3>公开权重与校验</h3>
+        <p>三组 PyTorch <code>state_dict</code> 分类权重随仓库发布，并附 <code>SHA256SUMS</code>；权重只含网络参数与缓冲区，不包含训练数据。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 4-6"/></svg></div>
+        <h3>微调与分时段验证</h3>
+        <p>可只更新 YOLO11s 分类器末端线性层，也可全量微调；数据按连续时段划分 train / val / test，同一帧的所有座位归入同一组，组间留出帧号间隙。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 7-7"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+        <h3>单元测试</h3>
+        <p>覆盖标定几何、样本划分与复核决策，运行 <code>python -m unittest discover -s tests -v</code> 即可复现。</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg></div>
+        <h3>隐私与公开边界</h3>
+        <p>仓库不含现场图片、打码样片、预约记录、实际标定坐标与逐样本特征；Web 应用、业务接口与部署配置不公开，训练和标定数据由使用者自行准备。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section p-wrap" id="architecture">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">02 / ARCHITECTURE</p>
+      <h2>视觉结果如何进入选座系统</h2>
+      <p>系统由数据输入、状态确认、预约核对与任务调度、结果输出与人工复核四部分组成。视觉模型只提供物理状态的观测，业务程序结合预约记录和时间约束判断可用性。</p>
+    </header>
+    <figure class="p-frame">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>座有据 · 系统架构与职责图</span></div>
+      <img src="architecture.svg" alt="座有据系统架构与职责图：数据输入、状态确认、预约核对与任务调度、结果输出与人工复核" width="2010" height="1131" loading="lazy">
+    </figure>
+    <ol class="p-steps">
+      <li><b>数据输入</b><p>按固定座位坐标裁图，输出三类概率，并关联座位编号、观测时间、机位、模型版本与标定版本；预约模块提供时段、使用状态与暂离记录。</p></li>
+      <li><b>状态确认</b><p>按 10 秒间隔采样，连续 10 次有效观测同类才确认新状态。最高概率低于 0.8、最高分并列或画质不合格记为未知；间隔超过 15 秒或版本变化时重新累计。</p></li>
+      <li><b>预约核对与调度</b><p>空座与空闲、空座与使用中、仅有物品与空闲、有人与暂离中分别对应不同处理；对话助手把自然语言需求转为时间、人数、位置与设施条件，交给候选程序先核对冲突再排序。</p></li>
+      <li><b>人工复核</b><p>馆员结合脱敏画面、预约快照与观测时间线核对异常记录；当前演示采用离线图像与业务事件回放，自动转暂离、释放座位等状态变更须经业务授权。</p></li>
+    </ol>
+    <p class="p-note">候选状态与已确认状态冲突时，程序暂停对外提供原有的确定状态，直到新的稳定状态确认。系统尚未接入图书馆实时监控流和生产预约系统。</p>
+  </section>
+
+  <section class="p-section p-wrap" id="results">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">03 / EXPERIMENT</p>
+      <h2>实验与适用边界</h2>
+      <p>仓库公开的是方法、权重与一次混合精度回归验证，而不是通用识别率承诺。</p>
+    </header>
+    <dl class="p-specs">
+      <div><dt>VERIFICATION</dt><dd>30 帧固定机位 × 32 座 = 960 次分类，4 核 ARM 主机</dd></div>
+      <div><dt>CONSISTENCY</dt><dd>混合精度与原推理 960/960 最终分类一致，类别概率最大绝对差约 0.037</dd></div>
+      <div><dt>LATENCY</dt><dd>混合精度整帧平均 6.61 秒（仅适用于该实验配置）</dd></div>
+      <div><dt>ACCURACY</dt><dd>识别准确率需另行对照人工标注；其他机位与日期需独立验证</dd></div>
+      <div><dt>SCOPE</dt><dd>ROI 推导针对桌面位于椅子上方的固定视角；斜排、活动椅、长时间遮挡都可能出错</dd></div>
+      <div><dt>NOT PUBLIC</dt><dd>现场影像、打码样片、预约记录、实际标定坐标、逐样本特征、Web 应用与部署配置</dd></div>
+      <div><dt>LICENSE</dt><dd>GNU AGPL-3.0；基础模型 Ultralytics YOLO11，导出 pnnx，推理 Tencent/ncnn</dd></div>
+    </dl>
+    <p class="p-note">上述耗时是精度切换回归对照中的整帧处理时间，包含自检与对照逻辑，不能当作人工标注准确率或公开单座示例的速度。</p>
+  </section>
+
+  <section class="p-section p-wrap" id="quickstart">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">04 / QUICKSTART</p>
+      <h2>快速开始</h2>
+      <p>开发与验证环境为 Python 3.12，以下命令在仓库根目录执行。新机位的完整流程依次见座位标定、模型训练与复核、模型转换与推理三份说明。</p>
+    </header>
+    <div class="p-code">
+      <div class="p-code-head"><span>TERMINAL</span><span>bash</span></div>
+      <pre><span class="c"># 1. 安装依赖并运行单元测试</span>
+<span class="p">$</span> python -m pip install -r requirements.txt
+<span class="p">$</span> python -m unittest discover -s tests -v
+
+<span class="c"># 2. 标定座位 ROI（自备 COCO 椅子检测权重，如 yolo11n.pt）</span>
+<span class="p">$</span> python -m calibration.auto_roi local/a.jpg local/b.jpg local/c.jpg \
+    --detector local/yolo11n.pt --grid 2 --out local/camera1
+
+<span class="c"># 3. 基础微调：仅更新 YOLO11s 分类器末端线性层</span>
+<span class="p">$</span> python -m training.finetune --rois local/camera1/rois.json \
+    --labels local/labels.csv --member yolo11s-cls-320 --head-only \
+    --epochs 10 --batch 8 --out local/adapted
+
+<span class="c"># 4. 冻结特征下的物品专项复核</span>
+<span class="p">$</span> python -m training.review --rois local/camera1/rois.json \
+    --labels local/labels.csv --out local/review --folds 5
+<span class="p">$</span> python -m training.predict local/frames/060.jpg --seat S001 \
+    --rois local/camera1/rois.json --reviewer local/review/reviewer.pt
+
+<span class="c"># 5. 导出 NCNN 模型并做混合精度对照</span>
+<span class="p">$</span> python -m inference.export_ncnn
+<span class="p">$</span> python -m inference.mixed_precision local/seat.jpg --compare</pre>
+    </div>
+    <p class="p-note">仓库自带的三个 <code>-cls</code> 权重只能分类，不能检测椅子；自动标定输出目录必须尚不存在，人工核对 <code>preview.png</code> 与 <code>rois.json</code> 后再标注。新机位应重新标定并独立验证。</p>
+  </section>
+
+  <section class="p-section p-wrap" id="specs">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">05 / SPECS</p>
+      <h2>仓库结构</h2>
+    </header>
+    <dl class="p-specs">
+      <div><dt>calibration/</dt><dd>椅子检测、跨帧匹配、座位区域推算与人工校核</dd></div>
+      <div><dt>training/</dt><dd>数据划分、分类器微调、五个辅助分类头与分时段验证</dd></div>
+      <div><dt>inference/</dt><dd>图像预处理、权重加载、pnnx / NCNN 导出、FP16 + FP32 复算</dd></div>
+      <div><dt>weights/</dt><dd>三组分类模型参数（PyTorch state_dict）与 SHA-256 校验值</dd></div>
+      <div><dt>tests/</dt><dd>标定几何、样本划分与复核决策的单元测试</dd></div>
+      <div><dt>docs/</dt><dd>系统架构、模块职责与数据流（Markdown + SVG 架构图）</dd></div>
+      <div><dt>ENVIRONMENT</dt><dd>Python 3.12 · PyTorch · Ultralytics YOLO11 · pnnx · NCNN</dd></div>
+      <div><dt>REPOSITORY</dt><dd>github.com/weixiao-czy/zuoyouju-vision · GNU AGPL-3.0</dd></div>
+    </dl>
+  </section>
+
+  <section class="p-wrap" id="open-source">
+    <div class="p-cta-band">
+      <h2>开源在 GitHub，AGPL-3.0</h2>
+      <p>公开座位标定、训练微调、物品复核、NCNN 混合精度推理、三组权重与系统架构文档；Web 应用、业务接口、现场数据与部署配置不在公开范围。欢迎 Issue 与 PR。</p>
+      <ul class="p-meta">
+        <li class="p-meta-hot">AGPL-3.0</li>
+        <li>COMPUTER VISION</li>
+        <li>YOLO11 × 3</li>
+        <li>NCNN · CPU</li>
+        <li>github.com/weixiao-czy/zuoyouju-vision</li>
+      </ul>
+      <div class="p-cta">
+        <a class="p-btn p-btn-primary" href="https://github.com/weixiao-czy/zuoyouju-vision" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          github.com/weixiao-czy/zuoyouju-vision
+        </a>
+        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/zuoyouju-vision/blob/main/docs/architecture.md" target="_blank" rel="noopener">系统架构说明</a>
+        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/zuoyouju-vision/blob/main/calibration/README.md" target="_blank" rel="noopener">座位标定说明</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="p-footer p-wrap">
+  <p>zuoyouju-vision · © 2026 微笑 Harry · GNU AGPL-3.0 · <a href="https://github.com/weixiao-czy/zuoyouju-vision" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/weixiao-czy/zuoyouju-vision/blob/main/docs/architecture.md" target="_blank" rel="noopener">Architecture</a> · <a href="../index.html">返回个人主页</a></p>
+  <p class="p-fmono">// FROM ONE SEAT ROI TO THREE STATES</p>
+</footer>
+</body>
+</html>

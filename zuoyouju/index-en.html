@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#04070f">
+<title>zuoyouju-vision · Library Seat-State Vision</title>
+<meta name="description" content="zuoyouju-vision: the open vision repository behind Zuoyouju. Fixed-camera recognition of library seat states (empty, belongings only, occupied) with ROI auto-calibration, a three-model YOLO11 ensemble and fine-tuning, a belongings reviewer, NCNN mixed-precision CPU inference, released weights and architecture docs — AGPL-3.0.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M5 11h14v4H5zM7 15v3M17 15v3' fill='none' stroke='%23f4726a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/product.css?v=5">
+<script>(function(){var K='wxc-lang';function get(){try{return localStorage.getItem(K);}catch(e){return null;}}function guard(){if(get()==='zh')location.replace('index.html'+location.hash);}guard();window.addEventListener('pageshow',function(e){if(e.persisted)guard();});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-set-lang]');if(a){try{localStorage.setItem(K,a.getAttribute('data-set-lang'));}catch(_){}}});})();</script>
+</head>
+<body class="theme-zuoyouju">
+<div class="p-bg" aria-hidden="true"></div>
+
+<header class="p-topbar">
+  <a class="p-logo" href="#top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M5 11h14v4H5zM7 15v3M17 15v3"/></svg>
+    <span><b>zuoyouju-vision</b></span>
+  </a>
+  <nav class="p-topnav" aria-label="Page navigation">
+    <a class="p-hide-sm" href="#method">Method</a>
+    <a class="p-hide-sm" href="#architecture">Architecture</a>
+    <a class="p-hide-sm" href="#results">Results</a>
+    <a class="p-hide-sm" href="#quickstart">Quickstart</a>
+    <a class="p-btn p-btn-ghost p-btn-sm" href="../index-en.html">Portfolio</a>
+    <a class="p-btn p-btn-primary p-btn-sm" href="https://github.com/weixiao-czy/zuoyouju-vision" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language / 语言">
+      <a href="index.html" class="lang-btn" data-set-lang="zh" lang="zh-CN">中文</a>
+      <a href="index-en.html" class="lang-btn is-active" data-set-lang="en" lang="en" aria-current="true">EN</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="p-hero p-wrap">
+    <p class="p-eyebrow up up-1">COMPUTER VISION · SEAT STATE · AGPL-3.0</p>
+    <h1 class="up up-2">zuoyouju-vision</h1>
+    <p class="p-tagline up up-3">Under a fixed camera, each seat is empty, belongings-only, or occupied.</p>
+    <p class="p-desc up up-4">
+      The open vision repository behind Zuoyouju (座有据), a smart library seat-selection system. Calibrate seat ROIs from one or a few frames,
+      classify each seat with an equal-weight ensemble of three YOLO11 classifiers, then refine belongings with dedicated review heads
+      and run CPU inference with NCNN mixed precision. Three weight sets, training code, unit tests and architecture docs ship with the repo.
+    </p>
+    <div class="p-cta up up-4">
+      <a class="p-btn p-btn-primary" href="https://github.com/weixiao-czy/zuoyouju-vision" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        View on GitHub
+      </a>
+      <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/zuoyouju-vision/blob/main/docs/architecture.md" target="_blank" rel="noopener">System Architecture</a>
+      <a class="p-btn p-btn-ghost" href="#method">Explore the Method</a>
+    </div>
+    <ul class="p-meta up up-5">
+      <li class="p-meta-hot">AGPL-3.0</li>
+      <li>Python 3.12</li>
+      <li>YOLO11 × 3</li>
+      <li>NCNN · CPU FP16</li>
+      <li>FIXED CAMERA</li>
+      <li>AUTO ROI CALIBRATION</li>
+    </ul>
+
+    <figure class="p-frame up up-5">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Zuoyouju · zuoyouju-vision cover</span></div>
+      <img src="cover.webp" alt="Zuoyouju smart library seat-selection cover: laptop, tablet and phone showing seat recommendation, seat status board and mobile entry" width="1583" height="993">
+    </figure>
+  </section>
+
+  <section class="p-section p-wrap" id="context">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">00 / CONTEXT</p>
+      <h2>Booked doesn't mean someone is sitting there</h2>
+      <p>In library seat booking, “reserved successfully” and “someone is actually at the seat” are two different things. The vision module answers one question: what state is this seat in right now? Its output is then cross-checked against reservation records and duration for recommendations and exception review.</p>
+    </header>
+    <ul class="p-pains">
+      <li><b>Booking records can't see the room</b>Temporary absences, seats held by belongings, missed check-ins — system state and physical state need a separate observation to compare against.</li>
+      <li><b>Far-row seats are easy to confuse</b>On a cropped seat image, a chair back, a backpack and part of a person look alike from a distance, so a single-frame classifier wavers between “belongings only” and “occupied”.</li>
+      <li><b>Three models per seat on CPU</b>Dozens of seats per frame × three classifiers each has to finish on an ARM host without a GPU.</li>
+    </ul>
+  </section>
+
+  <section class="p-section p-wrap" id="method">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">01 / METHOD</p>
+      <h2>How it recognises a seat</h2>
+      <p>Each seat and its desk form one observation region. Fixed-camera frames become per-seat three-class probabilities, with review and acceleration kept inside clearly stated boundaries.</p>
+    </header>
+    <div class="p-features">
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg></div>
+        <h3>Seat ROI auto-calibration</h3>
+        <p>A COCO chair detector proposes candidates, multi-frame observations are matched and voted, then chair height, row spacing and desk direction infer seat regions. Seats are numbered and fixed after manual review.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M5 8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6H5zM5 14h14v3H5zM7 17v2M17 17v2"/></svg></div>
+        <h3>Three seat states</h3>
+        <p>Classes are fixed as <code>empty</code>, <code>belongings</code> and <code>occupied</code>. Image classification itself makes no claim about identity, ownership or rule violations.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></div>
+        <h3>YOLO11 three-model ensemble</h3>
+        <p>YOLO11s-cls at 320, YOLO11s-cls at 448 and YOLO11m-cls at 448 infer independently; class probabilities are averaged with equal weight. Training and inference share letterbox preprocessing.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M8.5 10.5h4M10.5 8.5v4"/></svg></div>
+        <h3>Belongings reviewer</h3>
+        <p>With the three classifiers frozen, the reviewer combines terminal network features, 24×24 local grid features and 36×36 orientation histograms through five auxiliary heads, then compares historical reference samples of the same seat.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>NCNN mixed precision</h3>
+        <p>CPUs with FP16 support run half precision first; when the top two averaged probabilities differ by less than 0.15, all three models are recomputed in FP32. Exports keep a full single-precision path.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3>Released weights &amp; checksums</h3>
+        <p>Three PyTorch <code>state_dict</code> classifiers ship with the repo alongside <code>SHA256SUMS</code>. They contain only network parameters and buffers, not training data.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 4-6"/></svg></div>
+        <h3>Fine-tuning &amp; time-blocked splits</h3>
+        <p>Update only the final linear layer of the YOLO11s classifier or fine-tune everything. Data splits train / val / test by contiguous time blocks with a frame-number gap; all seats in a frame stay in one group.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 7-7"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+        <h3>Unit tests</h3>
+        <p>Covers calibration geometry, sample splitting and reviewer decisions; run <code>python -m unittest discover -s tests -v</code> to reproduce.</p>
+      </div>
+      <div class="p-feature">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg></div>
+        <h3>Privacy &amp; release boundary</h3>
+        <p>No site photos, redacted samples, reservation records, real calibration coordinates or per-sample features are included. The web app, business APIs and deployment config stay private; you bring your own data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section p-wrap" id="architecture">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">02 / ARCHITECTURE</p>
+      <h2>How vision feeds the seat system</h2>
+      <p>The system has four parts: data input, state confirmation, reservation checks and task scheduling, and output with human review. The vision model only observes physical state; business logic decides availability using bookings and time constraints.</p>
+    </header>
+    <figure class="p-frame">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Zuoyouju · system architecture &amp; responsibilities</span></div>
+      <img src="architecture.svg" alt="Zuoyouju system architecture and responsibility diagram: data input, state confirmation, reservation checks and task scheduling, output and human review" width="2010" height="1131" loading="lazy">
+    </figure>
+    <ol class="p-steps">
+      <li><b>Data input</b><p>Crop frames at fixed seat coordinates and output three probabilities tagged with seat ID, timestamp, camera, model version and calibration version. Booking modules supply time slots, usage state and away records.</p></li>
+      <li><b>State confirmation</b><p>Sample every 10 seconds; a new stable state is confirmed only after 10 consecutive valid observations agree. Top probability below 0.8, ties, or poor image quality become unknown; gaps over 15 seconds or version changes reset the count.</p></li>
+      <li><b>Reservation checks &amp; scheduling</b><p>Empty with free, empty with in-use, belongings with free and occupied with temporarily-away each follow different handling. The conversational assistant turns natural language into time, party size, location and facilities, then a deterministic program checks conflicts before ranking.</p></li>
+      <li><b>Human review</b><p>Staff review exceptions with redacted crops, reservation snapshots and an observation timeline. The current demo replays offline images and business events; releasing seats or marking away automatically requires business authorisation.</p></li>
+    </ol>
+    <p class="p-note">When a candidate class conflicts with the confirmed class, the system stops exposing the old definite state until a new stable state is confirmed. It is not yet connected to the library's live camera streams or production booking system.</p>
+  </section>
+
+  <section class="p-section p-wrap" id="results">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">03 / EXPERIMENT</p>
+      <h2>Experiment &amp; scope</h2>
+      <p>What the repo publishes is a method, weights and one mixed-precision regression check — not a universal accuracy claim.</p>
+    </header>
+    <dl class="p-specs">
+      <div><dt>VERIFICATION</dt><dd>30 fixed-camera frames × 32 seats = 960 classifications on a 4-core ARM host</dd></div>
+      <div><dt>CONSISTENCY</dt><dd>Mixed precision matched the original pipeline on 960/960 final classes; max probability difference about 0.037</dd></div>
+      <div><dt>LATENCY</dt><dd>6.61 s average per frame with mixed precision (only for that experimental setup)</dd></div>
+      <div><dt>ACCURACY</dt><dd>Recognition accuracy needs separate human-labelled evaluation; other cameras and dates need independent validation</dd></div>
+      <div><dt>SCOPE</dt><dd>ROI inference targets fixed views with the desk above the chair; diagonal rows, movable chairs and long occlusions may fail</dd></div>
+      <div><dt>NOT PUBLIC</dt><dd>Site footage, redacted samples, booking records, real calibration coordinates, per-sample features, web app and deployment config</dd></div>
+      <div><dt>LICENSE</dt><dd>GNU AGPL-3.0; base models Ultralytics YOLO11, export via pnnx, inference via Tencent/ncnn</dd></div>
+    </dl>
+    <p class="p-note">The latency above is the per-frame time in the precision-switch regression run, including comparison logic; it is not human-labelled accuracy, nor the speed of the public single-seat example.</p>
+  </section>
+
+  <section class="p-section p-wrap" id="quickstart">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">04 / QUICKSTART</p>
+      <h2>Quickstart</h2>
+      <p>Developed and verified on Python 3.12; run everything from the repository root. For a new camera, follow calibration, training &amp; review, then export &amp; inference.</p>
+    </header>
+    <div class="p-code">
+      <div class="p-code-head"><span>TERMINAL</span><span>bash</span></div>
+      <pre><span class="c"># 1. Install dependencies and run unit tests</span>
+<span class="p">$</span> python -m pip install -r requirements.txt
+<span class="p">$</span> python -m unittest discover -s tests -v
+
+<span class="c"># 2. Calibrate seat ROIs (bring your own COCO chair detector, e.g. yolo11n.pt)</span>
+<span class="p">$</span> python -m calibration.auto_roi local/a.jpg local/b.jpg local/c.jpg \
+    --detector local/yolo11n.pt --grid 2 --out local/camera1
+
+<span class="c"># 3. Base fine-tuning: update only the YOLO11s classifier's final linear layer</span>
+<span class="p">$</span> python -m training.finetune --rois local/camera1/rois.json \
+    --labels local/labels.csv --member yolo11s-cls-320 --head-only \
+    --epochs 10 --batch 8 --out local/adapted
+
+<span class="c"># 4. Belongings reviewer under frozen features</span>
+<span class="p">$</span> python -m training.review --rois local/camera1/rois.json \
+    --labels local/labels.csv --out local/review --folds 5
+<span class="p">$</span> python -m training.predict local/frames/060.jpg --seat S001 \
+    --rois local/camera1/rois.json --reviewer local/review/reviewer.pt
+
+<span class="c"># 5. Export NCNN models and compare mixed precision</span>
+<span class="p">$</span> python -m inference.export_ncnn
+<span class="p">$</span> python -m inference.mixed_precision local/seat.jpg --compare</pre>
+    </div>
+    <p class="p-note">The three bundled <code>-cls</code> weights only classify and cannot detect chairs. The auto-calibration output directory must not exist yet; review <code>preview.png</code> and <code>rois.json</code> by hand before labelling. Recalibrate and validate independently for any new camera.</p>
+  </section>
+
+  <section class="p-section p-wrap" id="specs">
+    <header class="p-sec-head">
+      <p class="p-sec-idx">05 / SPECS</p>
+      <h2>Repository layout</h2>
+    </header>
+    <dl class="p-specs">
+      <div><dt>calibration/</dt><dd>Chair detection, cross-frame matching, seat region inference and manual review</dd></div>
+      <div><dt>training/</dt><dd>Data splits, classifier fine-tuning, five auxiliary heads and time-blocked validation</dd></div>
+      <div><dt>inference/</dt><dd>Preprocessing, weight loading, pnnx / NCNN export, FP16 + FP32 recheck</dd></div>
+      <div><dt>weights/</dt><dd>Three classifier parameter files (PyTorch state_dict) with SHA-256 checksums</dd></div>
+      <div><dt>tests/</dt><dd>Unit tests for calibration geometry, sample splits and reviewer decisions</dd></div>
+      <div><dt>docs/</dt><dd>System architecture, module responsibilities and data flow (Markdown + SVG diagram)</dd></div>
+      <div><dt>ENVIRONMENT</dt><dd>Python 3.12 · PyTorch · Ultralytics YOLO11 · pnnx · NCNN</dd></div>
+      <div><dt>REPOSITORY</dt><dd>github.com/weixiao-czy/zuoyouju-vision · GNU AGPL-3.0</dd></div>
+    </dl>
+  </section>
+
+  <section class="p-wrap" id="open-source">
+    <div class="p-cta-band">
+      <h2>Open source on GitHub, AGPL-3.0</h2>
+      <p>Calibration, fine-tuning, belongings review, NCNN mixed-precision inference, three weight sets and architecture docs are public; the web app, business APIs, site data and deployment config are not. Issues and PRs welcome.</p>
+      <ul class="p-meta">
+        <li class="p-meta-hot">AGPL-3.0</li>
+        <li>COMPUTER VISION</li>
+        <li>YOLO11 × 3</li>
+        <li>NCNN · CPU</li>
+        <li>github.com/weixiao-czy/zuoyouju-vision</li>
+      </ul>
+      <div class="p-cta">
+        <a class="p-btn p-btn-primary" href="https://github.com/weixiao-czy/zuoyouju-vision" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          github.com/weixiao-czy/zuoyouju-vision
+        </a>
+        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/zuoyouju-vision/blob/main/docs/architecture.md" target="_blank" rel="noopener">System Architecture</a>
+        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/zuoyouju-vision/blob/main/calibration/README.md" target="_blank" rel="noopener">Calibration Guide</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="p-footer p-wrap">
+  <p>zuoyouju-vision · © 2026 Harry Chen · GNU AGPL-3.0 · <a href="https://github.com/weixiao-czy/zuoyouju-vision" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/weixiao-czy/zuoyouju-vision/blob/main/docs/architecture.md" target="_blank" rel="noopener">Architecture</a> · <a href="../index-en.html">Back to portfolio</a></p>
+  <p class="p-fmono">// FROM ONE SEAT ROI TO THREE STATES</p>
+</footer>
+</body>
+</html>
