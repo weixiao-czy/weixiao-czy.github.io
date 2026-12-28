@@ -316,6 +316,8 @@ img { max-width: 100%; }
 .work-body { display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: clamp(26px, 3.4vw, 52px); }
 .work-intro h3 { font: 400 clamp(28px, 3vw, 42px)/1.05 var(--display); letter-spacing: .01em; color: var(--ink); }
 .work-intro h3 a { transition: color .2s; }
+.work-intro .work-brand { display: inline-flex; align-items: center; gap: .25em; }
+.work-brand img { width: .94em; height: .94em; flex: none; }
 .work-intro h3 a:hover { color: var(--accent); }
 .work-intro p { max-width: 48ch; margin-top: 12px; font-size: 14px; line-height: 1.85; color: var(--muted); }
 .work-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -484,6 +486,7 @@ html[lang="en"] .mq-cn { font-family: var(--display); font-weight: 400; letter-s
   .head-row .display { max-width: none; }
   .head-row .head-link { margin-top: 22px; }
   .work-feature { grid-template-columns: 1fr; }
+  .work-feature:has(.work-brand) .work-media { aspect-ratio: 1482 / 973; }
   .work-media { min-height: 0; aspect-ratio: 16/9; border-right: 0; border-bottom: 1px solid var(--line); }
   .work-body { padding: 26px 22px 30px; gap: 20px; }
   .work-meta { margin-top: 0; }
