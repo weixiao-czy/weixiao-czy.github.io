@@ -5,10 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070511">
 <title>LiteratureAgent · Literature Search Agent</title>
-<meta name="description" content="LiteratureAgent turns one research question into a literature map you can follow. Clarifying dialogue, a search-plan card, multi-source search, bidirectional citation network, literature maps and an evidence matrix — a Windows desktop app with an MCP server, MIT licensed, usable without an API key.">
+<meta name="description" content="LiteratureAgent v2.5.0 · Check who has tried your idea. Search four indexes, trace citations and compare papers side by side. Follow a claim back to the PDF. One Windows executable includes the desktop app and MCP server.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='%23a78bfa' stroke-width='2'/%3E%3Cpath d='m15.5 15.5 5 5' stroke='%23a78bfa' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../css/product.css?v=5">
 <script>(function(){var K='wxc-lang';function get(){try{return localStorage.getItem(K);}catch(e){return null;}}function guard(){if(get()==='zh')location.replace('index.html'+location.hash);}guard();window.addEventListener('pageshow',function(e){if(e.persisted)guard();});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-set-lang]');if(a){try{localStorage.setItem(K,a.getAttribute('data-set-lang'));}catch(_){}}});})();</script>
+<style>
+  .p-hero.p-wrap, .p-section.p-wrap { padding-inline: clamp(1.15rem, 4vw, 2rem); }
+  .p-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .p-note, .p-sec-head p { overflow-wrap: anywhere; }
+  .p-section { scroll-margin-top: 2rem; }
+  @media (max-width: 480px) {
+    .p-hero h1 { font-size: 9vw; }
+    .p-hero .p-cta { flex-direction: column; align-items: center; }
+    .p-hero .p-btn { justify-content: center; width: 100%; max-width: 17rem; }
+    .p-code pre { font-size: 0.76rem; padding: 1rem; }
+    .p-frame-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+</style>
 </head>
 <body class="theme-violet">
 <div class="p-bg" aria-hidden="true"></div>
@@ -39,24 +52,19 @@
   <section class="p-hero p-wrap">
     <p class="p-eyebrow up up-1">AI AGENT · LITERATURE SEARCH · MIT OPEN SOURCE</p>
     <h1 class="up up-2">LiteratureAgent</h1>
-    <p class="p-tagline up up-3">Turn one question into a literature map you can follow.</p>
-    <p class="p-desc up up-4">
-      A literature-search agent built for university students. Clarify a vague research idea through dialogue,
-      get an editable search-plan card, then search papers, trace a bidirectional citation network, grow a literature map,
-      and line up 2–6 abstracts side by side to check the evidence. A Windows desktop app and a standalone MCP server
-      ship in one archive — and you can start without any model key.
-    </p>
+    <p class="p-tagline up up-3">Has anyone tried your idea?</p>
+    <p class="p-desc up up-4">Check who has tried your idea. Search four indexes, trace citations and compare papers side by side. Follow a claim back to the PDF. One Windows executable includes the desktop app and MCP server.</p>
     <div class="p-cta up up-4">
       <a class="p-btn p-btn-primary" href="https://github.com/weixiao-czy/LiteratureAgent" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         View on GitHub
       </a>
-      <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/latest/download/LiteratureAgent-windows-x64.zip" target="_blank" rel="noopener">Download for Windows</a>
+      <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/latest/download/LiteratureSearchAgent.exe" target="_blank" rel="noopener">Download for Windows</a>
       <a class="p-btn p-btn-ghost" href="#mcp">Connect your Agent</a>
     </div>
     <ul class="p-meta up up-5">
       <li class="p-meta-hot">MIT LICENSE</li>
-      <li>v2.1.0</li>
+      <li>v2.5.0</li>
       <li>WINDOWS X64 · WEBVIEW2</li>
       <li>DESKTOP + MCP</li>
       <li>NO KEY NEEDED</li>
@@ -69,214 +77,133 @@
     </figure>
   </section>
 
+
   <section class="p-section p-wrap" id="tour">
     <header class="p-sec-head">
-      <p class="p-sec-idx">00 / TOUR</p>
-      <h2>Follow one thread for a while</h2>
-      <p>Your group meeting is next week. You searched “Transformer”, opened a dozen tabs, and by the fifth paper you can no longer remember why you saved the first. Start by saying what you are curious about.</p>
+      <p class="p-sec-idx">01 / IDEA CHECK</p>
+      <h2>Try to prove yourself wrong</h2>
+      <p>You want to add citation checks to retrieval-augmented generation. A paper with a familiar title turns up the night before your lab meeting. Did the authors actually run the same experiment?</p>
     </header>
-
-    <h3 class="p-h3">Pick a thread worth following</h3>
-    <p class="p-note">
-      Choose Clarifying Dialogue to narrow the scope step by step. Skip any question you are unsure about, and you end up with a search-plan card: research question, keywords, suggested queries and open uncertainties — edit it before you search.
-      Already have keywords? Switch to Direct Search. Want the landscape first? Literature Map branches into surveys, methods, datasets and evaluation, and exports to a standalone HTML you can click through at the meeting.
-    </p>
-
-    <h3 class="p-h3">Find a good paper, then take two steps along it</h3>
-    <p class="p-note">
-      Open Citation Network and enter <code>1706.03762</code> (Attention Is All You Need): look left for the works that cite it, right for what it builds on, up to 10 papers per side.
-      Click a node and choose “Centre on this” to follow a detour such as Swin Transformer into computer vision — worried about drifting? Save it first and read it later.
-    </p>
+    <h3 class="p-h3">Read the sentence that matched</h3>
+    <p class="p-note">In Idea Check, put the full idea in one field and public search phrases in the other. Only the phrases go to the indexes during screening. Read each matching passage to see whether you share a research question or just a few words.</p>
     <figure class="p-frame">
-      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>LiteratureAgent · citation network · 1706.03762</span></div>
-      <img src="citations.png" alt="LiteratureAgent dark citation network centred on Attention Is All You Need: citing works on the left, references on the right" width="1482" height="903" loading="lazy">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>LiteratureAgent · Idea Check · source coverage and matching passages</span></div>
+      <img src="idea.png" alt="Idea Check · source coverage and matching passages" width="1382" height="890" loading="lazy">
     </figure>
-
-    <h3 class="p-h3">Put a few papers together and ask the same question</h3>
-    <p class="p-note">
-      Pick 2–6 papers, click “Add to Compare → Paper Analysis”, and start with the experimental setup: which papers report training time? Same dataset and hardware? “Local abstracts” lets you read the originals side by side;
-      with a model configured, “AI analysis” organises purpose, methods, data, findings and limitations into an evidence matrix — expand a sentence to check it against the abstract. Whatever is missing from the abstracts goes straight into your personal library notes.
-    </p>
-  </section>
-
-  <section class="p-section p-wrap" id="problems">
-    <header class="p-sec-head">
-      <p class="p-sec-idx">01 / WHY</p>
-      <h2>It is not that you can't search — it's that you can't tell what to read first</h2>
-    </header>
-    <ul class="p-pains">
-      <li><b>Vague ideas, no keywords</b>“I want to research … but I don't know what to search for” — throwing a vague question at a database usually misses the point.</li>
-      <li><b>Too many results, no main thread</b>Search returns piles of records, but which are the foundational works and which are later branches?</li>
-      <li><b>Tabs keep piling up, reading fades fast</b>Your saved list fills up, yet you never wrote down why you saved a paper or which evidence is still missing.</li>
-    </ul>
+    <h3 class="p-h3">Search again in someone else’s words</h3>
+    <p class="p-note">Use the counterexample search to try alternative terms. Select 1–5 abstracts and confirm to send the idea and papers to your model. Optional deep review suggests controls a reviewer might ask for. An empty search cannot establish novelty.</p>
   </section>
 
   <section class="p-section p-wrap" id="features">
     <header class="p-sec-head">
-      <p class="p-sec-idx">02 / FEATURES</p>
-      <h2>Core capabilities</h2>
-      <p>From one question to a search plan, citation network, literature map and paper analysis — the desktop app and MCP share the same core.</p>
+      <p class="p-sec-idx">02 / WORKSPACE</p>
+      <h2>From a search term to a page in the paper</h2>
+      <p>Try a question about urban heat islands and green space. Inspect both concepts in the proposed query and edit the wording before you search.</p>
     </header>
     <div class="p-features">
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.3-4-1L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
-        <h3>Three entry points</h3>
-        <p>Clarifying dialogue narrows the scope, direct search suits existing keywords, and literature maps give the big picture. Pick a direction, add notes or skip any question.</p>
+        <h3>Refine your question</h3>
+        <p>Start with a sentence, edit the proposed query or search directly. A label tells you when the app uses local rules.</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
-        <h3>Search-plan card</h3>
-        <p>Outputs the research question, keywords, suggested queries and open uncertainties. Edit it, regenerate it, then start searching or build a map.</p>
+        <h3>Search across fields</h3>
+        <p>Combine familiar Chinese and English terms. Ranking looks for multiple concepts in titles and abstracts. Check specialist terms before sending.</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></div>
-        <h3>Multi-source search</h3>
-        <p>Queries the public Crossref and arXiv indexes, with optional SciMaster. Returns source, links, abstracts, DOI and BibTeX — export results as BibTeX or TXT.</p>
+        <h3>Four indexes</h3>
+        <p>Search Crossref, arXiv, OpenAlex and Europe PMC together. Inspect candidate counts and failed requests for each source.</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8 15.8 7M8.2 13.2l7.6 3.8"/></svg></div>
-        <h3>Bidirectional citation network</h3>
-        <p>Enter a DOI, arXiv ID or paper URL; queries OpenAlex and Semantic Scholar. Arrows point from citing work to cited work, up to 10 nodes per side, and you can centre on any node to keep going.</p>
+        <h3>Citation network</h3>
+        <p>Enter a DOI or arXiv ID to see earlier work and later citations. Pick another paper as the center to follow a new lead.</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></div>
         <h3>Literature maps</h3>
-        <p>Grows a tree from seed papers into HTML, Markdown and JSON. The standalone HTML is great for presenting; reopen or import a project map in the sidebar (up to 8 MiB).</p>
+        <p>Explore branches from a seed paper. Export standalone HTML for a lab meeting, or keep the Markdown and JSON files.</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M3 10h6M3 14h6"/></svg></div>
-        <h3>Paper analysis · evidence matrix</h3>
-        <p>Compare 2–6 papers. Local abstracts need no model; AI analysis organises purpose, methods, data, findings and limitations, expanding the source sentence for checking, and exports JSON.</p>
+        <h3>Evidence matrix</h3>
+        <p>Compare 2–6 abstracts. Read as a newcomer, researcher or reviewer, and check the sentences behind each finding.</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
-        <h3>Personal library</h3>
-        <p>Save papers, edit tags, reading status and notes; add entries manually with title, ID and abstract. One local JSON file per paper; removals move to trash first and can be restored.</p>
+        <h3>Local library</h3>
+        <p>Tag papers and save reading progress, notes and open questions. Open your data folder from Settings.</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg></div>
-        <h3>Start without a key</h3>
-        <p>Local rules handle clarification, basic plan cards, notes and abstract comparison; search, maps and citations use public databases. A model key is optional, as is SciMaster.</p>
+        <h3>PDF reader</h3>
+        <p>Search extractable text locally. Preview passages before sending them to your model, then jump back to the cited pages.</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h5M2 10h2M20 10h2"/></svg></div>
-        <h3>Desktop + standalone MCP</h3>
-        <p>A light native Wails desktop app, and <code>literature-mcp.exe</code> in the same archive exposes six stateless tools over stdio so external agents can help search too.</p>
+        <h3>Update on your terms</h3>
+        <p>The desktop app checks GitHub at launch. Choose when to download. Confirm after verification to restart and keep the old file as a backup.</p>
       </div>
     </div>
   </section>
 
   <section class="p-section p-wrap" id="workflow">
     <header class="p-sec-head">
-      <p class="p-sec-idx">03 / WORKFLOW</p>
-      <h2>How it works</h2>
+      <p class="p-sec-idx">03 / FOLLOW THE EVIDENCE</p>
+      <h2>Where can one Transformer paper take you?</h2>
+      <p>Enter <code>1706.03762</code> in the citation network. References are on the right and later papers on the left. Follow Swin Transformer to see how the story moved from machine translation to computer vision.</p>
     </header>
-    <ol class="p-steps">
-      <li><b>Write down the question</b><p>Paste the sentence you are curious about from your meeting, course or paper as-is.</p></li>
-      <li><b>Pick an entry</b><p>Clarifying dialogue, direct search or literature map; skip what you are unsure of and get a plan card first.</p></li>
-      <li><b>Confirm the plan card</b><p>Check the research question, keywords and suggested queries; edit, then search.</p></li>
-      <li><b>Take two steps along the thread</b><p>Open the citation network from a result to see prior work and later citations, or centre on a node.</p></li>
-      <li><b>Save and compare</b><p>Save papers before you drift, then add related ones to compare and let the abstracts talk.</p></li>
-    </ol>
+    <figure class="p-frame">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>LiteratureAgent · Citation network · Attention Is All You Need</span></div>
+      <img src="citations.png" alt="Citation network · Attention Is All You Need" width="1482" height="903" loading="lazy">
+    </figure>
+    <h3 class="p-h3">Faster training, but under what conditions?</h3>
+    <p class="p-note">Compare the hardware and datasets behind each timing claim. When an abstract leaves this out, search the PDF for the experimental setup. Check key numbers against the cited pages, especially when the model marks an inference.</p>
   </section>
 
   <section class="p-section p-wrap" id="mcp">
     <header class="p-sec-head">
       <p class="p-sec-idx">04 / MCP</p>
-      <h2>Let your own Agent help find papers</h2>
-      <p>The bundled <code>literature-mcp.exe</code> serves MCP over standard input/output. In the desktop sidebar, click “External Agent → Copy config” and merge it into any stdio MCP client.</p>
+      <h2>Connect your agent with the same EXE</h2>
+      <p>Copy the configuration from External Agent or replace the example path below. A stdio client can use all ten tools.</p>
     </header>
-    <h3 class="p-h3">Six stateless tools</h3>
-    <dl class="p-specs p-cmds">
-      <div><dt>clarify_topic</dt><dd>One question and optional directions; pass <code>focus</code> to keep digging</dd></div>
-      <div><dt>plan_search</dt><dd>Plan card with keywords, suggested queries and uncertainties</dd></div>
-      <div><dt>search_papers</dt><dd>Search up to 30 papers (default 5) with source, links, abstract, DOI and BibTeX</dd></div>
-      <div><dt>build_literature_map</dt><dd>Grow a literature map tree; 7 queries by default (1–20), 3-minute deadline</dd></div>
-      <div><dt>citation_network</dt><dd>Bidirectional citations: centre, references, citations and warnings</dd></div>
-      <div><dt>compare_papers</dt><dd>Compare 1–6 abstracts; <code>mode=local</code> for originals, <code>mode=ai</code> for a checkable evidence matrix</dd></div>
-    </dl>
-
-    <h3 class="p-h3">Connect in an MCP client</h3>
     <div class="p-code">
       <div class="p-code-head"><span>MCP CONFIG</span><span>json</span></div>
       <pre>{
   "mcpServers": {
     "literature": {
-      "command": "C:/Tools/LiteratureAgent/literature-mcp.exe",
-      "args": []
+      "command": "C:\\Apps\\LiteratureSearchAgent.exe",
+      "args": ["--mcp"]
     }
   }
 }</pre>
     </div>
-    <p class="p-note">
-      TOML-based clients such as Codex can use the same absolute path under <code>[mcp_servers.literature]</code>.
-      The MCP server runs on its own and does not read desktop keys, your personal library or conversations; confirm <code>plan_card.search_plan.suggested_queries</code> before going online.
-      To allow model usage, start the client with <code>--model</code> and provide <code>OPENAI_API_KEY</code>; <code>--scimaster</code> prefers SciMaster. Never put keys in launch arguments, shared config or commits.
-    </p>
+    <h3 class="p-h3">Give it a first task</h3>
+    <p class="p-note">“Find five papers on minimum wages and employment. Show me the query and wait for approval. List each region and observation period. Leave any unreported fields blank.”</p>
+<p class="p-note">MCP does not read desktop credentials, chats or the local library. Model access requires separate configuration. <a href="https://github.com/weixiao-czy/LiteratureAgent/blob/master/docs/native.md">Tool reference (Chinese)</a></p>
   </section>
 
   <section class="p-section p-wrap" id="quickstart">
     <header class="p-sec-head">
       <p class="p-sec-idx">05 / QUICKSTART</p>
-      <h2>Quickstart</h2>
-      <p>Nothing to configure the first time:</p>
+      <h2>Start without a model key</h2>
+      <p>Save LiteratureSearchAgent.exe in a writable folder on Windows x64 and double-click it. The app uses WebView2 and has a Chinese interface.</p>
     </header>
-    <ul class="p-pains">
-      <li><b>Windows x64 archive</b>Unzip to a writable folder and double-click <code>LiteratureSearchAgent.exe</code>. If WebView2 is missing, install it when prompted. Click a sample question on the home screen or paste your own topic; toggle light/dark at top right; <code>Ctrl K</code> finds an old conversation, <code>Ctrl N</code> starts a new one.</li>
-      <li><b>MCP only</b>You only need <code>literature-mcp.exe</code> and a stdio MCP client. Try a task such as “Find 5 papers on neural machine translation, show me the queries first, then search after I confirm.”</li>
-      <li><b>Build from source</b>Install Go 1.26+ on Windows x64 and run <code>go run ./tools/build</code> in the directory containing <code>go.mod</code>. No Python, Node.js or Wails CLI needed; the first build downloads Go dependencies.</li>
-    </ul>
-    <h3 class="p-h3">Command line</h3>
-    <div class="p-code">
-      <div class="p-code-head"><span>TERMINAL</span><span>powershell</span></div>
-      <pre><span class="c"># 1. Clone the repository</span>
-<span class="p">$</span> git clone https://github.com/weixiao-czy/LiteratureAgent.git
-<span class="p">$</span> cd LiteratureAgent
-
-<span class="c"># 2. Build desktop and MCP (Go 1.26+)</span>
-<span class="p">$</span> go run ./tools/build
-
-<span class="c"># 3. Verify and test</span>
-<span class="p">$</span> go mod verify
-<span class="p">$</span> go test -mod=readonly ./...
-<span class="p">$</span> go vet -mod=readonly ./...
-<span class="p">$</span> node --test tests/desktop.test.mjs
-
-<span class="c"># 4. Optional: package a release ZIP (PowerShell 7)</span>
-<span class="p">$</span> ./tools/release.ps1</pre>
-    </div>
-    <p class="p-note">
-      The build lands in <code>output/LiteratureAgent-windows-x64/</code> with both the desktop and MCP executables.
-      Release archives carry no API key; the default base URL and model name in Settings are prefilled only. The desktop app keeps its config in <code>%USERPROFILE%\.databaseagent\config.json</code> with keys stored in plain text — do not share that file.
-      Public searches send your query or paper ID; AI analysis sends the relevant titles, abstracts and question. Frontend tests need Node.js 22.12+ and no npm install.
-    </p>
+    <h3 class="p-h3">What leaves your device?</h3>
+    <p class="p-note">Public search sends queries or paper identifiers. AI analysis requires your own model key and may incur charges. Your configured provider receives the relevant questions and selected material. Keep the local plaintext settings file private.</p>
+    <h3 class="p-h3">Build from source</h3>
+    <p class="p-note">With Go 1.26 or later on Windows x64, run <code>go run ./tools/build</code> at the repository root to produce <code>output/LiteratureSearchAgent.exe</code>.</p>
   </section>
-
-  <section class="p-section p-wrap" id="specs">
-    <header class="p-sec-head">
-      <p class="p-sec-idx">06 / SPECS</p>
-      <h2>Specifications</h2>
-    </header>
-    <dl class="p-specs">
-      <div><dt>LICENSE</dt><dd>MIT Open Source License</dd></div>
-      <div><dt>VERSION</dt><dd>v2.1.0 (2026)</dd></div>
-      <div><dt>LANGUAGE</dt><dd>Go 1.26+ · Wails · system WebView2</dd></div>
-      <div><dt>INTERFACE</dt><dd>Windows x64 desktop · MCP stdio</dd></div>
-      <div><dt>SOURCES</dt><dd>Crossref · arXiv · OpenAlex · Semantic Scholar · SciMaster (optional)</dd></div>
-      <div><dt>AI</dt><dd>Local rules · optional OpenAI-compatible model</dd></div>
-      <div><dt>STORAGE</dt><dd>Local JSON (<code>~/.databaseagent</code>)</dd></div>
-      <div><dt>PLATFORM</dt><dd>Windows x64</dd></div>
-    </dl>
-  </section>
-
   <section class="p-wrap" id="open-source">
     <div class="p-cta-band">
       <h2>Open source on GitHub, MIT licensed</h2>
-      <p>The v2.1.0 release ships a Windows x64 archive with both executables and a SHA-256 checksum. Windows binaries are not Authenticode-signed; check <code>SHA256SUMS</code> before running. Stars, issues and PRs welcome.</p>
+      <p>Download one EXE for Windows x64. The release page lists its SHA-256 digest. The executable has no Authenticode signature.</p>
       <ul class="p-meta">
         <li class="p-meta-hot">MIT LICENSE</li>
         <li>OPEN SOURCE</li>
-        <li>v2.1.0</li>
+        <li>v2.5.0</li>
         <li>github.com/weixiao-czy/LiteratureAgent</li>
       </ul>
       <div class="p-cta">
@@ -284,8 +211,8 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
           github.com/weixiao-czy/LiteratureAgent
         </a>
-        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/tag/v2.1.0" target="_blank" rel="noopener">v2.1.0 Release</a>
-        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/latest/download/LiteratureAgent-windows-x64.zip" target="_blank" rel="noopener">Download for Windows</a>
+        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/tag/v2.5.0" target="_blank" rel="noopener">v2.5.0 Release</a>
+        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/latest/download/LiteratureSearchAgent.exe" target="_blank" rel="noopener">Download for Windows</a>
       </div>
     </div>
   </section>

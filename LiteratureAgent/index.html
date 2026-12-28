@@ -5,10 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070511">
 <title>LiteratureAgent · 文献检索 Agent</title>
-<meta name="description" content="LiteratureAgent：把一句「我想研究……」，变成一张能顺着读下去的文献地图。对话澄清选题、需求翻译卡、多源检索、双向引文网络、三层级文献地图与论文证据矩阵；Windows 桌面版 + MCP 服务，MIT 开源，无需密钥即可开始。">
+<meta name="description" content="LiteratureAgent v2.5.0 · 选题前，查查谁已经做过。把问题拆成中英文检索词，在四个论文库找相似工作、追踪引文，再把论文并排读，回到 PDF 核对原句。Windows 桌面与 MCP 共用一个 EXE。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='%23a78bfa' stroke-width='2'/%3E%3Cpath d='m15.5 15.5 5 5' stroke='%23a78bfa' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../css/product.css?v=5">
 <script>(function(){var K='wxc-lang';function get(){try{return localStorage.getItem(K);}catch(e){return null;}}function guard(){if(get()==='en')location.replace('index-en.html'+location.hash);}guard();window.addEventListener('pageshow',function(e){if(e.persisted)guard();});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-set-lang]');if(a){try{localStorage.setItem(K,a.getAttribute('data-set-lang'));}catch(_){}}});})();</script>
+<style>
+  .p-hero.p-wrap, .p-section.p-wrap { padding-inline: clamp(1.15rem, 4vw, 2rem); }
+  .p-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .p-note, .p-sec-head p { overflow-wrap: anywhere; }
+  .p-section { scroll-margin-top: 2rem; }
+  @media (max-width: 480px) {
+    .p-hero h1 { font-size: 9vw; }
+    .p-hero .p-cta { flex-direction: column; align-items: center; }
+    .p-hero .p-btn { justify-content: center; width: 100%; max-width: 17rem; }
+    .p-code pre { font-size: 0.76rem; padding: 1rem; }
+    .p-frame-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+</style>
 </head>
 <body class="theme-violet">
 <div class="p-bg" aria-hidden="true"></div>
@@ -39,23 +52,19 @@
   <section class="p-hero p-wrap">
     <p class="p-eyebrow up up-1">AI AGENT · LITERATURE SEARCH · MIT OPEN SOURCE</p>
     <h1 class="up up-2">LiteratureAgent</h1>
-    <p class="p-tagline up up-3">把一句「我想研究……」，变成一张能顺着读下去的文献地图。</p>
-    <p class="p-desc up up-4">
-      面向大学生的文献检索 Agent。用对话澄清模糊的研究问题，生成一张可修改的「需求翻译卡」，
-      再检索论文、追踪双向引文网络、展开文献地图，并把 2–6 篇论文的摘要放在一起核对证据。
-      Windows 桌面版与独立 MCP 服务打包在同一份压缩包里，不填模型密钥也能开始。
-    </p>
+    <p class="p-tagline up up-3">这个想法，有人做过吗？</p>
+    <p class="p-desc up up-4">选题前，查查谁已经做过。把问题拆成中英文检索词，在四个论文库找相似工作、追踪引文，再把论文并排读，回到 PDF 核对原句。Windows 桌面与 MCP 共用一个 EXE。</p>
     <div class="p-cta up up-4">
       <a class="p-btn p-btn-primary" href="https://github.com/weixiao-czy/LiteratureAgent" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         查看 GitHub 仓库
       </a>
-      <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/latest/download/LiteratureAgent-windows-x64.zip" target="_blank" rel="noopener">下载 Windows 版</a>
+      <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/latest/download/LiteratureSearchAgent.exe" target="_blank" rel="noopener">下载 Windows 版</a>
       <a class="p-btn p-btn-ghost" href="#mcp">接入你的 Agent</a>
     </div>
     <ul class="p-meta up up-5">
       <li class="p-meta-hot">MIT 开源</li>
-      <li>v2.1.0</li>
+      <li>v2.5.0</li>
       <li>WINDOWS X64 · WEBVIEW2</li>
       <li>桌面 + MCP</li>
       <li>无需密钥即可开始</li>
@@ -68,214 +77,133 @@
     </figure>
   </section>
 
+
   <section class="p-section p-wrap" id="tour">
     <header class="p-sec-head">
-      <p class="p-sec-idx">00 / TOUR</p>
-      <h2>跟着一条线索走一遍</h2>
-      <p>下周要做组会分享。你搜了一个 Transformer，打开十几个标签页，读到第五篇，突然发现自己连第一篇为什么要收藏都忘了。不如先把好奇的事说清楚。</p>
+      <p class="p-sec-idx">01 / IDEA CHECK</p>
+      <h2>先试着推翻自己的选题</h2>
+      <p>组会前一晚，你想给检索增强生成加一道引用核验。搜到一篇标题很像的论文。它真的做了同一个实验吗？</p>
     </header>
-
-    <h3 class="p-h3">先挑一条值得追的线索</h3>
-    <p class="p-note">
-      选「对话澄清」，逐步缩小范围，拿不准的地方直接跳过，最后得到一张需求翻译卡：研究问题、关键词、建议检索式和还没想清楚的地方，改完再搜。
-      已有检索词就切到「直接检索」；想先看领域全貌就选「文献地图」，从综述、方法、数据集和评测等分支展开，可导出独立 HTML 留在组会上边讲边点。
-    </p>
-
-    <h3 class="p-h3">找到一篇好论文，顺着它再走两步</h3>
-    <p class="p-note">
-      打开「引文网络」，输入 <code>1706.03762</code>（Attention Is All You Need）：向左看后来谁引用了它，向右看它借鉴了哪些前人的工作，每侧最多展示 10 篇。
-      点击节点选「以此为中心」，就能顺着 Swin Transformer 这样的岔路去看计算机视觉里的工作；怕跑题？先点收藏，下次再读。
-    </p>
+    <h3 class="p-h3">先看重合的那句话</h3>
+    <p class="p-note">打开「Idea 查重」，把想法写在第一栏，第二栏只放愿意公开检索的关键词。初筛只发送关键词。打开匹配依据，再判断两篇工作究竟是研究问题相同，还是只用了相同的术语。</p>
     <figure class="p-frame">
-      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>LiteratureAgent · 引文网络 · 1706.03762</span></div>
-      <img src="citations.png" alt="LiteratureAgent 深色引文网络：以 Attention Is All You Need 为中心，左侧是引用它的工作，右侧是它的参考文献" width="1482" height="903" loading="lazy">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>LiteratureAgent · Idea 查重 · 检索范围与原文依据</span></div>
+      <img src="idea.png" alt="Idea 查重 · 检索范围与原文依据" width="1382" height="890" loading="lazy">
     </figure>
-
-    <h3 class="p-h3">把几篇论文放在一起，问同一个问题</h3>
-    <p class="p-note">
-      选 2–6 篇论文，点「加入对比 → 论文解读」。从实验条件问起：哪几篇报告了训练时间？用的是同一套数据、同一种硬件吗？「本地查看摘要」并排读原文；
-      配置模型后，「AI 解读」把研究目的、方法、数据、发现与局限整理成证据矩阵，展开原句就能回到摘要核对。摘要里没写的那一项，正好记进个人文献库。
-    </p>
-  </section>
-
-  <section class="p-section p-wrap" id="problems">
-    <header class="p-sec-head">
-      <p class="p-sec-idx">01 / WHY</p>
-      <h2>不是不会搜，是搜完不知道先读哪篇</h2>
-    </header>
-    <ul class="p-pains">
-      <li><b>想法说不清，关键词想不出</b>「我想研究……但不知道该怎么搜」——模糊的问题直接丢给数据库，往往搜偏。</li>
-      <li><b>结果太多太杂，看不出主脉络</b>检索返回大量条目，却不知道哪些是奠基工作，哪些是后来的分支。</li>
-      <li><b>标签页越开越多，读完就忘</b>收藏夹里躺满论文，却没记下当初为什么收藏它、还缺哪项证据。</li>
-    </ul>
+    <h3 class="p-h3">换一种说法，再找一轮</h3>
+    <p class="p-note">点「寻找反例」，改写建议词后再查。勾选 1–5 篇有摘要的论文，确认后让 AI 分析可能的差异。选用深度评审，还能看到审稿人可能追问的对照实验。没有搜到相似论文，仍然不能证明首创。</p>
   </section>
 
   <section class="p-section p-wrap" id="features">
     <header class="p-sec-head">
-      <p class="p-sec-idx">02 / FEATURES</p>
-      <h2>核心能力</h2>
-      <p>从「一句问题」到「检索方案 + 引文网络 + 文献地图 + 论文解读」，桌面端与 MCP 共用同一套能力。</p>
+      <p class="p-sec-idx">02 / WORKSPACE</p>
+      <h2>从一条线索读到一页原文</h2>
+      <p>试试「城市热岛与绿地」。翻译卡会给出 urban heat island green space，搜索前可以逐字修改。</p>
     </header>
     <div class="p-features">
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.3-4-1L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
-        <h3>三种入口</h3>
-        <p>对话澄清逐步缩小范围，直接检索适合已有检索词，文献地图适合先看领域全貌。可选方向、补充说明或跳过提问。</p>
+        <h3>对话澄清</h3>
+        <p>从一句话开始。切换建议、重写检索词，或直接搜。未配置模型时会标明本地规则。</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
-        <h3>需求翻译卡</h3>
-        <p>输出研究问题、关键词、建议检索式与不确定性标注，可以调整、重新生成，确认后再开始检索或生成地图。</p>
+        <h3>跨学科检索</h3>
+        <p>常见中英文术语可组合检索。对照标题和摘要，优先看同时提到多个研究对象的论文。陌生专名请核对原文。</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></div>
-        <h3>多源论文检索</h3>
-        <p>检索 Crossref 与 arXiv 公开索引，可选接入 SciMaster。返回来源、链接、摘要、DOI 与 BibTeX，结果可导出 BibTeX 或 TXT。</p>
+        <h3>四库并查</h3>
+        <p>并行查询 Crossref、arXiv、OpenAlex 和 Europe PMC。每个来源的候选数和请求失败提示都能展开查看。</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8 15.8 7M8.2 13.2l7.6 3.8"/></svg></div>
         <h3>双向引文网络</h3>
-        <p>输入 DOI、arXiv 编号或论文链接，向 OpenAlex、Semantic Scholar 查询。箭头从引用方指向被引用方，每侧最多 10 篇，可「以此为中心」继续追踪。</p>
+        <p>输入 DOI 或 arXiv 编号，看论文引用了谁、谁又引用了它。换一个中心节点，沿着引用继续读。</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></div>
         <h3>文献地图</h3>
-        <p>从种子文献按分支展开，生成 HTML、Markdown 与 JSON；独立 HTML 可导出留到组会上讲，也可在侧栏重开或导入（单文件最大 8 MiB）。</p>
+        <p>从种子论文展开分支，导出独立 HTML、Markdown 或 JSON。组会上可以打开地图边讲边点。</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M3 10h6M3 14h6"/></svg></div>
-        <h3>论文解读 · 证据矩阵</h3>
-        <p>选 2–6 篇论文对比。「本地查看摘要」不调用模型；「AI 解读」整理研究目的、方法、数据、发现与局限，悬停原句可核对，结果导出 JSON。</p>
+        <h3>证据矩阵</h3>
+        <p>并排对照 2–6 篇摘要。AI 解读可切换入门、研究和审稿视角，核对方法、发现与局限的原句。</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
-        <h3>个人文献库</h3>
-        <p>收藏论文、编辑标签、阅读状态与笔记；可手动添加标题、编号与摘要。每篇一个本机 JSON 文件，删除后先移至 trash，可恢复。</p>
+        <h3>本机文献库</h3>
+        <p>给论文加标签，记下阅读进度和待核实的问题。设置里可以直接打开数据目录。</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg></div>
-        <h3>无需密钥即可开始</h3>
-        <p>澄清方向、基础翻译卡、收藏笔记与对照摘要使用本地规则；查论文、地图与引文直接连公开数据库。模型密钥是可选项，也可用 SciMaster。</p>
+        <h3>PDF 阅读</h3>
+        <p>在本机搜索可提取的文字。向 AI 提问前先预览选段，返回答案后点页码核对原文。</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h5M2 10h2M20 10h2"/></svg></div>
-        <h3>桌面 + 独立 MCP</h3>
-        <p>Wails 桌面端轻量原生，同一压缩包里附带 <code>literature-mcp.exe</code>，以 stdio 暴露六个无状态工具，外部 Agent 也能帮忙查文献。</p>
+        <h3>自主更新</h3>
+        <p>桌面每次启动检查 GitHub 正式版。你决定何时下载，校验通过并确认重启后才更新，原版留作备份。</p>
       </div>
     </div>
   </section>
 
   <section class="p-section p-wrap" id="workflow">
     <header class="p-sec-head">
-      <p class="p-sec-idx">03 / WORKFLOW</p>
-      <h2>工作流程</h2>
+      <p class="p-sec-idx">03 / FOLLOW THE EVIDENCE</p>
+      <h2>一篇 Transformer 论文，能读出几条路？</h2>
+      <p>在引文网络输入 <code>1706.03762</code>。右侧是它引用的论文，左侧是后来的工作。点进 Swin Transformer，就从机器翻译走到了计算机视觉。</p>
     </header>
-    <ol class="p-steps">
-      <li><b>写下问题</b><p>把组会、课程或论文里好奇的那句话原样放进去。</p></li>
-      <li><b>选入口</b><p>对话澄清、直接检索或文献地图；拿不准就跳过，先出一张翻译卡。</p></li>
-      <li><b>确认翻译卡</b><p>核对研究问题、关键词与建议检索式，改完再搜。</p></li>
-      <li><b>顺着线索走两步</b><p>从结果点进引文网络，看前人工作与后续引用，也可以「以此为中心」。</p></li>
-      <li><b>收藏与解读</b><p>先收藏防跑题，再把相关论文加入对比，让摘要并排说话。</p></li>
-    </ol>
+    <figure class="p-frame">
+      <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>LiteratureAgent · 引文网络 · Attention Is All You Need</span></div>
+      <img src="citations.png" alt="引文网络 · Attention Is All You Need" width="1482" height="903" loading="lazy">
+    </figure>
+    <h3 class="p-h3">训练更快，究竟快在哪里？</h3>
+    <p class="p-note">把几篇论文加入对比，检查它们是否在同一套硬件和数据上计时。摘要没写，就去 PDF 里搜实验设置。AI 会标明支持句和待验证的推论，关键数字仍要自己核对。</p>
   </section>
 
   <section class="p-section p-wrap" id="mcp">
     <header class="p-sec-head">
       <p class="p-sec-idx">04 / MCP</p>
-      <h2>也能让自己的 Agent 帮忙查文献</h2>
-      <p>压缩包里的 <code>literature-mcp.exe</code> 通过标准输入输出提供 MCP 服务。在桌面侧栏点「外部 Agent → 复制配置」，合并到支持 stdio 的 MCP 客户端即可。</p>
+      <h2>同一个 EXE，也能接入你的 Agent</h2>
+      <p>从侧栏「外部 Agent」复制配置。也可以把下面的路径换成本机路径，让支持 stdio 的客户端使用 10 个工具。</p>
     </header>
-    <h3 class="p-h3">六个无状态工具</h3>
-    <dl class="p-specs p-cmds">
-      <div><dt>clarify_topic</dt><dd>围绕选题提一个问题与可选方向，可传 focus 继续追问</dd></div>
-      <div><dt>plan_search</dt><dd>输出计划卡：关键词、建议查询与不确定性</dd></div>
-      <div><dt>search_papers</dt><dd>检索论文，上限 30 篇，默认 5，返回来源、链接、摘要、DOI 与 BibTeX</dd></div>
-      <div><dt>build_literature_map</dt><dd>展开文献地图树，默认 7 次检索（1–20），三分钟总时限</dd></div>
-      <div><dt>citation_network</dt><dd>查询双向引文，返回中心、参考文献、引用与警告</dd></div>
-      <div><dt>compare_papers</dt><dd>1–6 篇摘要对比，mode=local 看原文，mode=ai 得可核对的证据矩阵</dd></div>
-    </dl>
-
-    <h3 class="p-h3">在 MCP 客户端中接入</h3>
     <div class="p-code">
       <div class="p-code-head"><span>MCP CONFIG</span><span>json</span></div>
       <pre>{
   "mcpServers": {
     "literature": {
-      "command": "C:/Tools/LiteratureAgent/literature-mcp.exe",
-      "args": []
+      "command": "C:\\Apps\\LiteratureSearchAgent.exe",
+      "args": ["--mcp"]
     }
   }
 }</pre>
     </div>
-    <p class="p-note">
-      Codex 等支持 TOML 的客户端可使用同一个绝对路径，写入 <code>[mcp_servers.literature]</code>。
-      MCP 服务独立运行，不读取桌面密钥、个人文献库和对话；建议先确认 <code>plan_card.search_plan.suggested_queries</code> 再联网。
-      若允许使用模型额度，在客户端启动参数加入 <code>--model</code> 并提供 <code>OPENAI_API_KEY</code>；用 <code>--scimaster</code> 可优先走 SciMaster。不把密钥放进启动参数、共享配置或提交。
-    </p>
+    <h3 class="p-h3">试着交给它一个小任务</h3>
+    <p class="p-note">「找 5 篇关于最低工资和就业的论文。先给我看检索式，等我确认后再查。把研究地区和观察年份列出来，没写的留空。」</p>
+<p class="p-note">MCP 不读取桌面密钥、对话和文献库。模型能力需另行启用。 <a href="https://github.com/weixiao-czy/LiteratureAgent/blob/master/docs/native.md">工具与配置说明</a></p>
   </section>
 
   <section class="p-section p-wrap" id="quickstart">
     <header class="p-sec-head">
       <p class="p-sec-idx">05 / QUICKSTART</p>
-      <h2>快速开始</h2>
-      <p>第一次用，先不用配任何东西：</p>
+      <h2>先下载，密钥可以以后再配</h2>
+      <p>在 Windows x64 上把 LiteratureSearchAgent.exe 放进可写目录，双击启动。需要系统 WebView2。界面为中文。</p>
     </header>
-    <ul class="p-pains">
-      <li><b>Windows x64 压缩包</b>解压到可写目录，双击 <code>LiteratureSearchAgent.exe</code>。若系统缺少 WebView2，按提示安装即可。首页点一个示例问题，或直接贴入自己的选题；右上角切换深浅外观；<code>Ctrl K</code> 找回对话，<code>Ctrl N</code> 开个新题。</li>
-      <li><b>只接 MCP</b>只需 <code>literature-mcp.exe</code> 与支持 stdio 的客户端；先给它「帮我找 5 篇……先给我看检索式，等我确认后再查」这样的任务试试。</li>
-      <li><b>从源码构建</b>Windows x64 安装 Go 1.26 或更高版本，在 <code>go.mod</code> 所在目录运行 <code>go run ./tools/build</code>，无需 Python、Node.js 或 Wails CLI。首次编译会下载 Go 依赖。</li>
-    </ul>
-    <h3 class="p-h3">命令行</h3>
-    <div class="p-code">
-      <div class="p-code-head"><span>TERMINAL</span><span>powershell</span></div>
-      <pre><span class="c"># 1. 克隆仓库</span>
-<span class="p">$</span> git clone https://github.com/weixiao-czy/LiteratureAgent.git
-<span class="p">$</span> cd LiteratureAgent
-
-<span class="c"># 2. 构建桌面端与 MCP（Go 1.26+）</span>
-<span class="p">$</span> go run ./tools/build
-
-<span class="c"># 3. 校验与测试</span>
-<span class="p">$</span> go mod verify
-<span class="p">$</span> go test -mod=readonly ./...
-<span class="p">$</span> go vet -mod=readonly ./...
-<span class="p">$</span> node --test tests/desktop.test.mjs
-
-<span class="c"># 4. 可选：打包发布 ZIP（PowerShell 7）</span>
-<span class="p">$</span> ./tools/release.ps1</pre>
-    </div>
-    <p class="p-note">
-      构建产物在 <code>output/LiteratureAgent-windows-x64/</code>，桌面和 MCP 两个 EXE 都在里面。
-      发布包不附带 API Key，设置里的默认服务地址与模型名只是预填项；桌面端沿用本机 <code>%USERPROFILE%\.databaseagent\config.json</code>，密钥明文保存，请勿分享。
-      公开检索会发送检索词或论文标识，AI 解读会发送相关论文标题、摘要与问题。前端测试需要 Node.js 22.12+，无需安装 npm 依赖。
-    </p>
+    <h3 class="p-h3">哪些内容会离开电脑？</h3>
+    <p class="p-note">公开检索会发送检索词或论文标识。AI 解读和创新分析需要自备模型密钥，可能产生费用。启用模型后，相应问题与所选资料会发给配置的服务。密钥以明文保存在本机配置，切勿分享。</p>
+    <h3 class="p-h3">用源码构建</h3>
+    <p class="p-note">Windows x64 安装 Go 1.26 或更新版本，在仓库根目录运行 <code>go run ./tools/build</code>，生成 <code>output/LiteratureSearchAgent.exe</code>。</p>
   </section>
-
-  <section class="p-section p-wrap" id="specs">
-    <header class="p-sec-head">
-      <p class="p-sec-idx">06 / SPECS</p>
-      <h2>技术规格</h2>
-    </header>
-    <dl class="p-specs">
-      <div><dt>LICENSE</dt><dd>MIT 开源许可证</dd></div>
-      <div><dt>VERSION</dt><dd>v2.1.0（2026）</dd></div>
-      <div><dt>LANGUAGE</dt><dd>Go 1.26+ · Wails · 系统 WebView2</dd></div>
-      <div><dt>INTERFACE</dt><dd>Windows x64 桌面 · MCP stdio</dd></div>
-      <div><dt>SOURCES</dt><dd>Crossref · arXiv · OpenAlex · Semantic Scholar · SciMaster（可选）</dd></div>
-      <div><dt>AI</dt><dd>本地规则 · 可选 OpenAI 兼容模型</dd></div>
-      <div><dt>STORAGE</dt><dd>本机 JSON（<code>~/.databaseagent</code>）</dd></div>
-      <div><dt>PLATFORM</dt><dd>Windows x64</dd></div>
-    </dl>
-  </section>
-
   <section class="p-wrap" id="open-source">
     <div class="p-cta-band">
       <h2>开源在 GitHub，MIT 许可</h2>
-      <p>v2.1.0 Release 提供 Windows x64 压缩包（含桌面端与 MCP 两个 EXE）和 SHA-256 校验清单。Windows 可执行文件未做 Authenticode 签名，使用前请检查 <code>SHA256SUMS</code>。欢迎 Star、Issue 与 PR。</p>
+      <p>Windows x64 版只需下载一个 EXE。发布页提供 SHA-256，程序未做 Authenticode 签名。</p>
       <ul class="p-meta">
         <li class="p-meta-hot">MIT LICENSE</li>
         <li>OPEN SOURCE</li>
-        <li>v2.1.0</li>
+        <li>v2.5.0</li>
         <li>github.com/weixiao-czy/LiteratureAgent</li>
       </ul>
       <div class="p-cta">
@@ -283,8 +211,8 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
           github.com/weixiao-czy/LiteratureAgent
         </a>
-        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/tag/v2.1.0" target="_blank" rel="noopener">v2.1.0 Release</a>
-        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/latest/download/LiteratureAgent-windows-x64.zip" target="_blank" rel="noopener">下载 Windows 版</a>
+        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/tag/v2.5.0" target="_blank" rel="noopener">v2.5.0 Release</a>
+        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/latest/download/LiteratureSearchAgent.exe" target="_blank" rel="noopener">下载 Windows 版</a>
       </div>
     </div>
   </section>
