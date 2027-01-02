@@ -10,7 +10,7 @@
 
 | 项目 | 简介 | 链接 |
 |------|------|------|
-| **LiteratureAgent** | v3.0.0 · 四库检索与文献去重、Idea 查重和反例检索、证据矩阵与 PDF 原文核对。Windows 单文件版内置 10 个 MCP 工具，支持应用内更新 | [产品介绍](./LiteratureAgent/) · [GitHub](https://github.com/weixiao-czy/LiteratureAgent) |
+| **LiteratureAgent** | v3.2.0 · 绯红工作区、四库检索、Idea 查重、证据矩阵、内嵌 PDF 批注与选区问答。Windows 单文件版内置 10 个 MCP 工具，支持应用内更新 | [产品介绍](./LiteratureAgent/) · [GitHub](https://github.com/weixiao-czy/LiteratureAgent) |
 | **zuoyouju-vision** | 座有据的视觉模块：固定机位下图书馆座位状态识别（空座 / 仅有物品 / 有人），含 ROI 自动标定、YOLO11 三模型集成、物品专项复核与 NCNN 混合精度推理，AGPL-3.0 开源 | [项目介绍](./zuoyouju/) · [GitHub](https://github.com/weixiao-czy/zuoyouju-vision) |
 
 ## 技术栈

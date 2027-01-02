@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#04070f">
 <title>LiteratureAgent · 文献检索 Agent</title>
-<meta name="description" content="LiteratureAgent v3.0.0 · 四库并行检索，合并重复论文，横向对照摘要，回到 PDF 核实证据。Windows 单文件版内置 10 个 MCP 工具，升级可沿用本地文献库和笔记。">
-<link rel="icon" type="image/svg+xml" href="folio.svg">
+<meta name="description" content="LiteratureAgent v3.2.0 · 从选题到原文，四库检索、Idea 查重、证据矩阵与内嵌 PDF 阅读批注。选中段落向 AI 提问，点页码回到出处。Windows 单文件内置 10 个 MCP 工具。">
+<link rel="icon" type="image/svg+xml" href="folio.svg?v=3.2.0">
 <link rel="stylesheet" href="../css/product.css?v=5">
 <script>(function(){var K='wxc-lang';function get(){try{return localStorage.getItem(K);}catch(e){return null;}}function guard(){if(get()==='en')location.replace('index-en.html'+location.hash);}guard();window.addEventListener('pageshow',function(e){if(e.persisted)guard();});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-set-lang]');if(a){try{localStorage.setItem(K,a.getAttribute('data-set-lang'));}catch(_){}}});})();</script>
-<link rel="stylesheet" href="product.css?v=3.0.0">
+<link rel="stylesheet" href="product.css?v=3.2.0">
 </head>
 <body class="theme-folio">
 <div class="p-bg" aria-hidden="true"></div>
 
 <header class="p-topbar">
   <a class="p-logo" href="#top">
-    <img src="folio.svg" alt="" width="30" height="30">
+    <img src="folio.svg?v=3.2.0" alt="" width="30" height="30">
     <span><b>LiteratureAgent</b></span>
   </a>
   <nav class="p-topnav" aria-label="页面导航">
@@ -39,9 +39,9 @@
 <main id="top">
   <section class="p-hero p-wrap">
     <p class="p-eyebrow up up-1">AI AGENT · LITERATURE SEARCH · MIT OPEN SOURCE</p>
-    <h1 class="up up-2"><img src="folio.svg" alt="" width="76" height="76">LiteratureAgent</h1>
+    <h1 class="up up-2"><img src="folio.svg?v=3.2.0" alt="" width="76" height="76">LiteratureAgent</h1>
     <p class="p-tagline up up-3">这个想法，有人做过吗？</p>
-    <p class="p-desc up up-4">写下选题，一次查四个论文库。换组关键词找反例，把最接近的几篇论文放进证据矩阵，逐项比较方法和结论。哪句话最关键，就回到 PDF 里核对哪一句。</p>
+    <p class="p-desc up up-4">先查四个论文库，看看谁做过相近的研究。把几篇论文放进证据矩阵，比较方法和结论。读到存疑的地方，选中 PDF 里的那句话，在右侧问 AI。</p>
     <div class="p-cta up up-4">
       <a class="p-btn p-btn-primary" href="https://github.com/weixiao-czy/LiteratureAgent" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -52,7 +52,7 @@
     </div>
     <ul class="p-meta up up-5">
       <li class="p-meta-hot">MIT 开源</li>
-      <li>v3.0.0</li>
+      <li>v3.2.0</li>
       <li>WINDOWS X64 · WEBVIEW2</li>
       <li>桌面 + MCP</li>
       <li>无需密钥即可开始</li>
@@ -61,16 +61,16 @@
 
     <figure class="p-frame up up-5 preview">
       <div class="p-frame-bar">
-        <i></i><i></i><i></i><span>研究工作台 · v3.0.0</span>
+        <i></i><i></i><i></i><span>研究工作台 · v3.2.0</span>
         <div class="preview-options" role="radiogroup" aria-label="预览工作台外观">
           <label><input type="radio" name="appearance" id="light-view" checked>浅色</label>
           <label><input type="radio" name="appearance" id="dark-view">深色</label>
         </div>
       </div>
-      <a class="light-view" href="workspace.png?v=3.0.0" target="_blank" rel="noopener"><img src="workspace.png?v=3.0.0" alt="LiteratureAgent v3.0.0 浅色工作台，蓝色书形标志、可拖动镜片与检索输入框" width="1482" height="973"></a>
-      <a class="dark-view" href="workspace-dark.png?v=3.0.0" target="_blank" rel="noopener"><img src="workspace-dark.png?v=3.0.0" alt="LiteratureAgent v3.0.0 深色工作台，镜片下方可选择对话澄清、直接检索或文献地图" width="1482" height="973"></a>
+      <a class="light-view" href="workspace.png?v=3.2.0" target="_blank" rel="noopener"><img src="workspace.png?v=3.2.0" alt="LiteratureAgent v3.2.0 浅色工作台，绯红书形标志、可拖动镜片与检索输入框" width="1482" height="973"></a>
+      <a class="dark-view" href="workspace-dark.png?v=3.2.0" target="_blank" rel="noopener"><img src="workspace-dark.png?v=3.2.0" alt="LiteratureAgent v3.2.0 深色工作台，统一的研究问题输入框和示例选题" width="1482" height="973"></a>
     </figure>
-    <p class="preview-note"><strong>v3.0.0 更新了什么？</strong> 这次重构了检索、文献去重和任务取消逻辑。升级后，打开上次的检索记录，接着读收藏的论文。文献库和笔记都在，原来的 MCP 配置也能继续调用全部 10 个工具。</p>
+    <p class="preview-note"><strong>v3.2.0 · 绯红工作区</strong> 顶栏更紧凑，给论文和对照表留出更多空间。切换浅色和深色，看看你更习惯哪一种。</p>
   </section>
 
 
@@ -84,7 +84,7 @@
     <p class="p-note">打开「Idea 查重」，把想法写在第一栏，第二栏只放愿意公开检索的关键词。初筛只发送关键词。打开匹配依据，再判断两篇工作究竟是研究问题相同，还是只用了相同的术语。</p>
     <figure class="p-frame">
       <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>LiteratureAgent · Idea 查重 · 检索范围与原文依据</span></div>
-      <a href="idea.png?v=3.0.0" target="_blank" rel="noopener"><img src="idea.png?v=3.0.0" alt="Idea 查重结果，包含匹配术语、摘要原文和下一步验证建议" width="1482" height="973" loading="lazy"></a>
+      <a href="idea.png?v=3.2.0" target="_blank" rel="noopener"><img src="idea.png?v=3.2.0" alt="Idea 查重结果，包含匹配术语、摘要原文和下一步验证建议" width="1482" height="973" loading="lazy"></a>
     </figure>
     <h3 class="p-h3">换一种说法，再找一轮</h3>
     <p class="p-note">点「寻找反例」，改写建议词后再查。勾选 1–5 篇有摘要的论文，确认后让 AI 分析可能的差异。选用深度评审，还能看到审稿人可能追问的对照实验。没有搜到相似论文，仍然不能证明首创。</p>
@@ -100,7 +100,7 @@
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.3-4-1L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
         <h3>对话澄清</h3>
-        <p>从一句话开始。切换建议、重写检索词，或直接搜。未配置模型时会标明本地规则。</p>
+        <p>先说说你想研究什么。可以跟着追问缩小范围，也可以随时点「直接检索」，确认关键词后开搜。</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
@@ -120,7 +120,7 @@
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></div>
         <h3>文献地图</h3>
-        <p>从种子论文展开分支，导出独立 HTML、Markdown 或 JSON。组会上可以打开地图边讲边点。</p>
+        <p>看到结果后再点「生成文献地图」。沿分支找论文，保留原检索结果，也能导出 HTML、Markdown 或 JSON。</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M3 10h6M3 14h6"/></svg></div>
@@ -135,7 +135,7 @@
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg></div>
         <h3>PDF 阅读</h3>
-        <p>在本机搜索可提取的文字。向 AI 提问前先预览选段，返回答案后点页码核对原文。</p>
+        <p>在原页高亮、评论、手绘，另存带批注的副本。阅读和批注无需密钥，原文件保持不变。</p>
       </div>
       <div class="p-feature">
         <div class="p-ico"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h5M2 10h2M20 10h2"/></svg></div>
@@ -149,14 +149,19 @@
     <header class="p-sec-head">
       <p class="p-sec-idx">03 / FOLLOW THE EVIDENCE</p>
       <h2>一篇 Transformer 论文，能读出几条路？</h2>
-      <p>在引文网络输入 <code>1706.03762</code>。右侧是它引用的论文，左侧是后来的工作。点进 Swin Transformer，就从机器翻译走到了计算机视觉。</p>
+      <p>在引文网络输入 <code>1706.03762</code>。左边是后来引用它的工作，右边是它参考的论文。点开一个节点，沿着时间线追溯方法的来路。</p>
     </header>
     <figure class="p-frame">
       <div class="p-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>LiteratureAgent · 引文网络 · Attention Is All You Need</span></div>
-      <a href="citations.png?v=3.0.0" target="_blank" rel="noopener"><img src="citations.png?v=3.0.0" alt="深色引文网络，以 Attention Is All You Need 为中心显示前后各十篇论文" width="1519" height="1021" loading="lazy"></a>
+      <a href="citations.png?v=3.2.0" target="_blank" rel="noopener"><img src="citations.png?v=3.2.0" alt="深色引文网络，以 Attention Is All You Need 为中心显示前后各十篇论文" width="1519" height="1021" loading="lazy"></a>
     </figure>
     <h3 class="p-h3">训练更快，究竟快在哪里？</h3>
-    <p class="p-note">把几篇论文加入对比，检查它们是否在同一套硬件和数据上计时。摘要没写，就去 PDF 里搜实验设置。AI 会标明支持句和待验证的推论，关键数字仍要自己核对。</p>
+    <p class="p-note">把几篇论文加入对比，检查它们是否用相同的硬件和数据计时。摘要没写，就在 PDF 里找到实验设置，选中相关段落问「这两个数字可以直接比较吗？」</p>
+    <figure class="p-frame">
+      <div class="p-frame-bar"><i></i><i></i><i></i><span>PDF 阅读 · 示例论文，数据为模拟值</span></div>
+      <a href="reader.png?v=3.2.0" target="_blank" rel="noopener"><img src="reader.png?v=3.2.0" alt="内嵌 PDF 阅读器，左侧显示原文和示例图表，右侧选择 AI 解读范围" width="1482" height="973" loading="lazy"></a>
+    </figure>
+    <p class="p-note">可选择一段文字、当前页，或让应用自动选页。预览并确认后，才会把问题和选定文字发给你配置的模型。点击回答中的页码，回到原文核对。扫描件可以阅读和手绘，问答需要文字层。</p>
   </section>
 
   <section class="p-section p-wrap" id="mcp">
@@ -178,7 +183,7 @@
     </div>
     <h3 class="p-h3">试着交给它一个小任务</h3>
     <p class="p-note">「找 5 篇关于最低工资和就业的论文。先给我看检索式，等我确认后再查。把研究地区和观察年份列出来，没写的留空。」</p>
-<p class="p-note">MCP 不读取桌面密钥、对话和文献库。模型能力需另行启用。 <a href="https://github.com/weixiao-czy/LiteratureAgent/blob/v3.0.0/docs/native.md">工具与配置说明</a></p>
+<p class="p-note">MCP 不读取桌面密钥、对话和文献库。模型能力需另行启用。 <a href="https://github.com/weixiao-czy/LiteratureAgent/blob/v3.2.0/docs/native.md">工具与配置说明</a></p>
   </section>
 
   <section class="p-section p-wrap" id="quickstart">
@@ -187,7 +192,7 @@
       <h2>先下载，密钥可以以后再配</h2>
       <p>在 Windows x64 上把 LiteratureSearchAgent.exe 放进可写目录，双击启动。需要系统 WebView2。界面为中文。</p>
     </header>
-    <p class="p-note">正在用 v2.5.0 或 v2.6.0？在「设置」里点「下载更新」，校验通过后选「重启并更新」。原有文献库和笔记会保留。</p>
+    <p class="p-note">正在用 v2.5.0 或更高版本？在「设置」里点「下载更新」，校验通过后选「重启并更新」。原有文献库和笔记会保留。</p>
     <h3 class="p-h3">哪些内容会离开电脑？</h3>
     <p class="p-note">公开检索会发送检索词或论文标识。AI 解读和创新分析需要自备模型密钥，可能产生费用。启用模型后，相应问题与所选资料会发给配置的服务。密钥以明文保存在本机配置，切勿分享。</p>
     <h3 class="p-h3">用源码构建</h3>
@@ -200,7 +205,7 @@
       <ul class="p-meta">
         <li class="p-meta-hot">MIT LICENSE</li>
         <li>OPEN SOURCE</li>
-        <li>v3.0.0</li>
+        <li>v3.2.0</li>
         <li>github.com/weixiao-czy/LiteratureAgent</li>
       </ul>
       <div class="p-cta">
@@ -208,7 +213,7 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
           github.com/weixiao-czy/LiteratureAgent
         </a>
-        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/tag/v3.0.0" target="_blank" rel="noopener">v3.0.0 Release</a>
+        <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/tag/v3.2.0" target="_blank" rel="noopener">v3.2.0 Release</a>
         <a class="p-btn p-btn-ghost" href="https://github.com/weixiao-czy/LiteratureAgent/releases/latest/download/LiteratureSearchAgent.exe" target="_blank" rel="noopener">下载 Windows 版</a>
       </div>
     </div>

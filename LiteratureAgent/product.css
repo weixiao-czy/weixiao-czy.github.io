@@ -9,10 +9,10 @@
     .p-frame-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   }
 
-  body.theme-folio { --accent: #95baff; --accent-2: #848bff; --accent-rgb: 125, 159, 255; }
+  body.theme-folio { --accent: #ff9a9f; --accent-2: #ee646d; --accent-rgb: 232, 72, 82; }
   .p-logo img { width: 1.85rem; height: auto; }
   .p-hero h1 { display: flex; align-items: center; justify-content: center; gap: .24em; }
-  .p-hero h1 img { width: 1.08em; height: auto; filter: drop-shadow(0 6px 16px #344ae545); }
+  .p-hero h1 img { width: 1.08em; height: auto; filter: drop-shadow(0 6px 16px #c81e3145); }
   .p-hero .p-frame { margin-top: 2.5rem; }
   .preview .p-frame-bar { padding-block: .45rem; }
   .preview .p-frame-bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -20,7 +20,7 @@
   .preview-options label { position: relative; cursor: pointer; border-radius: .45rem; padding: .23rem .82rem; font-size: .82rem; white-space: nowrap; color: var(--muted); }
   .preview-options input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .preview-options label:hover { color: #fff; }
-  .preview-options label:has(:checked) { color: #fff; background: #293e70; }
+  .preview-options label:has(:checked) { color: #fff; background: #872631; }
   .preview-options label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
   .preview .dark-view, .preview:has(#dark-view:checked) .light-view { display: none; }
   .preview:has(#dark-view:checked) .dark-view { display: block; }
